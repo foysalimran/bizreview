@@ -1,0 +1,23 @@
+{
+  "name": "bizreview",
+  "version": "1.6.1",
+  "description": "Show Google reviews on your WordPress site with widgets, sliders and grids.",
+  "private": true,
+  "scripts": {
+    "build": "gulp",
+    "watch": "gulp watch",
+    "makepot": "gulp makepot",
+    "sass": "gulp sass"
+  },
+  "author": "ThemeAtelier",
+  "license": "GPL-2.0-or-later",
+  "devDependencies": {
+    "gulp": "^4.0.2",
+    "gulp-clean": "^0.4.0",
+    "gulp-notify": "^4.0.0",
+    "gulp-rename": "^2.0.0",
+    "gulp-sass": "^5.0.0",
+    "gulp-zip": "^4.2.0",
+    "sass": "^1.44.0"
+  }
+}

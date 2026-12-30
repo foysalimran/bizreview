@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WordPress.org assets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: transparent; }
+  body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .stage { position: relative; overflow: hidden; }
+
+  /* ---------- Shared backdrop ---------- */
+  .bg { position: absolute; inset: 0; background: linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 100%); }
+  .glow { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; }
+  .dots { position: absolute; inset: 0; opacity: .09;
+    background-image: radial-gradient(rgba(255,255,255,.9) 1px, transparent 1.4px); background-size: 22px 22px; }
+
+  /* ---------- Banner (1544 x 500) ---------- */
+  #banner { width: 1544px; height: 500px; display: none; }
+  .kind-banner #banner { display: block; }
+  #banner .g1 { width: 620px; height: 620px; left: -220px; top: -330px; background: var(--primary); opacity: .35; }
+  #banner .g2 { width: 760px; height: 560px; right: -120px; bottom: -340px; background: var(--primary); opacity: .45; }
+  .left { position: absolute; left: 72px; top: 58px; width: 700px; color: #fff; }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .mark { width: 66px; height: 66px; border-radius: 19px; flex: none; position: relative; overflow: hidden;
+    background: linear-gradient(145deg, var(--primary2) 0%, var(--primary) 100%);
+    box-shadow: 0 10px 30px -8px var(--primary), inset 0 1px 0 rgba(255,255,255,.35); }
+  .mark svg { position: absolute; inset: 11px; width: 44px; height: 44px; }
+  .name { font-size: 40px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
+  .tag { font-size: 12.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent);
+    border: 1.5px solid var(--accent); border-radius: 999px; padding: 6px 12px; white-space: nowrap; opacity: .95; }
+  h1 { margin-top: 30px; font-size: 47px; line-height: 1.13; font-weight: 800; letter-spacing: -.025em; }
+  h1 span { display: block; white-space: nowrap; }
+  h1 .accent { color: var(--accent); }
+  .bar { margin-top: 22px; width: 92px; height: 6px; border-radius: 6px; background: linear-gradient(90deg, var(--accent), var(--primary)); }
+  .features { list-style: none; margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 15px 30px; }
+  .features li { display: flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 600; color: rgba(255,255,255,.93); white-space: nowrap; }
+  .chk { width: 24px; height: 24px; border-radius: 50%; flex: none; display: grid; place-items: center;
+    background: var(--primary); box-shadow: 0 0 0 3px rgba(255,255,255,.08); }
+  .chk svg { width: 14px; height: 14px; }
+
+  .browser { position: absolute; left: 820px; top: 40px; width: 664px; height: 436px; border-radius: 16px; overflow: hidden;
+    background: #fff; box-shadow: 0 40px 80px -20px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.08); }
+  .chrome { height: 38px; background: #f1f3f6; border-bottom: 1px solid #e3e7ec; display: flex; align-items: center; gap: 7px; padding: 0 14px; }
+  .chrome i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+  .url { margin-left: 18px; flex: 1; height: 22px; border-radius: 7px; background: #fff; border: 1px solid #e3e7ec;
+    font-size: 11.5px; font-weight: 600; color: #6b7280; display: flex; align-items: center; gap: 6px; padding-left: 10px; }
+  .page { position: absolute; top: 38px; left: 0; right: 0; bottom: 0; background: #fff; overflow: hidden; color: #111827; }
+  .nav { height: 46px; display: flex; align-items: center; padding: 0 26px; gap: 22px; font-size: 12px; font-weight: 600; color: #4b5563; }
+  .nav .logo { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; color: #111827; margin-right: auto; }
+  .nav .logo b { width: 20px; height: 20px; border-radius: 6px; background: var(--site); display: block; }
+  .nav .cta { background: #111827; color: #fff; padding: 7px 13px; border-radius: 8px; }
+  .hero { position: absolute; left: 26px; top: 66px; width: 300px; }
+  .eyebrow { font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--site); }
+  .hero h2 { margin-top: 10px; font-size: 29px; line-height: 1.12; font-weight: 800; letter-spacing: -.02em; }
+  .ln { height: 8px; border-radius: 5px; background: #e5e7eb; margin-top: 9px; }
+  .btns { display: flex; gap: 10px; margin-top: 20px; }
+  .btns span { font-size: 11.5px; font-weight: 700; padding: 10px 16px; border-radius: 9px; }
+  .btns .b1 { background: var(--site); color: #fff; }
+  .btns .b2 { border: 1.5px solid #d1d5db; color: #374151; }
+  .art { position: absolute; left: 350px; top: 62px; width: 288px; height: 214px; border-radius: 16px; overflow: hidden; background: var(--artbg); }
+  .cards { position: absolute; left: 26px; right: 26px; top: 300px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .cards > div { height: 74px; border-radius: 12px; background: #f6f7f9; border: 1px solid #eef0f3; padding: 14px; }
+  .cards > div b { display: block; width: 26px; height: 26px; border-radius: 8px; background: var(--site); opacity: .18; }
+  .cards div .ln { margin-top: 10px; }
+
+  .badge { position: absolute; right: 44px; top: 22px; display: flex; align-items: center; gap: 8px; z-index: 5;
+    background: #fff; color: #111827; font-size: 14px; font-weight: 800; padding: 9px 16px 9px 10px; border-radius: 999px;
+    box-shadow: 0 12px 30px -8px rgba(0,0,0,.45); }
+  .badge .chk { width: 22px; height: 22px; box-shadow: none; }
+
+  /* ---------- Widgets inside the mockup ---------- */
+  .fab { position: absolute; right: 20px; bottom: 20px; width: 58px; height: 58px; border-radius: 50%; z-index: 4;
+    background: linear-gradient(145deg, var(--primary2), var(--primary)); display: grid; place-items: center;
+    box-shadow: 0 12px 24px -6px var(--primary); }
+  .fab svg { width: 28px; height: 28px; }
+  .ring { position: absolute; right: 20px; bottom: 20px; width: 58px; height: 58px; border-radius: 50%; border: 2px solid var(--primary); z-index: 3; }
+  .tip { position: absolute; right: 90px; bottom: 33px; background: #fff; color: #111827; font-size: 12px; font-weight: 700;
+    padding: 9px 13px; border-radius: 10px; box-shadow: 0 10px 24px -6px rgba(0,0,0,.25); border: 1px solid #eef0f3; white-space: nowrap; z-index: 4; }
+  .pop { position: absolute; right: 20px; bottom: 90px; width: 280px; border-radius: 16px; overflow: hidden; background: #fff; z-index: 6;
+    box-shadow: 0 24px 50px -12px rgba(0,0,0,.35), 0 0 0 1px rgba(0,0,0,.05); transform-origin: 100% 100%; }
+  .pop-h { background: linear-gradient(135deg, var(--primary2), var(--primary)); color: #fff; padding: 14px 16px; display: flex; gap: 11px; align-items: center; }
+  .av { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; font-weight: 800; font-size: 14px; color: #fff; position: relative; }
+  .av.on::after { content: ""; position: absolute; right: 0; bottom: 1px; width: 11px; height: 11px; border-radius: 50%; background: #22c55e; border: 2px solid #fff; }
+  .pop-h .t1 { font-size: 14px; font-weight: 800; }
+  .pop-h .t2 { font-size: 11px; font-weight: 600; opacity: .85; margin-top: 2px; }
+  .pop-b { padding: 14px; background: var(--chatbg); min-height: 120px; position: relative; }
+  .msg { background: #fff; border-radius: 4px 14px 14px 14px; padding: 10px 12px; font-size: 12.5px; font-weight: 600; line-height: 1.45; color: #1f2937;
+    box-shadow: 0 2px 6px rgba(0,0,0,.06); max-width: 92%; }
+  .msg small { display: block; font-size: 10px; color: #9ca3af; font-weight: 600; margin-top: 4px; text-align: right; }
+  .typing { display: inline-flex; gap: 4px; background: #fff; border-radius: 4px 14px 14px 14px; padding: 11px 13px; box-shadow: 0 2px 6px rgba(0,0,0,.06); }
+  .typing i { width: 7px; height: 7px; border-radius: 50%; background: #9ca3af; display: block; }
+  .pop-f { padding: 12px 14px 14px; background: #fff; }
+  .send { display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; padding: 11px; color: #fff; font-size: 13px; font-weight: 800;
+    background: linear-gradient(135deg, var(--primary2), var(--primary)); position: relative; overflow: hidden; }
+  .send svg { width: 16px; height: 16px; }
+  .toast { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); z-index: 8; background: #111827; color: #fff; font-size: 12.5px; font-weight: 700;
+    padding: 10px 16px; border-radius: 999px; display: flex; gap: 9px; align-items: center; white-space: nowrap; box-shadow: 0 12px 28px -8px rgba(0,0,0,.5); }
+  .toast .dot { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--primary); }
+  .toast .dot svg { width: 12px; height: 12px; }
+  .cursor { position: absolute; width: 22px; height: 28px; z-index: 20; left: 0; top: 0; filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); }
+  .click { position: absolute; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; border: 2.5px solid var(--primary); z-index: 19; opacity: 0; }
+
+  /* ---------- Icon (256 x 256) ---------- */
+  #icon { width: 256px; height: 256px; display: none; }
+  .kind-icon #icon { display: block; }
+  #icon .g1 { width: 220px; height: 220px; left: -60px; top: -90px; background: var(--primary2); opacity: .55; filter: blur(50px); }
+  #icon .g2 { width: 260px; height: 220px; right: -90px; bottom: -110px; background: var(--primary); opacity: .7; filter: blur(50px); }
+  .hero-mark { position: absolute; left: 50%; top: 50%; width: 150px; height: 150px; margin: -75px 0 0 -75px; }
+  .hero-mark svg { width: 100%; height: 100%; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28)); }
+  .shine { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.28) 50%, transparent 65%); mix-blend-mode: overlay; }
+  .ifab { position: absolute; width: 64px; height: 64px; border-radius: 50%; right: 22px; bottom: 22px; display: grid; place-items: center; z-index: 4;
+    background: linear-gradient(145deg, var(--primary2), var(--primary)); box-shadow: 0 10px 22px -6px rgba(0,0,0,.45), inset 0 0 0 3px rgba(255,255,255,.9); }
+  .ifab svg { width: 32px; height: 32px; }
+  .iring { position: absolute; width: 64px; height: 64px; right: 22px; bottom: 22px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,.75); z-index: 3; }
+  .icard { position: absolute; left: 20px; right: 34px; top: 40px; height: 98px; border-radius: 18px; background: #fff; z-index: 5; padding: 16px;
+    box-shadow: 0 16px 34px -10px rgba(0,0,0,.5); transform-origin: 85% 110%; }
+  .icard .row { display: flex; gap: 12px; align-items: center; }
+  .icard .av { width: 42px; height: 42px; }
+  .icard .l1 { height: 10px; width: 112px; border-radius: 6px; background: #1f2937; }
+  .icard .l2 { height: 9px; width: 80px; border-radius: 6px; background: #d1d5db; margin-top: 8px; }
+  .icard .l3 { height: 9px; border-radius: 6px; background: #e5e7eb; margin-top: 14px; }
+</style>
+</head>
+<body>
+<div id="banner" class="stage"></div>
+<div id="icon" class="stage"></div>
+
+<script src="config.js"></script>
+<script>
+/* =====================================================================
+   Plugin content and colours come from config.js (window.ASSET_CONFIG).
+   Open this file in a browser to preview:
+     scene.html?kind=banner&play=1   play the 10 s banner loop
+     scene.html?kind=icon&play=1     play the 9 s icon loop
+     scene.html?kind=banner&t=4.5    freeze at a moment in the timeline
+   ===================================================================== */
+const CFG = window.ASSET_CONFIG;
+const KIND = new URLSearchParams(location.search).get('kind') || 'banner';
+document.body.classList.add('kind-' + KIND);
+
+const root = document.documentElement.style;
+for (const [k, v] of Object.entries(CFG.colors)) root.setProperty('--' + k, v);
+
+/* ---------- Glyphs (Material Icons paths, Apache 2.0) ---------- */
+const P = {
+  bubble: 'M12 2.5a9.5 9.5 0 0 0-8.24 14.23L2.5 21.5l4.86-1.25A9.5 9.5 0 1 0 12 2.5z',
+  plane: 'M2.01 21L23 12 2.01 3 2 10l15 2-15 2z',
+  phone: 'M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z',
+  mail: 'M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z',
+  star: 'M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z',
+  drop: 'M12 2.2c-5.2 4.6-8 8.6-8 12 0 4.9 3.7 7.9 8 7.9s8-3 8-7.9c0-3.4-2.8-7.4-8-12z',
+  heart: 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z',
+  check: 'M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z',
+  google: '',
+};
+
+// The brand glyph: a white silhouette with the plugin's symbol cut in brand colour.
+function glyph(fill = '#fff', inner = 'var(--primary)') {
+  const g = CFG.glyph;
+  const sym = (color, tr) => {
+    switch (g) {
+      case 'telegram': return `<path d="${P.plane}" fill="${color}" transform="${tr || 'translate(6.4 6.6) scale(.5) rotate(-24 12 12)'}"/>`;
+      case 'viber': return `<path d="${P.phone}" fill="${color}" transform="${tr || 'translate(6.6 6.3) scale(.47)'}"/>`;
+      case 'skype': return `<g fill="${color}" transform="${tr || ''}"><circle cx="8" cy="12" r="1.55"/><circle cx="12" cy="12" r="1.55"/><circle cx="16" cy="12" r="1.55"/></g>`;
+      case 'review': return `<path d="${P.star}" fill="${color}" transform="${tr || 'translate(6.2 5.9) scale(.49)'}"/>`;
+      default: return '';
+    }
+  };
+  if (g === 'dial') return `<svg viewBox="0 0 24 24"><path d="${P.phone}" fill="${fill}" transform="translate(-.3 .8) scale(.92)"/><path d="M14.6 3.2a6.6 6.6 0 0 1 6.2 6.2M14.4 6.6a3.4 3.4 0 0 1 3 3" stroke="${fill}" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>`;
+  if (g === 'mail') return `<svg viewBox="0 0 24 24"><rect x="2.5" y="4.6" width="19" height="14.8" rx="3" fill="${fill}"/><path d="M5.4 8.3l6.6 4.6 6.6-4.6" stroke="${inner}" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  if (g === 'donate') return `<svg viewBox="0 0 24 24"><path d="${P.drop}" fill="${fill}"/><path d="${P.heart}" fill="${inner}" transform="translate(7.3 10.6) scale(.39)"/></svg>`;
+  return `<svg viewBox="0 0 24 24"><path d="${P.bubble}" fill="${fill}"/>${sym(inner)}</svg>`;
+}
+// The symbol alone, used on the round floating button.
+function symbol(color = '#fff') {
+  switch (CFG.glyph) {
+    case 'telegram': return `<svg viewBox="0 0 24 24"><path d="${P.plane}" fill="${color}" transform="translate(1.6 1.2) scale(.9) rotate(-24 12 12)"/></svg>`;
+    case 'viber': return `<svg viewBox="0 0 24 24"><path d="${P.bubble}" fill="${color}"/><path d="${P.phone}" fill="var(--primary)" transform="translate(6.6 6.3) scale(.47)"/></svg>`;
+    case 'skype': return `<svg viewBox="0 0 24 24"><path d="${P.bubble}" fill="${color}"/><g fill="var(--primary)"><circle cx="8" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="16" cy="12" r="1.5"/></g></svg>`;
+    case 'dial': return `<svg viewBox="0 0 24 24"><path d="${P.phone}" fill="${color}"/></svg>`;
+    case 'mail': return `<svg viewBox="0 0 24 24"><path d="${P.mail}" fill="${color}"/></svg>`;
+    case 'review': return `<svg viewBox="0 0 24 24"><path d="${P.star}" fill="${color}"/></svg>`;
+    case 'donate': return `<svg viewBox="0 0 24 24"><path d="${P.drop}" fill="${color}"/></svg>`;
+  }
+}
+const checkSvg = (c = '#fff') => `<svg viewBox="0 0 24 24"><path d="${P.check}" fill="${c}" stroke="${c}" stroke-width="1.2"/></svg>`;
+const stars = (n, size = 12, color = '#f5b400', empty = '#e5e7eb') =>
+  Array.from({ length: 5 }, (_, i) => `<svg viewBox="0 0 24 24" style="width:${size}px;height:${size}px"><path d="${P.star}" fill="${i < n ? color : empty}"/></svg>`).join('');
+const CURSOR = `<svg class="cursor" viewBox="0 0 22 28"><path d="M2 2l17 15.2-7.4.6 4.3 8.4-3.3 1.6-4.3-8.5L2 24z" fill="#fff" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+
+/* ---------- Timeline helpers ---------- */
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const E = {
+  lin: (t) => t,
+  out: (t) => 1 - Math.pow(1 - t, 3),
+  inOut: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
+  back: (t) => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); },
+};
+const prog = (t, a, b, e = E.out) => e(clamp((t - a) / (b - a)));
+const span = (t, a, b, c, d, e = E.out) => Math.min(prog(t, a, b, e), 1 - prog(t, c, d, e)); // in a→b, out c→d
+const lerp = (a, b, k) => a + (b - a) * k;
+const $ = (sel, el = document) => el.querySelector(sel);
+const set = (el, styles) => { if (el) Object.assign(el.style, styles); };
+
+// Cursor path: [[t, x, y], ...] with eased moves; clicks: [t, ...].
+function cursorAt(t, path) {
+  if (t <= path[0][0]) return [path[0][1], path[0][2]];
+  for (let i = 1; i < path.length; i++) {
+    const [t1, x1, y1] = path[i], [t0, x0, y0] = path[i - 1];
+    if (t <= t1) { const k = E.inOut(clamp((t - t0) / (t1 - t0))); return [lerp(x0, x1, k), lerp(y0, y1, k)]; }
+  }
+  const l = path[path.length - 1]; return [l[1], l[2]];
+}
+function drawCursor(stage, t, path, clicks) {
+  const [x, y] = cursorAt(t, path);
+  const press = clicks.reduce((m, c) => Math.max(m, span(t, c - 0.08, c, c + 0.05, c + 0.18)), 0);
+  set($('.cursor', stage), { transform: `translate(${x - 2}px, ${y - 2}px) scale(${1 - press * 0.15})` });
+  const ring = $('.click', stage);
+  let shown = false;
+  for (const c of clicks) {
+    if (t >= c && t < c + 0.5) { const k = prog(t, c, c + 0.5); set(ring, { left: x + 'px', top: y + 'px', opacity: 1 - k, transform: `scale(${0.4 + k * 1.3})` }); shown = true; }
+  }
+  if (!shown) set(ring, { opacity: 0 });
+}
+const typed = (text, t, a, b) => text.slice(0, Math.round(text.length * prog(t, a, b, E.lin)));
+
+/* =====================================================================
+   BANNER
+   ===================================================================== */
+function buildBanner() {
+  const b = CFG.banner;
+  const el = document.getElementById('banner');
+  el.innerHTML = `
+    <div class="bg"></div><div class="glow g1"></div><div class="glow g2"></div><div class="dots"></div>
+    <div class="left">
+      <div class="brand"><div class="mark">${glyph()}</div><div class="name">${CFG.name}</div>${b.tag ? `<span class="tag">${b.tag}</span>` : ''}</div>
+      <h1><span>${b.headline[0]}</span><span class="accent">${b.headline[1]}</span></h1>
+      <div class="bar"></div>
+      <ul class="features">${b.features.map((f) => `<li><span class="chk">${checkSvg()}</span>${f}</li>`).join('')}</ul>
+    </div>
+    <div class="browser">
+      <div class="chrome"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>
+        <div class="url"><svg viewBox="0 0 24 24" width="11" height="11"><path d="M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zM9 6a3 3 0 0 1 6 0v2H9V6z" fill="#9ca3af"/></svg>${b.site.url}</div></div>
+      <div class="page">${SCENES[CFG.scene].page(b.site)}</div>
+    </div>
+    <div class="badge"><span class="chk">${checkSvg()}</span>${b.badge}</div>`;
+  root.setProperty('--site', b.site.color);
+  root.setProperty('--artbg', b.site.art);
+  SCENES[CFG.scene].init?.($('.page', el), b.site);
+}
+
+// Generic site hero used behind the floating widgets.
+function siteHero(s) {
+  return `
+    <div class="nav"><div class="logo"><b></b>${s.name}</div><span>Home</span><span>About</span><span>Services</span><span class="cta">${s.cta}</span></div>
+    <div class="hero"><div class="eyebrow">${s.eyebrow}</div><h2>${s.title.join('<br>')}</h2>
+      <div class="ln" style="width:94%;margin-top:14px"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:60%"></div>
+      <div class="btns"><span class="b1">${s.b1}</span><span class="b2">Learn more</span></div></div>
+    <div class="art">${s.artSvg || ''}</div>
+    <div class="cards"><div><b></b><div class="ln" style="width:70%"></div><div class="ln" style="width:45%;margin-top:6px"></div></div>
+      <div><b></b><div class="ln" style="width:65%"></div><div class="ln" style="width:50%;margin-top:6px"></div></div>
+      <div><b></b><div class="ln" style="width:75%"></div><div class="ln" style="width:40%;margin-top:6px"></div></div></div>`;
+}
+
+/* ---------- Scenes ---------- */
+const SCENES = {};
+
+// Chat apps: bubble → popup with agent → "Start chat" → handoff toast.
+SCENES.chat = {
+  page: (s) => siteHero(s) + `
+    <div class="ring"></div><div class="ring r2"></div>
+    <div class="tip">${CFG.chat.tip}</div>
+    <div class="fab">${symbol()}</div>
+    <div class="pop">
+      <div class="pop-h"><div class="av on" style="background:${CFG.chat.avatarBg}">${CFG.chat.initials}</div>
+        <div><div class="t1">${CFG.chat.agent}</div><div class="t2">${CFG.chat.status}</div></div></div>
+      <div class="pop-b"><div class="typing"><i></i><i></i><i></i></div><div class="msg">${CFG.chat.message}<small>${CFG.chat.time}</small></div></div>
+      <div class="pop-f"><div class="send">${symbol()}<span>${CFG.chat.button}</span></div></div>
+    </div>
+    <div class="toast"><span class="dot">${symbol()}</span>${CFG.chat.toast}</div>
+    <div class="click"></div>${CURSOR}`,
+  render(stage, t) {
+    const L = 10;
+    pulseRings(stage, t, L);
+    const open = span(t, 2.75, 3.15, 8.4, 8.75, E.back);
+    const pop = $('.pop', stage);
+    set(pop, { opacity: clamp(open * 1.4), transform: `scale(${0.6 + 0.4 * open}) translateY(${(1 - open) * 14}px)` });
+    set($('.tip', stage), { opacity: 1 - prog(t, 2.5, 2.8) + prog(t, 8.8, 9.3), transform: `translateX(${prog(t, 2.5, 2.8) * 8}px)` });
+    const typingOn = span(t, 3.25, 3.45, 4.25, 4.4);
+    set($('.typing', stage), { opacity: typingOn, display: t < 4.4 ? 'inline-flex' : 'none' });
+    stage.querySelectorAll('.typing i').forEach((d, i) => set(d, { transform: `translateY(${Math.sin((t * 9) - i * 0.9) * 2.2}px)`, opacity: 0.55 + 0.45 * Math.max(0, Math.sin(t * 9 - i * 0.9)) }));
+    const m = prog(t, 4.35, 4.7, E.back);
+    set($('.msg', stage), { display: t >= 4.35 ? 'block' : 'none', opacity: m, transform: `translateY(${(1 - m) * 8}px) scale(${0.94 + 0.06 * m})`, transformOrigin: '0 0' });
+    const press = span(t, 6.0, 6.08, 6.15, 6.3);
+    set($('.send', stage), { transform: `scale(${1 - press * 0.05})`, filter: `brightness(${1 + press * 0.12})` });
+    const toast = span(t, 6.35, 6.7, 8.2, 8.55, E.back);
+    set($('.toast', stage), { opacity: toast, transform: `translateX(-50%) translateY(${(toast - 1) * 20}px)` });
+    const fab = 1 + span(t, 2.6, 2.7, 2.75, 2.95) * -0.1;
+    set($('.fab', stage), { transform: `scale(${fab}) rotate(${open * 0}deg)` });
+    drawCursor(stage, t, [[0, 300, 300], [1.4, 300, 300], [2.6, 612, 368], [4.9, 612, 368], [5.9, 500, 318], [7.3, 500, 318], [9.2, 300, 300], [10, 300, 300]], [2.7, 6.05]);
+  },
+};
+
+function pulseRings(stage, t, L) {
+  stage.querySelectorAll('.ring').forEach((r, i) => {
+    const k = ((t + i * 0.9) % 1.8) / 1.8;
+    set(r, { transform: `scale(${1 + k * 0.85})`, opacity: (1 - k) * 0.7 });
+  });
+}
+
+// Click To Dial: call bubble → agents → calling screen.
+SCENES.dial = {
+  page: (s) => siteHero(s) + `
+    <div class="ring"></div><div class="ring r2"></div>
+    <div class="tip">Questions? Call us now</div>
+    <div class="fab">${symbol()}</div>
+    <div class="pop">
+      <div class="pop-h"><div class="av" style="background:rgba(255,255,255,.2)">${symbol()}</div>
+        <div><div class="t1">Talk to our team</div><div class="t2">Mon–Fri · 9 am – 6 pm</div></div></div>
+      <div class="pop-b agents" style="background:#fff;min-height:0;padding:10px 12px">
+        ${[['Sarah Lee', 'Front desk', 'SL', '#f97316'], ['Dr. James Park', 'Dentist', 'JP', '#6366f1']].map(([n, r, i, c], k) => `
+        <div class="agent a${k}" style="display:flex;align-items:center;gap:10px;padding:9px;border-radius:12px;border:1.5px solid #eef0f3;margin-bottom:8px;position:relative">
+          <div class="av on" style="width:36px;height:36px;font-size:12px;background:${c}">${i}</div>
+          <div style="flex:1"><div style="font-size:12.5px;font-weight:800">${n}</div><div style="font-size:10.5px;color:#16a34a;font-weight:700">● Online · ${r}</div></div>
+          <div style="width:32px;height:32px;border-radius:50%;background:var(--primary);display:grid;place-items:center"><div style="width:15px;height:15px">${symbol()}</div></div>
+        </div>`).join('')}
+      </div>
+      <div class="calling" style="position:absolute;inset:0;background:linear-gradient(160deg,var(--primary2),var(--bg2));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px">
+        <div style="position:relative;width:76px;height:76px">
+          <div class="cr" style="position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.6)"></div>
+          <div class="cr" style="position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.6)"></div>
+          <div class="av" style="position:absolute;inset:0;width:76px;height:76px;font-size:22px;background:#f97316">SL</div></div>
+        <div style="font-size:16px;font-weight:800;margin-top:8px">Calling Sarah Lee…</div>
+        <div style="font-size:12px;font-weight:600;opacity:.8">+1 (555) 014-2290</div>
+        <div class="timer" style="font-size:12px;font-weight:700;opacity:.9">00:00</div>
+        <div style="width:46px;height:46px;border-radius:50%;background:#ef4444;display:grid;place-items:center;margin-top:6px;transform:rotate(135deg)"><div style="width:22px;height:22px">${symbol()}</div></div>
+      </div>
+    </div>
+    <div class="click"></div>${CURSOR}`,
+  render(stage, t) {
+    pulseRings(stage, t, 10);
+    const open = span(t, 2.75, 3.15, 8.6, 8.95, E.back);
+    set($('.pop', stage), { opacity: clamp(open * 1.4), transform: `scale(${0.6 + 0.4 * open}) translateY(${(1 - open) * 14}px)` });
+    set($('.tip', stage), { opacity: 1 - prog(t, 2.5, 2.8) + prog(t, 9, 9.4) });
+    const hover = span(t, 4.4, 4.6, 5.2, 5.3);
+    set($('.agent.a0', stage), { borderColor: hover > 0.5 ? 'var(--primary)' : '#eef0f3', background: hover > 0.5 ? 'rgba(34,197,94,.07)' : '#fff' });
+    const call = prog(t, 5.15, 5.55);
+    set($('.calling', stage), { opacity: call * (1 - prog(t, 8.5, 8.7)), transform: `translateY(${(1 - call) * 20}px)` });
+    stage.querySelectorAll('.cr').forEach((r, i) => { const k = ((t + i * 0.7) % 1.4) / 1.4; set(r, { transform: `scale(${1 + k * 0.6})`, opacity: 1 - k }); });
+    const secs = Math.max(0, Math.floor(t - 5.6));
+    $('.timer', stage).textContent = t > 6.6 ? `00:0${Math.min(9, secs)}` : 'Ringing…';
+    set($('.fab', stage), { transform: `rotate(${t < 2.6 ? Math.sin(t * 28) * 8 * span(t, 0.6, 0.7, 1.3, 1.4) : 0}deg)` });
+    drawCursor(stage, t, [[0, 300, 300], [1.5, 300, 300], [2.6, 612, 368], [3.8, 612, 368], [4.6, 600, 176], [6.4, 600, 176], [9.2, 300, 300], [10, 300, 300]], [2.7, 5.1]);
+  },
+};
+
+// Click To Mail: bubble → form typing → email app chooser → toast.
+SCENES.mail = {
+  page: (s) => siteHero(s) + `
+    <div class="ring"></div><div class="ring r2"></div>
+    <div class="tip">Email us – we reply fast</div>
+    <div class="fab">${symbol()}</div>
+    <div class="pop">
+      <div class="pop-h"><div class="av on" style="background:#f59e0b">MK</div>
+        <div><div class="t1">Mia Khan</div><div class="t2">Usually replies within an hour</div></div></div>
+      <div class="pop-b" style="background:#fff;padding:12px 14px 4px;min-height:0">
+        <div style="font-size:10.5px;font-weight:800;color:#6b7280">SUBJECT</div>
+        <div class="f1" style="margin-top:5px;border:1.5px solid #e5e7eb;border-radius:9px;padding:8px 10px;font-size:12px;font-weight:600;height:33px"></div>
+        <div style="font-size:10.5px;font-weight:800;color:#6b7280;margin-top:9px">MESSAGE</div>
+        <div class="f2" style="margin-top:5px;border:1.5px solid #e5e7eb;border-radius:9px;padding:8px 10px;font-size:12px;font-weight:600;height:52px;line-height:1.4"></div>
+      </div>
+      <div class="pop-f"><div class="send">${symbol()}<span>Send email</span></div></div>
+    </div>
+    <div class="chooser" style="position:absolute;inset:0;z-index:9;background:rgba(17,24,39,.45);display:grid;place-items:center">
+      <div class="ch" style="width:300px;background:#fff;border-radius:16px;padding:16px;box-shadow:0 30px 60px -15px rgba(0,0,0,.5)">
+        <div style="font-size:14px;font-weight:800">Compose new email with</div>
+        <div style="font-size:11px;color:#6b7280;font-weight:600;margin-top:2px">hello@pixelcraft.studio</div>
+        ${[['Gmail in browser', '#ea4335'], ['Outlook in browser', '#0a64d8'], ['Yahoo in browser', '#6001d2'], ['Default email app', '#374151']].map(([n, c], i) => `
+        <div class="opt o${i}" style="display:flex;align-items:center;gap:10px;margin-top:${i ? 6 : 12}px;padding:9px 10px;border-radius:10px;border:1.5px solid #eef0f3;font-size:12.5px;font-weight:700">
+          <span style="width:24px;height:24px;border-radius:7px;background:${c};display:grid;place-items:center"><span style="width:13px;height:13px;display:block">${symbol()}</span></span>${n}</div>`).join('')}
+      </div></div>
+    <div class="toast"><span class="dot">${checkSvg()}</span>Opening Gmail with your message…</div>
+    <div class="click"></div>${CURSOR}`,
+  render(stage, t) {
+    pulseRings(stage, t, 10);
+    const open = span(t, 1.85, 2.2, 8.5, 8.85, E.back);
+    set($('.pop', stage), { opacity: clamp(open * 1.4), transform: `scale(${0.6 + 0.4 * open}) translateY(${(1 - open) * 14}px)` });
+    set($('.tip', stage), { opacity: 1 - prog(t, 1.6, 1.9) + prog(t, 9, 9.4) });
+    $('.f1', stage).textContent = typed('Quote for a new website', t, 2.4, 3.5);
+    $('.f2', stage).textContent = typed('Hi Mia, we would love a redesign for our bakery…', t, 3.6, 5.0);
+    const caret = (Math.floor(t * 3) % 2) && t > 2.3 && t < 5.2;
+    set($('.f2', stage), { borderColor: t > 3.55 && t < 5.2 ? 'var(--primary)' : '#e5e7eb' });
+    set($('.f1', stage), { borderColor: t > 2.35 && t < 3.55 ? 'var(--primary)' : '#e5e7eb' });
+    const ch = span(t, 5.95, 6.25, 7.55, 7.8);
+    set($('.chooser', stage), { opacity: ch });
+    set($('.ch', stage), { transform: `scale(${0.9 + 0.1 * ch})` });
+    const hov = t > 6.75 && t < 7.6;
+    set($('.opt.o0', stage), { borderColor: hov ? 'var(--primary)' : '#eef0f3', background: hov ? '#eff5ff' : '#fff' });
+    const toast = span(t, 7.75, 8.1, 9.0, 9.35, E.back);
+    set($('.toast', stage), { opacity: toast, transform: `translateX(-50%) translateY(${(toast - 1) * 20}px)` });
+    drawCursor(stage, t, [[0, 300, 300], [0.8, 300, 300], [1.7, 612, 368], [2.4, 612, 368], [3.0, 470, 336], [5.2, 470, 336], [5.75, 500, 330], [6.3, 500, 330], [6.9, 300, 168], [7.8, 300, 168], [9.4, 300, 300], [10, 300, 300]], [1.8, 5.85, 7.45]);
+  },
+};
+
+// BizReview: rating summary + auto-sliding Google review cards.
+SCENES.review = {
+  page: (s) => {
+    const reviews = CFG.reviews;
+    return `
+    <div class="nav"><div class="logo"><b></b>${s.name}</div><span>Menu</span><span>About</span><span>Visit</span><span class="cta">${s.cta}</span></div>
+    <div style="position:absolute;left:0;right:0;top:46px;height:118px;background:var(--artbg)">${s.artSvg}</div>
+    <div style="position:absolute;left:26px;top:60px;color:#fff"><div class="eyebrow" style="color:rgba(255,255,255,.85)">${s.eyebrow}</div><h2 style="font-size:26px;font-weight:800;margin-top:6px;letter-spacing:-.02em">${s.title[0]}</h2></div>
+    <div style="position:absolute;left:26px;right:26px;top:180px;display:flex;align-items:center;gap:14px">
+      <div style="font-size:16px;font-weight:800">What our guests say</div>
+      <div class="sum" style="margin-left:auto;display:flex;align-items:center;gap:9px;background:#fff;border:1.5px solid #eef0f3;border-radius:12px;padding:7px 12px;box-shadow:0 6px 16px -8px rgba(0,0,0,.2)">
+        <span class="gdot" style="width:24px;height:24px;border-radius:50%;background:conic-gradient(#ea4335 0 25%,#fbbc04 0 50%,#34a853 0 75%,#4285f4 0);display:grid;place-items:center"><span style="width:14px;height:14px;border-radius:50%;background:#fff;display:block"></span></span>
+        <b class="score" style="font-size:20px;font-weight:800">4.9</b><span class="sstars" style="display:flex;gap:1px">${stars(5, 15)}</span>
+        <span style="font-size:11px;font-weight:700;color:#6b7280">128 reviews</span></div>
+    </div>
+    <div class="vp" style="position:absolute;left:26px;right:26px;top:232px;height:150px;overflow:hidden">
+      <div class="track" style="display:flex;gap:14px;position:absolute;left:0;top:0">
+        ${[...reviews, ...reviews.slice(0, 3)].map((r) => `
+        <div style="flex:none;width:192px;height:146px;border-radius:14px;border:1.5px solid #eef0f3;background:#fff;padding:13px;box-shadow:0 8px 20px -12px rgba(0,0,0,.25)">
+          <div style="display:flex;gap:9px;align-items:center"><div class="av" style="width:32px;height:32px;font-size:11.5px;background:${r.c}">${r.i}</div>
+            <div><div style="font-size:12px;font-weight:800">${r.n}</div><div style="font-size:10px;color:#9ca3af;font-weight:600">${r.d}</div></div></div>
+          <div style="display:flex;gap:1px;margin-top:9px">${stars(5, 12)}</div>
+          <div style="font-size:11px;line-height:1.45;font-weight:600;color:#374151;margin-top:7px">${r.t}</div>
+          <div style="font-size:9.5px;font-weight:700;color:#9ca3af;margin-top:6px">via Google</div>
+        </div>`).join('')}
+      </div></div>
+    <div class="arr" style="position:absolute;right:30px;top:290px;width:30px;height:30px;border-radius:50%;background:#111827;color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px;z-index:5">›</div>
+    <div class="click"></div>${CURSOR}`;
+  },
+  render(stage, t) {
+    // Slide one card every 2.5 s; 4 slides per 10 s loop (track holds a copy of the first 3 to wrap seamlessly).
+    const step = 206;
+    let pos = 0;
+    for (let i = 0; i < 4; i++) pos += prog(t, 1.6 + i * 2.5, 2.3 + i * 2.5, E.inOut);
+    set($('.track', stage), { transform: `translateX(${-(pos % 4) * step}px)` });
+    const fill = prog(t, 0.2, 1.4, E.lin);
+    stage.querySelectorAll('.sstars svg path').forEach((p, i) => p.setAttribute('fill', fill * 5 > i + 0.5 || t > 9.5 || t < 0.2 ? '#f5b400' : '#e5e7eb'));
+    const pulse = span(t, 1.45, 1.6, 1.7, 1.95);
+    set($('.sum', stage), { transform: `scale(${1 + pulse * 0.06})` });
+    const ap = [4.05, 6.55].reduce((m, c) => Math.max(m, span(t, c - 0.08, c, c + 0.05, c + 0.2)), 0);
+    set($('.arr', stage), { transform: `scale(${1 - ap * 0.12})`, background: ap > 0.1 ? 'var(--primary)' : '#111827' });
+    drawCursor(stage, t, [[0, 360, 140], [3.2, 360, 140], [3.9, 620, 305], [7.2, 620, 305], [8.8, 360, 140], [10, 360, 140]], [4.0, 6.5]);
+  },
+};
+
+// iDonate: pick a blood group → matching donors appear → urgent request toast.
+SCENES.donate = {
+  page: (s) => {
+    const groups = ['A+', 'A−', 'B+', 'B−', 'O+', 'O−', 'AB+', 'AB−'];
+    return `
+    <div class="nav"><div class="logo"><b></b>${s.name}</div><span>Donors</span><span>Requests</span><span>About</span><span class="cta">${s.cta}</span></div>
+    <div style="position:absolute;left:26px;top:58px;right:26px">
+      <div class="eyebrow">${s.eyebrow}</div>
+      <h2 style="font-size:25px;font-weight:800;letter-spacing:-.02em;margin-top:6px">${s.title[0]}</h2>
+      <div style="display:flex;gap:7px;margin-top:14px">${groups.map((g, i) => `<span class="bg${i}" style="flex:1;text-align:center;font-size:13px;font-weight:800;padding:9px 0;border-radius:10px;border:1.5px solid #f1d5d7;color:var(--site);background:#fff">${g}</span>`).join('')}</div>
+      <div style="display:flex;gap:10px;margin-top:10px">
+        <div style="flex:1;border:1.5px solid #e5e7eb;border-radius:10px;padding:9px 12px;font-size:12px;font-weight:600;color:#6b7280">📍 Dhaka, Bangladesh</div>
+        <div class="srch" style="background:var(--site);color:#fff;font-size:12px;font-weight:800;padding:10px 18px;border-radius:10px">Search donors</div></div>
+    </div>
+    <div class="empty" style="position:absolute;left:26px;right:26px;top:212px;height:118px;border:1.5px dashed #f1d5d7;border-radius:14px;display:grid;place-items:center;font-size:12.5px;font-weight:700;color:#9ca3af">Choose a blood group to find available donors</div>
+    <div class="res" style="position:absolute;left:26px;right:26px;top:212px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+      ${CFG.donors.map((d, i) => `
+      <div class="dn d${i}" style="border:1.5px solid #eef0f3;border-radius:14px;padding:12px;background:#fff;box-shadow:0 10px 22px -14px rgba(0,0,0,.3)">
+        <div style="display:flex;gap:9px;align-items:center"><div class="av" style="width:34px;height:34px;font-size:12px;background:${d.c}">${d.i}</div>
+          <div><div style="font-size:12.5px;font-weight:800">${d.n}</div><div style="font-size:10px;color:#6b7280;font-weight:600">${d.l}</div></div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:11px">
+          <span style="display:flex;align-items:center;gap:5px;font-size:13px;font-weight:800;color:var(--site)"><span style="width:14px;height:14px;display:block">${glyphDrop()}</span>O+</span>
+          <span style="font-size:10px;font-weight:800;color:#16a34a;background:#dcfce7;padding:4px 8px;border-radius:999px">Available</span></div>
+        <div class="cbtn" style="margin-top:10px;text-align:center;font-size:11px;font-weight:800;padding:7px;border-radius:8px;border:1.5px solid var(--site);color:var(--site)">Contact donor</div>
+      </div>`).join('')}
+    </div>
+    <div class="toast" style="background:#fff;color:#111827;border:1.5px solid #fecaca"><span class="dot" style="background:var(--site)">${checkSvg()}</span>New request: 2 units of O+ at City Hospital</div>
+    <div class="click"></div>${CURSOR}`;
+  },
+  render(stage, t) {
+    const sel = prog(t, 1.7, 1.85) * (1 - prog(t, 9.0, 9.3));
+    set($('.bg4', stage), { background: sel > 0.5 ? 'var(--site)' : '#fff', color: sel > 0.5 ? '#fff' : 'var(--site)', borderColor: sel > 0.5 ? 'var(--site)' : '#f1d5d7', transform: `scale(${1 + span(t, 1.6, 1.7, 1.75, 1.95) * -0.06})` });
+    const sp = span(t, 2.75, 2.85, 2.9, 3.05);
+    set($('.srch', stage), { transform: `scale(${1 - sp * 0.06})` });
+    stage.querySelectorAll('.dn').forEach((d, i) => {
+      const k = span(t, 3.3 + i * 0.22, 3.75 + i * 0.22, 8.9, 9.25, E.back);
+      set(d, { opacity: k, transform: `translateY(${(1 - k) * 18}px)` });
+    });
+    const toast = span(t, 5.6, 6.0, 8.3, 8.65, E.back);
+    set($('.toast', stage), { opacity: toast, transform: `translateX(-50%) translateY(${(toast - 1) * 20}px)` });
+    set($('.empty', stage), { opacity: 1 - span(t, 3.1, 3.35, 9.0, 9.3) });
+    const hv = t > 4.9 && t < 6.6;
+    set($('.d0 .cbtn', stage), { background: hv ? 'var(--site)' : '#fff', color: hv ? '#fff' : 'var(--site)' });
+    drawCursor(stage, t, [[0, 420, 330], [0.9, 420, 330], [1.65, 380, 133], [2.2, 380, 133], [2.8, 590, 178], [3.4, 590, 178], [4.8, 112, 318], [6.7, 112, 318], [9.3, 420, 330], [10, 420, 330]], [1.7, 2.85, 5.6]);
+  },
+};
+function glyphDrop() { return `<svg viewBox="0 0 24 24"><path d="${P.drop}" fill="var(--site)"/></svg>`; }
+
+/* =====================================================================
+   ICON
+   ===================================================================== */
+function buildIcon() {
+  const el = document.getElementById('icon');
+  const ic = CFG.icon;
+  el.innerHTML = `
+    <div class="bg"></div><div class="glow g1"></div><div class="glow g2"></div>
+    <div class="hero-mark">${glyph()}</div>
+    <div class="iring"></div><div class="iring"></div>
+    <div class="ifab">${symbol()}</div>
+    <div class="icard">${ICON_CARDS[CFG.scene]()}</div>`;
+}
+const ICON_CARDS = {
+  chat: () => `<div class="row"><div class="av on" style="background:${CFG.chat.avatarBg}">${CFG.chat.initials}</div><div><div class="l1"></div><div class="l2"></div></div></div>
+     <div class="ityping" style="display:flex;gap:5px;margin-top:16px"><i style="width:9px;height:9px;border-radius:50%;background:#9ca3af;display:block"></i><i style="width:9px;height:9px;border-radius:50%;background:#9ca3af;display:block"></i><i style="width:9px;height:9px;border-radius:50%;background:#9ca3af;display:block"></i></div>
+     <div class="l3 imsg" style="width:150px;background:var(--primary);opacity:.9"></div>`,
+  dial: () => `<div class="row"><div style="position:relative;width:42px;height:42px"><div class="icr" style="position:absolute;inset:0;border-radius:50%;border:2px solid var(--primary)"></div><div class="av" style="position:absolute;inset:0;background:var(--primary)"><div style="width:20px;height:20px">${symbol()}</div></div></div><div><div class="l1" style="width:100px"></div><div class="l2" style="width:70px;background:var(--primary);opacity:.5"></div></div></div>
+     <div class="itimer" style="margin-top:14px;font-size:20px;font-weight:800;color:#111827;letter-spacing:.02em">00:00</div>`,
+  mail: () => `<div class="row"><div class="av" style="background:var(--primary)"><div style="width:20px;height:20px">${symbol()}</div></div><div><div class="l1" style="width:96px"></div><div class="l2"></div></div></div>
+     <div class="l3 itype" style="width:0px;background:#9ca3af"></div>`,
+  review: () => `<div class="row"><div class="av" style="background:conic-gradient(#ea4335 0 25%,#fbbc04 0 50%,#34a853 0 75%,#4285f4 0)"><span style="width:22px;height:22px;border-radius:50%;background:#fff;display:block"></span></div><div><div style="font-size:26px;font-weight:800;color:#111827;line-height:1">4.9</div></div></div>
+     <div class="istars" style="display:flex;gap:3px;margin-top:12px">${stars(5, 24)}</div>`,
+  donate: () => `<div class="row"><div class="av" style="background:var(--primary);font-size:15px">O+</div><div><div class="l1" style="width:100px"></div><div class="l2" style="width:60px"></div></div></div>
+     <div class="row" style="margin-top:13px;gap:8px"><span class="iok" style="font-size:12px;font-weight:800;color:#16a34a;background:#dcfce7;padding:5px 10px;border-radius:999px">Donor found</span></div>`,
+};
+
+function renderIcon(t) {
+  const el = document.getElementById('icon');
+  const L = 9;
+  // Phase A: hero glyph (0–2.6 s, and back at 8.2–9 s).
+  const toBubble = prog(t, 2.5, 3.15, E.inOut);
+  const back = prog(t, 7.75, 8.6, E.inOut);
+  const k = toBubble * (1 - back); // 0 = hero, 1 = bubble scene
+  const bob = Math.sin((t / L) * Math.PI * 4) * 3 * (1 - k);
+  set($('.hero-mark', el), { opacity: 1 - prog(k, 0.35, 0.8, E.lin), transform: `translate(${k * 62}px, ${k * 62 + bob}px) scale(${1 - k * 0.6})` });
+  const f = prog(k, 0.45, 1, E.back);
+  set($('.ifab', el), { opacity: prog(k, 0.4, 0.75, E.lin), transform: `scale(${0.5 + 0.5 * f})` });
+  // Rings around the floating button.
+  el.querySelectorAll('.iring').forEach((r, i) => {
+    const p = ((t + i * 0.8) % 1.6) / 1.6;
+    set(r, { transform: `scale(${1 + p * 0.75})`, opacity: (1 - p) * 0.8 * prog(t, 3.2, 3.5) * (1 - prog(t, 7.4, 7.7)) });
+  });
+  // Card.
+  const c = span(t, 3.5, 3.95, 7.1, 7.55, E.back);
+  set($('.icard', el), { opacity: clamp(c * 1.5), transform: `scale(${0.55 + 0.45 * c}) translateY(${(1 - c) * 18}px)` });
+  ICON_RENDER[CFG.scene]?.(el, t);
+}
+const ICON_RENDER = {
+  chat(el, t) {
+    const ty = t < 5.2;
+    set($('.ityping', el), { display: ty ? 'flex' : 'none' });
+    el.querySelectorAll('.ityping i').forEach((d, i) => set(d, { transform: `translateY(${Math.sin(t * 9 - i) * 2.5}px)` }));
+    const m = prog(t, 5.2, 5.6, E.back);
+    set($('.imsg', el), { display: ty ? 'none' : 'block', width: `${40 + 130 * m}px` });
+  },
+  dial(el, t) {
+    el.querySelectorAll('.icr').forEach((r) => { const p = (t % 1.2) / 1.2; set(r, { transform: `scale(${1 + p * 0.7})`, opacity: 1 - p }); });
+    $('.itimer', el).textContent = t < 4.8 ? 'Calling…' : `00:0${Math.min(9, Math.floor(t - 4.8))}`;
+    set($('.ifab', el), { rotate: `${t > 3.2 && t < 4.4 ? Math.sin(t * 30) * 10 : 0}deg` });
+  },
+  mail(el, t) {
+    const w = prog(t, 4.2, 5.6, E.lin);
+    set($('.itype', el), { width: `${w * 170}px`, background: t > 6.1 ? '#22c55e' : '#9ca3af' });
+  },
+  review(el, t) {
+    el.querySelectorAll('.istars svg path').forEach((p, i) => p.setAttribute('fill', t > 4.1 + i * 0.3 ? '#f5b400' : '#e5e7eb'));
+  },
+  donate(el, t) {
+    const ok = prog(t, 5.0, 5.4, E.back);
+    set($('.iok', el), { opacity: ok, transform: `scale(${0.7 + 0.3 * ok})` });
+    set($('.ifab', el), { scale: `${(t > 3.2 && t < 7.4 ? 1 + Math.max(0, Math.sin(t * 7)) * 0.07 : 1)}` });
+  },
+};
+
+/* ---------- Entry points used by render.js ---------- */
+if (KIND === 'banner') buildBanner(); else buildIcon();
+window.renderFrame = (t) => {
+  if (KIND === 'banner') SCENES[CFG.scene].render(document.getElementById('banner'), t);
+  else renderIcon(t);
+};
+const QS = new URLSearchParams(location.search);
+window.renderFrame(Number(QS.get('t')) || 0);
+if (QS.get('play')) {
+  const L = KIND === 'banner' ? 10 : 9, start = performance.now();
+  const tick = (now) => { window.renderFrame(((now - start) / 1000) % L); requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

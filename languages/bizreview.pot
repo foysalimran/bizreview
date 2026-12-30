@@ -1,0 +1,989 @@
+# Copyright (C) 2026 ThemeAtelier
+# This file is distributed under the GPL2.
+msgid ""
+msgstr ""
+"Project-Id-Version: BizReview – Google Reviews Widget, Slider & Grid 1.6.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bizreview\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-30T03:37:08+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: bizreview\n"
+
+#. Plugin Name of the plugin
+#: bizreview.php
+msgid "BizReview – Google Reviews Widget, Slider & Grid"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: bizreview.php
+msgid "https://wordpress.org/plugins/bizreview/"
+msgstr ""
+
+#. Description of the plugin
+#: bizreview.php
+msgid "Show your Google Business reviews and rating with a block, shortcode, widget or Elementor widget, in modern grid, slider, list, masonry and badge layouts."
+msgstr ""
+
+#. Author of the plugin
+#: bizreview.php
+msgid "ThemeAtelier"
+msgstr ""
+
+#. Author URI of the plugin
+#: bizreview.php
+msgid "https://themeatelier.net/"
+msgstr ""
+
+#: admin/admin.php:33
+#: admin/admin.php:34
+#: admin/admin.php:150
+#: admin/admin.php:156
+#: view/elementor-widgets/elementor-widget.php:198
+msgid "BizReview"
+msgstr ""
+
+#: admin/admin.php:42
+msgid "👑 Upgrade to Pro!"
+msgstr ""
+
+#: admin/admin.php:59
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: admin/admin.php:91
+#: admin/admin.php:252
+msgid "Places API (New)"
+msgstr ""
+
+#: admin/admin.php:92
+#: admin/admin.php:253
+msgid "Places API (Legacy)"
+msgstr ""
+
+#. translators: %d: number of cached places.
+#: admin/admin.php:119
+#, php-format
+msgid "Cleared %d cached place. Reviews will be fetched again on the next page view."
+msgid_plural "Cleared %d cached places. Reviews will be fetched again on the next page view."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/admin.php:157
+msgid "Google reviews for your website"
+msgstr ""
+
+#: admin/admin.php:161
+msgid "Setup guide"
+msgstr ""
+
+#: admin/admin.php:162
+msgid "Support"
+msgstr ""
+
+#: admin/admin.php:163
+#: admin/admin.php:389
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: admin/admin.php:170
+msgid "Settings saved."
+msgstr ""
+
+#: admin/admin.php:175
+msgid "BizReview settings"
+msgstr ""
+
+#: admin/admin.php:176
+msgid "Get Started"
+msgstr ""
+
+#: admin/admin.php:177
+msgid "Google Settings"
+msgstr ""
+
+#: admin/admin.php:178
+#: admin/admin.php:287
+msgid "Shortcode Builder"
+msgstr ""
+
+#: admin/admin.php:179
+msgid "Facebook, Yelp & Custom"
+msgstr ""
+
+#: admin/admin.php:179
+msgid "Pro"
+msgstr ""
+
+#: admin/admin.php:186
+msgid "Setup checklist"
+msgstr ""
+
+#: admin/admin.php:189
+msgid "Create a Google API key"
+msgstr ""
+
+#: admin/admin.php:190
+msgid "In Google Cloud, enable “Places API (New)” and create an API key."
+msgstr ""
+
+#: admin/admin.php:190
+msgid "How to get a key"
+msgstr ""
+
+#: admin/admin.php:193
+#: admin/admin.php:244
+msgid "Find your Place ID"
+msgstr ""
+
+#: admin/admin.php:194
+msgid "Search for your business with Google’s Place ID Finder and copy the ID."
+msgstr ""
+
+#: admin/admin.php:194
+msgid "Open Place ID Finder"
+msgstr ""
+
+#: admin/admin.php:197
+msgid "Save and test"
+msgstr ""
+
+#: admin/admin.php:198
+msgid "Enter both on the Google Settings tab and click “Test connection”."
+msgstr ""
+
+#: admin/admin.php:198
+msgid "Go to Google Settings"
+msgstr ""
+
+#: admin/admin.php:201
+msgid "Show your reviews"
+msgstr ""
+
+#: admin/admin.php:202
+msgid "Use the “Google Reviews (BizReview)” block, the Elementor widget, the sidebar widget or a shortcode."
+msgstr ""
+
+#: admin/admin.php:202
+msgid "Build a shortcode"
+msgstr ""
+
+#: admin/admin.php:207
+msgid "Quick start"
+msgstr ""
+
+#: admin/admin.php:208
+msgid "Paste this shortcode into any page or post to show your reviews in a modern grid:"
+msgstr ""
+
+#: admin/admin.php:211
+#: admin/admin.php:357
+#: inc/class-enqueue.php:135
+msgid "Copy"
+msgstr ""
+
+#: admin/admin.php:213
+msgid "Good to know"
+msgstr ""
+
+#: admin/admin.php:215
+msgid "Google’s API returns up to 5 reviews per place, chosen by Google."
+msgstr ""
+
+#: admin/admin.php:216
+msgid "Reviews are cached, so Google is contacted at most once per cache period for each place."
+msgstr ""
+
+#: admin/admin.php:217
+msgid "Styles and scripts load only on pages that show reviews."
+msgstr ""
+
+#: admin/admin.php:218
+msgid "If reviews are missing, administrators see the reason on the page; visitors see nothing."
+msgstr ""
+
+#: admin/admin.php:228
+msgid "Google Places connection"
+msgstr ""
+
+#: admin/admin.php:231
+msgid "Google API key"
+msgstr ""
+
+#: admin/admin.php:235
+#: view/elementor-widgets/widgets/google-review.php:137
+msgid "Hide"
+msgstr ""
+
+#: admin/admin.php:235
+#: view/elementor-widgets/widgets/google-review.php:136
+msgid "Show"
+msgstr ""
+
+#: admin/admin.php:237
+msgid "Restrict the key to the Places API in Google Cloud. Requests are sent from your server, so use an IP restriction (or none), not a website restriction."
+msgstr ""
+
+#: admin/admin.php:241
+#: admin/admin.php:298
+msgid "Default Place ID"
+msgstr ""
+
+#: admin/admin.php:244
+msgid "Used whenever a shortcode, block or widget does not set its own Place ID."
+msgstr ""
+
+#: admin/admin.php:248
+msgid "Google API"
+msgstr ""
+
+#: admin/admin.php:251
+msgid "Automatic (recommended)"
+msgstr ""
+
+#: admin/admin.php:255
+msgid "Automatic uses the Places API (New) and falls back to the legacy API for older keys. Google no longer lets new projects enable the legacy API."
+msgstr ""
+
+#: admin/admin.php:259
+msgid "Review language"
+msgstr ""
+
+#: admin/admin.php:262
+msgid "Optional language code such as en, de or pt-BR. Google may translate reviews into it. Leave empty to let Google decide."
+msgstr ""
+
+#: admin/admin.php:266
+msgid "Refresh reviews every"
+msgstr ""
+
+#: admin/admin.php:268
+msgid "hours"
+msgstr ""
+
+#: admin/admin.php:269
+msgid "Shorter periods show new reviews sooner but use more API requests."
+msgstr ""
+
+#: admin/admin.php:275
+msgid "Save Changes"
+msgstr ""
+
+#: admin/admin.php:276
+msgid "Test connection"
+msgstr ""
+
+#: admin/admin.php:277
+msgid "Clear review cache"
+msgstr ""
+
+#: admin/admin.php:288
+msgid "Choose options, preview the result and copy the shortcode."
+msgstr ""
+
+#: admin/admin.php:290
+#: view/elementor-widgets/widgets/google-review.php:123
+#: view/blocks/google-reviews/index.js:51
+#: view/blocks/google-reviews/index.js:53
+msgid "Layout"
+msgstr ""
+
+#: admin/admin.php:297
+#: view/elementor-widgets/widgets/google-review.php:113
+#: view/blocks/google-reviews/index.js:59
+msgid "Place ID"
+msgstr ""
+
+#: admin/admin.php:301
+msgid "Max reviews"
+msgstr ""
+
+#: admin/admin.php:304
+msgid "Min rating"
+msgstr ""
+
+#: admin/admin.php:308
+#: view/elementor-widgets/widgets/google-review.php:166
+#: view/blocks/google-reviews/index.js:103
+msgid "Order"
+msgstr ""
+
+#: admin/admin.php:310
+#: view/elementor-widgets/widgets/google-review.php:170
+#: view/blocks/google-reviews/index.js:106
+msgid "Most relevant (Google)"
+msgstr ""
+
+#: admin/admin.php:311
+#: view/elementor-widgets/widgets/google-review.php:171
+#: view/blocks/google-reviews/index.js:107
+msgid "Newest first"
+msgstr ""
+
+#: admin/admin.php:312
+#: view/elementor-widgets/widgets/google-review.php:172
+#: view/blocks/google-reviews/index.js:108
+msgid "Highest rating first"
+msgstr ""
+
+#: admin/admin.php:313
+#: view/elementor-widgets/widgets/google-review.php:173
+#: view/blocks/google-reviews/index.js:109
+msgid "Lowest rating first"
+msgstr ""
+
+#: admin/admin.php:316
+#: view/blocks/google-reviews/index.js:65
+msgid "Show business summary"
+msgstr ""
+
+#: admin/admin.php:317
+#: view/elementor-widgets/widgets/google-review.php:181
+#: view/blocks/google-reviews/index.js:114
+msgid "Hide reviews without text"
+msgstr ""
+
+#: admin/admin.php:320
+msgid "Modern layout options"
+msgstr ""
+
+#: admin/admin.php:322
+#: view/elementor-widgets/widgets/google-review.php:191
+#: view/blocks/google-reviews/index.js:70
+msgid "Columns"
+msgstr ""
+
+#: admin/admin.php:325
+#: view/elementor-widgets/widgets/google-review.php:207
+#: view/blocks/google-reviews/index.js:129
+msgid "Lines before “Read more”"
+msgstr ""
+
+#: admin/admin.php:329
+#: view/elementor-widgets/widgets/google-review.php:220
+msgid "“Write a review” button"
+msgstr ""
+
+#: admin/admin.php:330
+#: view/elementor-widgets/widgets/google-review.php:231
+msgid "Review date"
+msgstr ""
+
+#: admin/admin.php:331
+msgid "Autoplay (slider)"
+msgstr ""
+
+#: admin/admin.php:333
+#: view/blocks/google-reviews/index.js:142
+msgid "Accent"
+msgstr ""
+
+#: admin/admin.php:334
+msgid "Card"
+msgstr ""
+
+#: admin/admin.php:335
+#: view/blocks/google-reviews/index.js:144
+msgid "Text"
+msgstr ""
+
+#: admin/admin.php:337
+msgid "Corner radius (px)"
+msgstr ""
+
+#: admin/admin.php:343
+#: view/elementor-widgets/widgets/google-review.php:256
+msgid "Section"
+msgstr ""
+
+#: admin/admin.php:345
+#: view/blocks/google-reviews/index.js:154
+msgid "Padding top"
+msgstr ""
+
+#: admin/admin.php:346
+#: view/blocks/google-reviews/index.js:161
+msgid "Padding bottom"
+msgstr ""
+
+#: admin/admin.php:348
+msgid "Background"
+msgstr ""
+
+#: admin/admin.php:354
+msgid "Your shortcode"
+msgstr ""
+
+#: admin/admin.php:361
+msgid "Preview"
+msgstr ""
+
+#: admin/admin.php:363
+msgid "Save your Google API key to see a live preview."
+msgstr ""
+
+#: admin/admin.php:374
+msgid "Show your own reviews with BizReview Pro"
+msgstr ""
+
+#: admin/admin.php:377
+msgid "Your own reviews"
+msgstr ""
+
+#: admin/admin.php:378
+msgid "Add as many reviews and testimonials as you like, from any source, and group them in categories."
+msgstr ""
+
+#: admin/admin.php:381
+msgid "Rating badges"
+msgstr ""
+
+#: admin/admin.php:382
+msgid "Link to your review profiles with badges that show your rating and number of reviews."
+msgstr ""
+
+#: admin/admin.php:385
+msgid "Facebook and Yelp"
+msgstr ""
+
+#: admin/admin.php:386
+msgid "Show Facebook recommendations with your own Page access token, and Yelp excerpts with your own Yelp API plan."
+msgstr ""
+
+#: bizreview.php:75
+msgid "Settings"
+msgstr ""
+
+#: bizreview.php:85
+msgid "Go Pro!"
+msgstr ""
+
+#: inc/class-enqueue.php:134
+msgid "Copied!"
+msgstr ""
+
+#: inc/class-enqueue.php:136
+msgid "Testing…"
+msgstr ""
+
+#: inc/class-enqueue.php:137
+msgid "Loading preview…"
+msgstr ""
+
+#: inc/class-enqueue.php:138
+msgid "Request failed. Please try again."
+msgstr ""
+
+#. translators: %s: star rating, e.g. 4.5.
+#: inc/functions.php:64
+#: view/google-frontend/class-bizreview-modern-layout.php:288
+#, php-format
+msgid "Rated %s out of 5"
+msgstr ""
+
+#. translators: %s: number of reviews.
+#: inc/functions.php:126
+#: inc/functions.php:188
+#, php-format
+msgid "Based on %s reviews"
+msgstr ""
+
+#: inc/functions.php:132
+#: view/widgets/widget-google-review.php:131
+msgid "Powered by google."
+msgstr ""
+
+#: inc/functions.php:165
+msgid "Address: "
+msgstr ""
+
+#: inc/functions.php:171
+msgid "Phone Number: "
+msgstr ""
+
+#: inc/functions.php:232
+msgid "Modern Grid"
+msgstr ""
+
+#: inc/functions.php:233
+msgid "Modern Slider"
+msgstr ""
+
+#: inc/functions.php:234
+msgid "Modern List"
+msgstr ""
+
+#: inc/functions.php:235
+msgid "Modern Masonry"
+msgstr ""
+
+#: inc/functions.php:236
+msgid "Rating Badge"
+msgstr ""
+
+#: inc/functions.php:239
+msgid "Style 1 (Grid)"
+msgstr ""
+
+#: inc/functions.php:240
+msgid "Style 2 (Grid)"
+msgstr ""
+
+#: inc/functions.php:241
+msgid "Style 3 (Grid)"
+msgstr ""
+
+#: inc/functions.php:242
+msgid "Style 4 (Grid)"
+msgstr ""
+
+#: inc/functions.php:243
+msgid "Style 5 (Grid)"
+msgstr ""
+
+#: inc/functions.php:244
+msgid "Style 6 (Grid)"
+msgstr ""
+
+#: inc/functions.php:245
+msgid "Style 7 (Grid)"
+msgstr ""
+
+#: inc/functions.php:246
+msgid "Style 8 (Masonry)"
+msgstr ""
+
+#: inc/functions.php:247
+msgid "Style 9 (Slider)"
+msgstr ""
+
+#: inc/functions.php:248
+msgid "Style 10 (Slider)"
+msgstr ""
+
+#: inc/functions.php:249
+msgid "Style 11 (Slider)"
+msgstr ""
+
+#: inc/functions.php:250
+msgid "Style 12 (Slider)"
+msgstr ""
+
+#: inc/functions.php:251
+msgid "Style 13 (Slider)"
+msgstr ""
+
+#: inc/functions.php:252
+msgid "Style 14 (Slider)"
+msgstr ""
+
+#: inc/functions.php:442
+msgid "BizReview:"
+msgstr ""
+
+#: inc/functions.php:443
+msgid "Google returned no data for this place."
+msgstr ""
+
+#: inc/functions.php:445
+msgid "Check the settings"
+msgstr ""
+
+#: inc/functions.php:446
+msgid "Only administrators see this message."
+msgstr ""
+
+#: inc/google-review/google-api-config.php:96
+msgid "No Google API key has been saved."
+msgstr ""
+
+#: inc/google-review/google-api-config.php:100
+msgid "No Place ID was given and no global Place ID has been saved."
+msgstr ""
+
+#. translators: %s: error message returned by Google.
+#: inc/google-review/google-api-config.php:209
+#, php-format
+msgid "Places API (New): %s"
+msgstr ""
+
+#: inc/google-review/google-api-config.php:210
+msgid "unknown error"
+msgstr ""
+
+#: inc/google-review/google-api-config.php:215
+msgid "Places API (New) returned no place for this Place ID."
+msgstr ""
+
+#. translators: 1: status code returned by Google, 2: error message.
+#: inc/google-review/google-api-config.php:255
+#, php-format
+msgid "Places API (Legacy): %1$s.%2$s"
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: inc/google-review/google-api-config.php:286
+#, php-format
+msgid "Google returned an unreadable response (HTTP %d)."
+msgstr ""
+
+#: view/elementor-widgets/elementor-widget.php:102
+#: view/elementor-widgets/elementor-widget.php:118
+msgid "Cheatin&#8217; huh?"
+msgstr ""
+
+#. translators: 1: PHP 2: Required PHP version
+#: view/elementor-widgets/elementor-widget.php:197
+#, php-format
+msgid "\"%1$s\" requires \"%2$s\" version %3$s or greater."
+msgstr ""
+
+#: view/elementor-widgets/elementor-widget.php:199
+msgid "PHP"
+msgstr ""
+
+#: view/elementor-widgets/elementor-widget.php:215
+msgid "BizReview Review Elements"
+msgstr ""
+
+#: view/elementor-widgets/widgets/google-review.php:28
+#: view/widgets/widget-google-review.php:149
+msgid "Google Review"
+msgstr ""
+
+#: view/elementor-widgets/widgets/google-review.php:106
+msgid "Google Review Settings"
+msgstr ""
+
+#: view/elementor-widgets/widgets/google-review.php:116
+msgid "Leave empty to use the global Place ID from BizReview settings."
+msgstr ""
+
+#: view/elementor-widgets/widgets/google-review.php:116
+msgid "Find a Place ID"
+msgstr ""
+
+#: view/elementor-widgets/widgets/google-review.php:134
+msgid "Place Info"
+msgstr ""
+
+#: view/elementor-widgets/widgets/google-review.php:146
+msgid "Max Rows"
+msgstr ""
+
+#: view/elementor-widgets/widgets/google-review.php:156
+msgid "Min Rating"
+msgstr ""
+
+#: view/elementor-widgets/widgets/google-review.php:208
+#: view/blocks/google-reviews/index.js:130
+msgid "0 shows the full text."
+msgstr ""
+
+#: view/elementor-widgets/widgets/google-review.php:242
+#: view/blocks/google-reviews/index.js:77
+msgid "Autoplay"
+msgstr ""
+
+#: view/elementor-widgets/widgets/google-review.php:264
+msgid "Section Padding Top"
+msgstr ""
+
+#: view/elementor-widgets/widgets/google-review.php:273
+msgid "Section Padding Bottom"
+msgstr ""
+
+#: view/elementor-widgets/widgets/google-review.php:282
+msgid "Section Background Color"
+msgstr ""
+
+#: view/elementor-widgets/widgets/google-review.php:291
+msgid "Accent Color"
+msgstr ""
+
+#: view/elementor-widgets/widgets/google-review.php:300
+msgid "Card Background"
+msgstr ""
+
+#: view/elementor-widgets/widgets/google-review.php:309
+msgid "Text Color"
+msgstr ""
+
+#: view/elementor-widgets/widgets/google-review.php:318
+msgid "Corner Radius (px)"
+msgstr ""
+
+#. translators: %s: business name.
+#: view/google-frontend/class-bizreview-modern-layout.php:51
+#, php-format
+msgid "Google reviews of %s"
+msgstr ""
+
+#. translators: %s: business name.
+#: view/google-frontend/class-bizreview-modern-layout.php:51
+msgid "Google reviews"
+msgstr ""
+
+#: view/google-frontend/class-bizreview-modern-layout.php:70
+msgid "No reviews to show yet."
+msgstr ""
+
+#: view/google-frontend/class-bizreview-modern-layout.php:82
+msgid "Reviews from Google"
+msgstr ""
+
+#: view/google-frontend/class-bizreview-modern-layout.php:124
+#: view/blocks/google-reviews/index.js:188
+msgid "Google Reviews"
+msgstr ""
+
+#. translators: %s: number of reviews.
+#: view/google-frontend/class-bizreview-modern-layout.php:142
+#, php-format
+msgid "Based on %s review"
+msgid_plural "Based on %s reviews"
+msgstr[0] ""
+msgstr[1] ""
+
+#: view/google-frontend/class-bizreview-modern-layout.php:153
+msgid "Write a review"
+msgstr ""
+
+#: view/google-frontend/class-bizreview-modern-layout.php:153
+msgid "(opens Google in a new tab)"
+msgstr ""
+
+#: view/google-frontend/class-bizreview-modern-layout.php:175
+msgid "Google Rating"
+msgstr ""
+
+#. translators: %s: number of reviews.
+#: view/google-frontend/class-bizreview-modern-layout.php:184
+#, php-format
+msgid "%s review"
+msgid_plural "%s reviews"
+msgstr[0] ""
+msgstr[1] ""
+
+#: view/google-frontend/class-bizreview-modern-layout.php:202
+msgid "carousel"
+msgstr ""
+
+#: view/google-frontend/class-bizreview-modern-layout.php:202
+#: view/blocks/google-reviews/index.js:86
+msgid "Reviews"
+msgstr ""
+
+#. translators: 1: slide number, 2: number of slides.
+#: view/google-frontend/class-bizreview-modern-layout.php:208
+#, php-format
+msgid "%1$d of %2$d"
+msgstr ""
+
+#: view/google-frontend/class-bizreview-modern-layout.php:213
+msgid "Previous reviews"
+msgstr ""
+
+#: view/google-frontend/class-bizreview-modern-layout.php:214
+msgid "Next reviews"
+msgstr ""
+
+#: view/google-frontend/class-bizreview-modern-layout.php:237
+msgid "slide"
+msgstr ""
+
+#: view/google-frontend/class-bizreview-modern-layout.php:262
+msgid "Posted on Google"
+msgstr ""
+
+#: view/google-frontend/class-bizreview-modern-layout.php:270
+msgid "Show less"
+msgstr ""
+
+#: view/google-frontend/class-bizreview-modern-layout.php:270
+msgid "Read more"
+msgstr ""
+
+#: view/google-frontend/class-google-review-templates.php:81
+#: view/google-frontend/class-google-review-templates.php:165
+#: view/google-frontend/class-google-review-templates.php:254
+#: view/google-frontend/class-google-review-templates.php:334
+#: view/google-frontend/class-google-review-templates.php:430
+#: view/google-frontend/class-google-review-templates.php:527
+#: view/google-frontend/class-google-review-templates.php:611
+#: view/google-frontend/class-google-review-templates.php:701
+#: view/google-frontend/class-google-review-templates.php:789
+#: view/google-frontend/class-google-review-templates.php:883
+#: view/google-frontend/class-google-review-templates.php:974
+#: view/google-frontend/class-google-review-templates.php:1069
+#: view/google-frontend/class-google-review-templates.php:1161
+#: view/google-frontend/class-google-review-templates.php:1239
+#: view/widgets/widget-google-review.php:108
+msgid "via Google"
+msgstr ""
+
+#: view/widgets/widget-google-review.php:31
+msgid "Google Review [BizReview]"
+msgstr ""
+
+#: view/widgets/widget-google-review.php:34
+msgid "Add google review widget."
+msgstr ""
+
+#: view/widgets/widget-google-review.php:133
+msgid "Write a review on Google"
+msgstr ""
+
+#: view/widgets/widget-google-review.php:183
+msgid "Title:"
+msgstr ""
+
+#: view/widgets/widget-google-review.php:187
+msgid "Place ID:"
+msgstr ""
+
+#: view/widgets/widget-google-review.php:191
+msgid "Minimum Rating:"
+msgstr ""
+
+#: view/widgets/widget-google-review.php:193
+#: view/widgets/widget-google-review.php:203
+msgid "1"
+msgstr ""
+
+#: view/widgets/widget-google-review.php:194
+#: view/widgets/widget-google-review.php:204
+msgid "2"
+msgstr ""
+
+#: view/widgets/widget-google-review.php:195
+#: view/widgets/widget-google-review.php:205
+msgid "3"
+msgstr ""
+
+#: view/widgets/widget-google-review.php:196
+#: view/widgets/widget-google-review.php:206
+msgid "4"
+msgstr ""
+
+#: view/widgets/widget-google-review.php:197
+#: view/widgets/widget-google-review.php:207
+msgid "5"
+msgstr ""
+
+#: view/widgets/widget-google-review.php:201
+msgid "Max Rows:"
+msgstr ""
+
+#: view/widgets/widget-google-review.php:211
+msgid "Place Info Show:"
+msgstr ""
+
+#: view/widgets/widget-google-review.php:215
+msgid "Show “Write a review” link:"
+msgstr ""
+
+#. translators: 1: opening link tag, 2: closing link tag.
+#: view/widgets/widget-google-review.php:218
+#, php-format
+msgid "Find google %1$s place id %2$s"
+msgstr ""
+
+#: view/blocks/google-reviews/index.js:60
+msgid "Leave empty to use the global Place ID from the settings."
+msgstr ""
+
+#: view/blocks/google-reviews/index.js:65
+msgid "Show business name"
+msgstr ""
+
+#: view/blocks/google-reviews/index.js:78
+msgid "Pauses on hover and focus, and never runs for visitors who prefer reduced motion."
+msgstr ""
+
+#: view/blocks/google-reviews/index.js:88
+msgid "Maximum reviews"
+msgstr ""
+
+#: view/blocks/google-reviews/index.js:89
+msgid "Google returns up to 5 reviews per place."
+msgstr ""
+
+#: view/blocks/google-reviews/index.js:96
+msgid "Minimum rating"
+msgstr ""
+
+#: view/blocks/google-reviews/index.js:119
+msgid "Show review date"
+msgstr ""
+
+#: view/blocks/google-reviews/index.js:124
+msgid "Show “Write a review” button"
+msgstr ""
+
+#: view/blocks/google-reviews/index.js:140
+msgid "Style"
+msgstr ""
+
+#: view/blocks/google-reviews/index.js:141
+msgid "Section background"
+msgstr ""
+
+#: view/blocks/google-reviews/index.js:143
+msgid "Card background"
+msgstr ""
+
+#: view/blocks/google-reviews/index.js:146
+msgid "Corner radius"
+msgstr ""
+
+#: view/blocks/google-reviews/index.js:172
+msgid "Add your Google API key in BizReview settings to show reviews."
+msgstr ""
+
+#: view/blocks/google-reviews/index.js:174
+msgid "Open settings"
+msgstr ""
+
+#: view/blocks/google-reviews/index.js:189
+msgid "No reviews to show. Check the Place ID and your API key in BizReview settings."
+msgstr ""
+
+#: view/blocks/google-reviews/block.json
+msgctxt "block title"
+msgid "Google Reviews (BizReview)"
+msgstr ""
+
+#: view/blocks/google-reviews/block.json
+msgctxt "block description"
+msgid "Show your Google Business reviews and rating in a grid, slider, list, masonry or badge layout."
+msgstr ""
+
+#: view/blocks/google-reviews/block.json
+msgctxt "block keyword"
+msgid "google"
+msgstr ""
+
+#: view/blocks/google-reviews/block.json
+msgctxt "block keyword"
+msgid "reviews"
+msgstr ""
+
+#: view/blocks/google-reviews/block.json
+msgctxt "block keyword"
+msgid "rating"
+msgstr ""
+
+#: view/blocks/google-reviews/block.json
+msgctxt "block keyword"
+msgid "testimonials"
+msgstr ""
+
+#: view/blocks/google-reviews/block.json
+msgctxt "block keyword"
+msgid "bizreview"
+msgstr ""

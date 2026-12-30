@@ -1,0 +1,41 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bizreview/google-reviews",
+	"title": "Google Reviews (BizReview)",
+	"category": "widgets",
+	"icon": "star-filled",
+	"description": "Show your Google Business reviews and rating in a grid, slider, list, masonry or badge layout.",
+	"keywords": [ "google", "reviews", "rating", "testimonials", "bizreview" ],
+	"textdomain": "bizreview",
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"attributes": {
+		"template": { "type": "string", "default": "grid" },
+		"place_id": { "type": "string", "default": "" },
+		"place_info": { "type": "string", "default": "show" },
+		"max_rows": { "type": "number", "default": 5 },
+		"min_rating": { "type": "number", "default": 1 },
+		"sort": { "type": "string", "default": "default" },
+		"hide_empty": { "type": "boolean", "default": false },
+		"columns": { "type": "number", "default": 3 },
+		"lines": { "type": "number", "default": 5 },
+		"write_review": { "type": "boolean", "default": true },
+		"show_date": { "type": "boolean", "default": true },
+		"autoplay": { "type": "boolean", "default": false },
+		"padding_top": { "type": "number", "default": 50 },
+		"padding_bottom": { "type": "number", "default": 50 },
+		"bg_color": { "type": "string", "default": "" },
+		"accent_color": { "type": "string", "default": "" },
+		"card_color": { "type": "string", "default": "" },
+		"text_color": { "type": "string", "default": "" },
+		"radius": { "type": "number" }
+	},
+	"example": {
+		"attributes": { "template": "grid" }
+	},
+	"editorScript": "bizreview-block-editor",
+	"editorStyle": "bizreview-block-editor"
+}

@@ -1,0 +1,68 @@
+name: Deploy to WordPress.org
+
+on:
+  push:
+    tags:
+      - "*.*.*"
+
+permissions:
+  contents: read
+
+jobs:
+  # Release gate: the deploy job runs only when php74 passed on the exact
+  # commit being tagged.
+  gate:
+    name: Required checks on the tagged commit
+    runs-on: ubuntu-latest
+    permissions:
+      checks: read
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: php74 passed on this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/require-checks.sh "$GITHUB_REPOSITORY" "$GITHUB_SHA" php74
+
+  deploy:
+    name: Deploy
+    needs: gate
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Check versions match the tag
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          header=$(sed -nE 's/^[[:space:]]*Version:[[:space:]]*([^[:space:]]+).*/\1/p' bizreview.php | head -n 1)
+          constant=$(sed -nE "s/.*define\('BIZREVIEW_VERSION',[[:space:]]*'([^']+)'.*/\1/p" bizreview.php | head -n 1)
+          stable=$(sed -nE 's/^Stable tag:[[:space:]]*([^[:space:]]+).*/\1/p' readme.txt | head -n 1)
+          echo "tag=$TAG header=$header constant=$constant stable=$stable"
+          if [ "$TAG" != "$header" ] || [ "$TAG" != "$constant" ] || [ "$TAG" != "$stable" ]; then
+            echo "::error::Version mismatch: tag=$TAG header=$header constant=$constant stable=$stable"
+            exit 1
+          fi
+
+      - name: Deploy to WordPress.org
+        id: deploy
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        with:
+          generate-zip: true
+          dry-run: true
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: bizreview
+
+      - name: Create draft GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.deploy.outputs.zip-path }}
+          draft: true
+          generate_release_notes: true

@@ -1,0 +1,6 @@
+/* Classic sliders are shown as a static row in the editor preview. */
+.wp-block-bizreview-google-reviews .owl-carousel { display: flex !important; gap: 20px; overflow-x: auto; }
+.wp-block-bizreview-google-reviews .owl-carousel > * { flex: 0 0 min(100%, 360px); }
+.wp-block-bizreview-google-reviews .biz-review-more { max-height: 9em; overflow: hidden; }
+.wp-block-bizreview-google-reviews a { pointer-events: none; }
+.bizreview-block-color { margin-bottom: 16px; }

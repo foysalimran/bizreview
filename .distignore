@@ -1,0 +1,36 @@
+# Files kept out of WordPress.org. Read by rsync during deploy.
+# A leading slash anchors a pattern to the plugin root.
+
+# Repo and CI
+/.git
+/.github
+/.wordpress-org
+/.wordpress-org-src
+/.distignore
+.gitignore
+
+# Docs
+/README.md
+/RELEASING.md
+/CLAUDE.md
+/claude.md
+
+# Sass source (the compiled CSS in assets/css ships)
+/assets/scss
+
+# Tooling
+node_modules
+/package.json
+/package-lock.json
+/yarn.lock
+/composer.json
+/composer.lock
+/gulpfile.js
+/phpcs.xml
+/phpcs.xml.dist
+
+# Build output and junk
+/build
+*.zip
+*.map
+.DS_Store
