@@ -108,43 +108,13 @@ if ( ! class_exists( 'Bizreview_Enqueue' ) ) {
 		}
 
 		/**
-		 * Admin assets, only on the BizReview settings page.
-		 *
-		 * @param string $hook Current admin page hook.
+		 * "Upgrade to Pro" menu label, shown on every admin page. The app's own
+		 * files are loaded by src/Admin/Assets.php.
 		 */
-		public function admin_enqueue_scripts( $hook ) {
-			// "Upgrade to Pro" menu label, shown on every admin page.
+		public function admin_enqueue_scripts() {
 			wp_register_style( 'bizreview-menu', false, array(), BIZREVIEW_VERSION );
 			wp_enqueue_style( 'bizreview-menu' );
 			wp_add_inline_style( 'bizreview-menu', '.bizreview-get-pro-text{font-weight:700;color:#27ae60}' );
-
-			if ( 'toplevel_page_bizreview-setting-admin' !== $hook ) {
-				return;
-			}
-
-			wp_enqueue_style( 'bizreview-admin', BIZREVIEW_DIR_URL . 'admin/assets/css/bizreview-admin.css', array(), BIZREVIEW_VERSION );
-			wp_enqueue_script( 'bizreview-admin', BIZREVIEW_DIR_URL . 'admin/assets/js/bizreview-admin.js', array(), BIZREVIEW_VERSION, true );
-			wp_localize_script(
-				'bizreview-admin',
-				'bizreviewAdmin',
-				array(
-					'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-					'nonce'   => wp_create_nonce( 'bizreview_admin' ),
-					'i18n'    => array(
-						'copied'  => __( 'Copied!', 'bizreview' ),
-						'copy'    => __( 'Copy', 'bizreview' ),
-						'testing' => __( 'Testing…', 'bizreview' ),
-						'loading' => __( 'Loading preview…', 'bizreview' ),
-						'failed'  => __( 'Request failed. Please try again.', 'bizreview' ),
-					),
-				)
-			);
-
-			// The live preview renders real frontend markup on this page.
-			bizreview_register_frontend_assets();
-			foreach ( array( '1', '8', '9', 'grid' ) as $style ) {
-				bizreview_enqueue_style_assets( $style );
-			}
 		}
 	}
 

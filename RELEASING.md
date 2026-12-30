@@ -10,7 +10,8 @@ Pushing a version tag deploys to WordPress.org through GitHub Actions. The repos
    - `BIZREVIEW_VERSION` in `bizreview.php`
    - `Stable tag:` in `readme.txt`, plus a changelog entry
    - `version` in `package.json` (gulp names the zip from it)
-2. Build with `npm install && npm run build` (needs WP-CLI for the `.pot`). The compiled CSS and the `.pot` are committed;
+2. Build with `npm install && npm run build` (needs WP-CLI for the `.pot`, and Node 22 and Yarn 1 for the admin app). The
+   compiled CSS, the admin app in `src/Admin/assets/app/` and the `.pot` are committed;
    Actions ships the committed files and builds nothing.
 3. Commit as `Release X.Y.Z` on a branch, open a pull request into `main`, and merge it with a message that starts with
    `Release `:
@@ -28,6 +29,12 @@ Pushing a version tag deploys to WordPress.org through GitHub Actions. The repos
    ```
 
 5. Watch the run in Actions, then publish the draft GitHub release.
+
+## Admin app
+
+The admin pages are a React app. Its source is in `bizreview-admin/`; the fields come from PHP in `src/Admin/Views/`. After a
+change run `npm run build:admin`; `tools/build-admin.sh --check` tells whether the committed files match the source. BizReview
+Pro uses the same app apart from `bizreview-admin/src/edition/` and the text domain.
 
 ## Rules
 

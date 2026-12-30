@@ -43,7 +43,7 @@ The 14 classic layouts from earlier versions (grid styles 1–7, masonry style 8
 = Ways to add reviews =
 
 * **Block** – "Google Reviews (BizReview)" with a live preview and every option in the sidebar.
-* **Shortcode** – `[bizr_google_place]`. The Shortcode Builder on the settings page builds it for you with a live preview.
+* **Shortcode** – `[bizr_google_place]`. **BizReview → Shortcode Builder** builds it for you with a live preview.
 * **Classic widget** – "Google Review [BizReview]", with a title, Place ID, place info, number of reviews, minimum rating and an optional "Write a review" link.
 * **Elementor widget** – "Google Review", with all layouts and options.
 
@@ -66,13 +66,17 @@ The 14 classic layouts from earlier versions (grid styles 1–7, masonry style 8
 * **Yelp review excerpts**, with your own Yelp API plan that includes reviews.
 * WPBakery Page Builder elements and more Elementor widgets.
 
+== Source code ==
+
+The admin pages are a React app. The compiled files are in `src/Admin/assets/app`; the readable source and the build script are in `bizreview-admin` and `tools` at [github.com/foysalimran/bizreview](https://github.com/foysalimran/bizreview).
+
 == Installation ==
 
 1. In your WordPress dashboard, go to **Plugins → Add New Plugin** and search for "BizReview".
 2. Click **Install Now**, then **Activate**.
 3. In the [Google Cloud Console](https://console.cloud.google.com/), enable **Places API (New)** and create an API key.
-4. Go to **BizReview → Google Settings**, enter your API key and your [Google Place ID](https://developers.google.com/maps/documentation/places/web-service/place-id), save, and click **Test connection**.
-5. Add the **Google Reviews (BizReview)** block to any page, or build a shortcode on the **Shortcode Builder** tab. You can also use the widget or the Elementor widget.
+4. Go to **BizReview → Settings → Google**, enter your API key and your [Google Place ID](https://developers.google.com/maps/documentation/places/web-service/place-id), save, and click **Test connection**.
+5. Add the **Google Reviews (BizReview)** block to any page, or build a shortcode under **BizReview → Shortcode Builder**. You can also use the widget or the Elementor widget.
 
 To install manually, upload the `bizreview` folder to `/wp-content/plugins/` and activate it on the **Plugins** screen.
 
@@ -118,11 +122,11 @@ Yes. Set a minimum rating in the shortcode (`min_rating="4"`), the widget or the
 * `padding_top`, `padding_bottom` (pixels) and `bg_color`.
 * Modern layouts only: `columns` (1–4), `lines` (lines of text before "Read more", `0` for the full text), `write_review` and `show_date` (`show`/`hide`), `autoplay` (`yes`/`no`), `accent_color`, `card_color`, `text_color` and `radius` (pixels).
 
-The Shortcode Builder on the settings page writes the shortcode for you.
+**BizReview → Shortcode Builder** writes the shortcode for you.
 
 = Why don't new reviews appear right away? =
 
-Results are cached (six hours by default). New Google reviews appear when the cache refreshes. You can shorten the period or click **Clear review cache** under **BizReview → Google Settings**.
+Results are cached (six hours by default). New Google reviews appear when the cache refreshes. You can shorten the period or click **Clear review cache** under **BizReview → Settings → Google**.
 
 = Does BizReview add review rich snippets (schema)? =
 

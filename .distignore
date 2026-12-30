@@ -18,7 +18,11 @@
 # Sass source (the compiled CSS in assets/css ships)
 /assets/scss
 
+# Admin app source (the built files in src/Admin/assets/app ship)
+/bizreview-admin
+
 # Tooling
+/tools
 node_modules
 /package.json
 /package-lock.json

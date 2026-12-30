@@ -94,8 +94,9 @@ require_once BIZREVIEW_DIR_PATH . 'inc/settings.php';
 // Script enqueue class include
 require_once BIZREVIEW_DIR_PATH . 'inc/class-enqueue.php';
 
-// Admin file include 
-require_once BIZREVIEW_DIR_PATH . 'admin/admin.php';
+// Admin app and its REST endpoints.
+require_once BIZREVIEW_DIR_PATH . 'src/autoload.php';
+new ThemeAtelier\BizReview\Admin\Admin();
 require_once BIZREVIEW_DIR_PATH . 'inc/google-review/google-api-config.php';
 require_once BIZREVIEW_DIR_PATH . 'inc/functions.php';
 

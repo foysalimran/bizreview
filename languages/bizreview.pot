@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-30T03:37:08+00:00\n"
+"POT-Creation-Date: 2026-12-30T10:57:50+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: bizreview\n"
@@ -39,443 +39,14 @@ msgstr ""
 msgid "https://themeatelier.net/"
 msgstr ""
 
-#: admin/admin.php:33
-#: admin/admin.php:34
-#: admin/admin.php:150
-#: admin/admin.php:156
-#: view/elementor-widgets/elementor-widget.php:198
-msgid "BizReview"
-msgstr ""
-
-#: admin/admin.php:42
-msgid "👑 Upgrade to Pro!"
-msgstr ""
-
-#: admin/admin.php:59
-msgid "You are not allowed to do this."
-msgstr ""
-
-#: admin/admin.php:91
-#: admin/admin.php:252
-msgid "Places API (New)"
-msgstr ""
-
-#: admin/admin.php:92
-#: admin/admin.php:253
-msgid "Places API (Legacy)"
-msgstr ""
-
-#. translators: %d: number of cached places.
-#: admin/admin.php:119
-#, php-format
-msgid "Cleared %d cached place. Reviews will be fetched again on the next page view."
-msgid_plural "Cleared %d cached places. Reviews will be fetched again on the next page view."
-msgstr[0] ""
-msgstr[1] ""
-
-#: admin/admin.php:157
-msgid "Google reviews for your website"
-msgstr ""
-
-#: admin/admin.php:161
-msgid "Setup guide"
-msgstr ""
-
-#: admin/admin.php:162
-msgid "Support"
-msgstr ""
-
-#: admin/admin.php:163
-#: admin/admin.php:389
-msgid "Upgrade to Pro"
-msgstr ""
-
-#: admin/admin.php:170
-msgid "Settings saved."
-msgstr ""
-
-#: admin/admin.php:175
-msgid "BizReview settings"
-msgstr ""
-
-#: admin/admin.php:176
-msgid "Get Started"
-msgstr ""
-
-#: admin/admin.php:177
-msgid "Google Settings"
-msgstr ""
-
-#: admin/admin.php:178
-#: admin/admin.php:287
-msgid "Shortcode Builder"
-msgstr ""
-
-#: admin/admin.php:179
-msgid "Facebook, Yelp & Custom"
-msgstr ""
-
-#: admin/admin.php:179
-msgid "Pro"
-msgstr ""
-
-#: admin/admin.php:186
-msgid "Setup checklist"
-msgstr ""
-
-#: admin/admin.php:189
-msgid "Create a Google API key"
-msgstr ""
-
-#: admin/admin.php:190
-msgid "In Google Cloud, enable “Places API (New)” and create an API key."
-msgstr ""
-
-#: admin/admin.php:190
-msgid "How to get a key"
-msgstr ""
-
-#: admin/admin.php:193
-#: admin/admin.php:244
-msgid "Find your Place ID"
-msgstr ""
-
-#: admin/admin.php:194
-msgid "Search for your business with Google’s Place ID Finder and copy the ID."
-msgstr ""
-
-#: admin/admin.php:194
-msgid "Open Place ID Finder"
-msgstr ""
-
-#: admin/admin.php:197
-msgid "Save and test"
-msgstr ""
-
-#: admin/admin.php:198
-msgid "Enter both on the Google Settings tab and click “Test connection”."
-msgstr ""
-
-#: admin/admin.php:198
-msgid "Go to Google Settings"
-msgstr ""
-
-#: admin/admin.php:201
-msgid "Show your reviews"
-msgstr ""
-
-#: admin/admin.php:202
-msgid "Use the “Google Reviews (BizReview)” block, the Elementor widget, the sidebar widget or a shortcode."
-msgstr ""
-
-#: admin/admin.php:202
-msgid "Build a shortcode"
-msgstr ""
-
-#: admin/admin.php:207
-msgid "Quick start"
-msgstr ""
-
-#: admin/admin.php:208
-msgid "Paste this shortcode into any page or post to show your reviews in a modern grid:"
-msgstr ""
-
-#: admin/admin.php:211
-#: admin/admin.php:357
-#: inc/class-enqueue.php:135
-msgid "Copy"
-msgstr ""
-
-#: admin/admin.php:213
-msgid "Good to know"
-msgstr ""
-
-#: admin/admin.php:215
-msgid "Google’s API returns up to 5 reviews per place, chosen by Google."
-msgstr ""
-
-#: admin/admin.php:216
-msgid "Reviews are cached, so Google is contacted at most once per cache period for each place."
-msgstr ""
-
-#: admin/admin.php:217
-msgid "Styles and scripts load only on pages that show reviews."
-msgstr ""
-
-#: admin/admin.php:218
-msgid "If reviews are missing, administrators see the reason on the page; visitors see nothing."
-msgstr ""
-
-#: admin/admin.php:228
-msgid "Google Places connection"
-msgstr ""
-
-#: admin/admin.php:231
-msgid "Google API key"
-msgstr ""
-
-#: admin/admin.php:235
-#: view/elementor-widgets/widgets/google-review.php:137
-msgid "Hide"
-msgstr ""
-
-#: admin/admin.php:235
-#: view/elementor-widgets/widgets/google-review.php:136
-msgid "Show"
-msgstr ""
-
-#: admin/admin.php:237
-msgid "Restrict the key to the Places API in Google Cloud. Requests are sent from your server, so use an IP restriction (or none), not a website restriction."
-msgstr ""
-
-#: admin/admin.php:241
-#: admin/admin.php:298
-msgid "Default Place ID"
-msgstr ""
-
-#: admin/admin.php:244
-msgid "Used whenever a shortcode, block or widget does not set its own Place ID."
-msgstr ""
-
-#: admin/admin.php:248
-msgid "Google API"
-msgstr ""
-
-#: admin/admin.php:251
-msgid "Automatic (recommended)"
-msgstr ""
-
-#: admin/admin.php:255
-msgid "Automatic uses the Places API (New) and falls back to the legacy API for older keys. Google no longer lets new projects enable the legacy API."
-msgstr ""
-
-#: admin/admin.php:259
-msgid "Review language"
-msgstr ""
-
-#: admin/admin.php:262
-msgid "Optional language code such as en, de or pt-BR. Google may translate reviews into it. Leave empty to let Google decide."
-msgstr ""
-
-#: admin/admin.php:266
-msgid "Refresh reviews every"
-msgstr ""
-
-#: admin/admin.php:268
-msgid "hours"
-msgstr ""
-
-#: admin/admin.php:269
-msgid "Shorter periods show new reviews sooner but use more API requests."
-msgstr ""
-
-#: admin/admin.php:275
-msgid "Save Changes"
-msgstr ""
-
-#: admin/admin.php:276
-msgid "Test connection"
-msgstr ""
-
-#: admin/admin.php:277
-msgid "Clear review cache"
-msgstr ""
-
-#: admin/admin.php:288
-msgid "Choose options, preview the result and copy the shortcode."
-msgstr ""
-
-#: admin/admin.php:290
-#: view/elementor-widgets/widgets/google-review.php:123
-#: view/blocks/google-reviews/index.js:51
-#: view/blocks/google-reviews/index.js:53
-msgid "Layout"
-msgstr ""
-
-#: admin/admin.php:297
-#: view/elementor-widgets/widgets/google-review.php:113
-#: view/blocks/google-reviews/index.js:59
-msgid "Place ID"
-msgstr ""
-
-#: admin/admin.php:301
-msgid "Max reviews"
-msgstr ""
-
-#: admin/admin.php:304
-msgid "Min rating"
-msgstr ""
-
-#: admin/admin.php:308
-#: view/elementor-widgets/widgets/google-review.php:166
-#: view/blocks/google-reviews/index.js:103
-msgid "Order"
-msgstr ""
-
-#: admin/admin.php:310
-#: view/elementor-widgets/widgets/google-review.php:170
-#: view/blocks/google-reviews/index.js:106
-msgid "Most relevant (Google)"
-msgstr ""
-
-#: admin/admin.php:311
-#: view/elementor-widgets/widgets/google-review.php:171
-#: view/blocks/google-reviews/index.js:107
-msgid "Newest first"
-msgstr ""
-
-#: admin/admin.php:312
-#: view/elementor-widgets/widgets/google-review.php:172
-#: view/blocks/google-reviews/index.js:108
-msgid "Highest rating first"
-msgstr ""
-
-#: admin/admin.php:313
-#: view/elementor-widgets/widgets/google-review.php:173
-#: view/blocks/google-reviews/index.js:109
-msgid "Lowest rating first"
-msgstr ""
-
-#: admin/admin.php:316
-#: view/blocks/google-reviews/index.js:65
-msgid "Show business summary"
-msgstr ""
-
-#: admin/admin.php:317
-#: view/elementor-widgets/widgets/google-review.php:181
-#: view/blocks/google-reviews/index.js:114
-msgid "Hide reviews without text"
-msgstr ""
-
-#: admin/admin.php:320
-msgid "Modern layout options"
-msgstr ""
-
-#: admin/admin.php:322
-#: view/elementor-widgets/widgets/google-review.php:191
-#: view/blocks/google-reviews/index.js:70
-msgid "Columns"
-msgstr ""
-
-#: admin/admin.php:325
-#: view/elementor-widgets/widgets/google-review.php:207
-#: view/blocks/google-reviews/index.js:129
-msgid "Lines before “Read more”"
-msgstr ""
-
-#: admin/admin.php:329
-#: view/elementor-widgets/widgets/google-review.php:220
-msgid "“Write a review” button"
-msgstr ""
-
-#: admin/admin.php:330
-#: view/elementor-widgets/widgets/google-review.php:231
-msgid "Review date"
-msgstr ""
-
-#: admin/admin.php:331
-msgid "Autoplay (slider)"
-msgstr ""
-
-#: admin/admin.php:333
-#: view/blocks/google-reviews/index.js:142
-msgid "Accent"
-msgstr ""
-
-#: admin/admin.php:334
-msgid "Card"
-msgstr ""
-
-#: admin/admin.php:335
-#: view/blocks/google-reviews/index.js:144
-msgid "Text"
-msgstr ""
-
-#: admin/admin.php:337
-msgid "Corner radius (px)"
-msgstr ""
-
-#: admin/admin.php:343
-#: view/elementor-widgets/widgets/google-review.php:256
-msgid "Section"
-msgstr ""
-
-#: admin/admin.php:345
-#: view/blocks/google-reviews/index.js:154
-msgid "Padding top"
-msgstr ""
-
-#: admin/admin.php:346
-#: view/blocks/google-reviews/index.js:161
-msgid "Padding bottom"
-msgstr ""
-
-#: admin/admin.php:348
-msgid "Background"
-msgstr ""
-
-#: admin/admin.php:354
-msgid "Your shortcode"
-msgstr ""
-
-#: admin/admin.php:361
-msgid "Preview"
-msgstr ""
-
-#: admin/admin.php:363
-msgid "Save your Google API key to see a live preview."
-msgstr ""
-
-#: admin/admin.php:374
-msgid "Show your own reviews with BizReview Pro"
-msgstr ""
-
-#: admin/admin.php:377
-msgid "Your own reviews"
-msgstr ""
-
-#: admin/admin.php:378
-msgid "Add as many reviews and testimonials as you like, from any source, and group them in categories."
-msgstr ""
-
-#: admin/admin.php:381
-msgid "Rating badges"
-msgstr ""
-
-#: admin/admin.php:382
-msgid "Link to your review profiles with badges that show your rating and number of reviews."
-msgstr ""
-
-#: admin/admin.php:385
-msgid "Facebook and Yelp"
-msgstr ""
-
-#: admin/admin.php:386
-msgid "Show Facebook recommendations with your own Page access token, and Yelp excerpts with your own Yelp API plan."
-msgstr ""
-
 #: bizreview.php:75
+#: src/Admin/Admin.php:60
+#: src/Admin/assets/app/bizreview-admin-app.js
 msgid "Settings"
 msgstr ""
 
 #: bizreview.php:85
 msgid "Go Pro!"
-msgstr ""
-
-#: inc/class-enqueue.php:134
-msgid "Copied!"
-msgstr ""
-
-#: inc/class-enqueue.php:136
-msgid "Testing…"
-msgstr ""
-
-#: inc/class-enqueue.php:137
-msgid "Loading preview…"
-msgstr ""
-
-#: inc/class-enqueue.php:138
-msgid "Request failed. Please try again."
 msgstr ""
 
 #. translators: %s: star rating, e.g. 4.5.
@@ -631,6 +202,347 @@ msgstr ""
 msgid "Google returned an unreadable response (HTTP %d)."
 msgstr ""
 
+#: src/Admin/Admin.php:50
+#: src/Admin/Admin.php:51
+#: view/elementor-widgets/elementor-widget.php:198
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "BizReview"
+msgstr ""
+
+#: src/Admin/Admin.php:58
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Get Started"
+msgstr ""
+
+#: src/Admin/Admin.php:59
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Shortcode Builder"
+msgstr ""
+
+#: src/Admin/Admin.php:61
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Get Help"
+msgstr ""
+
+#: src/Admin/Admin.php:64
+msgid "👑 Upgrade to Pro!"
+msgstr ""
+
+#: src/Admin/Admin.php:112
+msgid "BizReview needs JavaScript to show this page."
+msgstr ""
+
+#: src/Admin/Rest/ToolsRest.php:74
+#: src/Admin/Views/Settings/Google.php:76
+msgid "Places API (New)"
+msgstr ""
+
+#: src/Admin/Rest/ToolsRest.php:75
+#: src/Admin/Views/Settings/Google.php:77
+msgid "Places API (Legacy)"
+msgstr ""
+
+#: src/Admin/Rest/ToolsRest.php:97
+msgid "Done. Reviews are requested again on the next page view."
+msgstr ""
+
+#: src/Admin/Rest/ToolsRest.php:138
+msgid "Unknown shortcode."
+msgstr ""
+
+#: src/Admin/Rest/ToolsRest.php:168
+msgid "There is nothing to show with these options."
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:35
+#: view/elementor-widgets/widgets/google-review.php:123
+#: view/blocks/google-reviews/index.js:51
+#: view/blocks/google-reviews/index.js:53
+msgid "Layout"
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:138
+msgid "Modern layout options"
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:139
+#: view/elementor-widgets/widgets/google-review.php:191
+#: view/blocks/google-reviews/index.js:70
+msgid "Columns"
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:140
+#: view/elementor-widgets/widgets/google-review.php:207
+#: view/blocks/google-reviews/index.js:129
+msgid "Lines before “Read more”"
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:141
+#: view/elementor-widgets/widgets/google-review.php:220
+msgid "“Write a review” button"
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:142
+#: view/elementor-widgets/widgets/google-review.php:231
+msgid "Review date"
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:143
+msgid "Autoplay (slider)"
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:144
+#: view/blocks/google-reviews/index.js:142
+msgid "Accent"
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:145
+msgid "Card"
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:146
+#: view/blocks/google-reviews/index.js:144
+msgid "Text"
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:147
+msgid "Corner radius (px)"
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:163
+#: view/elementor-widgets/widgets/google-review.php:256
+msgid "Section"
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:164
+#: view/blocks/google-reviews/index.js:154
+msgid "Padding top"
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:165
+#: view/blocks/google-reviews/index.js:161
+msgid "Padding bottom"
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:166
+msgid "Background"
+msgstr ""
+
+#: src/Admin/Views/Builder/GoogleReviews.php:27
+#: view/google-frontend/class-bizreview-modern-layout.php:124
+#: view/blocks/google-reviews/index.js:188
+msgid "Google Reviews"
+msgstr ""
+
+#: src/Admin/Views/Builder/GoogleReviews.php:28
+msgid "Choose options, preview your Google reviews and copy the shortcode."
+msgstr ""
+
+#: src/Admin/Views/Builder/GoogleReviews.php:31
+msgid "Save your Google API key to see a live preview."
+msgstr ""
+
+#: src/Admin/Views/Builder/GoogleReviews.php:32
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Go to Google settings"
+msgstr ""
+
+#: src/Admin/Views/Builder/GoogleReviews.php:37
+#: view/google-frontend/class-bizreview-modern-layout.php:202
+#: view/blocks/google-reviews/index.js:86
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Reviews"
+msgstr ""
+
+#: src/Admin/Views/Builder/GoogleReviews.php:43
+#: view/elementor-widgets/widgets/google-review.php:113
+#: view/blocks/google-reviews/index.js:59
+msgid "Place ID"
+msgstr ""
+
+#: src/Admin/Views/Builder/GoogleReviews.php:44
+#: src/Admin/Views/Settings/Google.php:49
+msgid "Default Place ID"
+msgstr ""
+
+#: src/Admin/Views/Builder/GoogleReviews.php:47
+msgid "Max reviews"
+msgstr ""
+
+#: src/Admin/Views/Builder/GoogleReviews.php:48
+msgid "Min rating"
+msgstr ""
+
+#: src/Admin/Views/Builder/GoogleReviews.php:52
+#: view/elementor-widgets/widgets/google-review.php:166
+#: view/blocks/google-reviews/index.js:103
+msgid "Order"
+msgstr ""
+
+#: src/Admin/Views/Builder/GoogleReviews.php:55
+#: view/elementor-widgets/widgets/google-review.php:170
+#: view/blocks/google-reviews/index.js:106
+msgid "Most relevant (Google)"
+msgstr ""
+
+#: src/Admin/Views/Builder/GoogleReviews.php:56
+#: view/elementor-widgets/widgets/google-review.php:171
+#: view/blocks/google-reviews/index.js:107
+msgid "Newest first"
+msgstr ""
+
+#: src/Admin/Views/Builder/GoogleReviews.php:57
+#: view/elementor-widgets/widgets/google-review.php:172
+#: view/blocks/google-reviews/index.js:108
+msgid "Highest rating first"
+msgstr ""
+
+#: src/Admin/Views/Builder/GoogleReviews.php:58
+#: view/elementor-widgets/widgets/google-review.php:173
+#: view/blocks/google-reviews/index.js:109
+msgid "Lowest rating first"
+msgstr ""
+
+#: src/Admin/Views/Builder/GoogleReviews.php:61
+#: view/blocks/google-reviews/index.js:65
+msgid "Show business summary"
+msgstr ""
+
+#: src/Admin/Views/Builder/GoogleReviews.php:62
+#: view/elementor-widgets/widgets/google-review.php:181
+#: view/blocks/google-reviews/index.js:114
+msgid "Hide reviews without text"
+msgstr ""
+
+#: src/Admin/Views/Settings/Google.php:32
+msgid "Google"
+msgstr ""
+
+#: src/Admin/Views/Settings/Google.php:37
+msgid "Google Places connection"
+msgstr ""
+
+#: src/Admin/Views/Settings/Google.php:42
+msgid "Google API key"
+msgstr ""
+
+#: src/Admin/Views/Settings/Google.php:43
+msgid "Restrict the key to the Places API in Google Cloud. Requests are sent from your server, so use an IP restriction (or none), not a website restriction."
+msgstr ""
+
+#: src/Admin/Views/Settings/Google.php:50
+msgid "Used whenever a shortcode, block or widget does not set its own Place ID."
+msgstr ""
+
+#: src/Admin/Views/Settings/Google.php:51
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Find your Place ID"
+msgstr ""
+
+#: src/Admin/Views/Settings/Google.php:55
+msgid "Connection"
+msgstr ""
+
+#: src/Admin/Views/Settings/Google.php:63
+msgid "Clear review cache"
+msgstr ""
+
+#: src/Admin/Views/Settings/Google.php:67
+msgid "Request options"
+msgstr ""
+
+#: src/Admin/Views/Settings/Google.php:72
+msgid "Google API"
+msgstr ""
+
+#: src/Admin/Views/Settings/Google.php:75
+msgid "Automatic (recommended)"
+msgstr ""
+
+#: src/Admin/Views/Settings/Google.php:79
+msgid "Automatic uses the Places API (New) and falls back to the legacy API for older keys. Google no longer lets new projects enable the legacy API."
+msgstr ""
+
+#: src/Admin/Views/Settings/Google.php:85
+msgid "Review language"
+msgstr ""
+
+#: src/Admin/Views/Settings/Google.php:87
+msgid "Optional language code such as en, de or pt-BR. Google may translate reviews into it. Leave empty to let Google decide."
+msgstr ""
+
+#: src/Admin/Views/Settings/Google.php:89
+msgid "Enter a language code such as en, de or pt-BR, or leave it empty."
+msgstr ""
+
+#: src/Admin/Views/Settings/Google.php:94
+msgid "Refresh reviews every"
+msgstr ""
+
+#: src/Admin/Views/Settings/Google.php:95
+msgid "hours"
+msgstr ""
+
+#: src/Admin/Views/Settings/Google.php:100
+msgid "Shorter periods show new reviews sooner but use more API requests."
+msgstr ""
+
+#: src/Admin/Views/Settings/ProSections.php:32
+msgid "Facebook"
+msgstr ""
+
+#: src/Admin/Views/Settings/ProSections.php:34
+msgid "Show the recommendations of your Facebook Page with your own Page access token."
+msgstr ""
+
+#: src/Admin/Views/Settings/ProSections.php:35
+msgid "Page ID"
+msgstr ""
+
+#: src/Admin/Views/Settings/ProSections.php:35
+msgid "Page access token"
+msgstr ""
+
+#: src/Admin/Views/Settings/ProSections.php:35
+msgid "Page name"
+msgstr ""
+
+#: src/Admin/Views/Settings/ProSections.php:39
+msgid "Yelp"
+msgstr ""
+
+#: src/Admin/Views/Settings/ProSections.php:41
+msgid "Show Yelp review excerpts with your own Yelp API plan."
+msgstr ""
+
+#: src/Admin/Views/Settings/ProSections.php:42
+msgid "API key"
+msgstr ""
+
+#: src/Admin/Views/Settings/ProSections.php:42
+msgid "Business ID"
+msgstr ""
+
+#: src/Admin/Views/Settings/ProSections.php:46
+msgid "Display"
+msgstr ""
+
+#: src/Admin/Views/Settings/ProSections.php:48
+msgid "Choose the date format and the length of long reviews, and see visitor statistics on the dashboard."
+msgstr ""
+
+#: src/Admin/Views/Settings/ProSections.php:49
+msgid "Long review trim characters"
+msgstr ""
+
+#: src/Admin/Views/Settings/ProSections.php:49
+msgid "Review date format"
+msgstr ""
+
+#: src/Admin/Views/Settings/ProSections.php:49
+msgid "Visitor statistics"
+msgstr ""
+
 #: view/elementor-widgets/elementor-widget.php:102
 #: view/elementor-widgets/elementor-widget.php:118
 msgid "Cheatin&#8217; huh?"
@@ -669,6 +581,14 @@ msgstr ""
 
 #: view/elementor-widgets/widgets/google-review.php:134
 msgid "Place Info"
+msgstr ""
+
+#: view/elementor-widgets/widgets/google-review.php:136
+msgid "Show"
+msgstr ""
+
+#: view/elementor-widgets/widgets/google-review.php:137
+msgid "Hide"
 msgstr ""
 
 #: view/elementor-widgets/widgets/google-review.php:146
@@ -736,11 +656,6 @@ msgstr ""
 msgid "Reviews from Google"
 msgstr ""
 
-#: view/google-frontend/class-bizreview-modern-layout.php:124
-#: view/blocks/google-reviews/index.js:188
-msgid "Google Reviews"
-msgstr ""
-
 #. translators: %s: number of reviews.
 #: view/google-frontend/class-bizreview-modern-layout.php:142
 #, php-format
@@ -771,11 +686,6 @@ msgstr[1] ""
 
 #: view/google-frontend/class-bizreview-modern-layout.php:202
 msgid "carousel"
-msgstr ""
-
-#: view/google-frontend/class-bizreview-modern-layout.php:202
-#: view/blocks/google-reviews/index.js:86
-msgid "Reviews"
 msgstr ""
 
 #. translators: 1: slide number, 2: number of slides.
@@ -986,4 +896,447 @@ msgstr ""
 #: view/blocks/google-reviews/block.json
 msgctxt "block keyword"
 msgid "bizreview"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Choose colour"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Default"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Reset to default"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Pick from screen"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Cancel"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Delete"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Pro"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Published"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Draft"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Pending"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Private"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Trash"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Shortcode copied to clipboard."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Could not copy the shortcode"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Select it and copy manually."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Copy shortcode"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Success"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Settings saved."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Not saved"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Failed to load settings. Please refresh."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Open sections"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Saving…"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Saved"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Save"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "More actions"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Reset this section"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Reset this section?"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Its settings go back to their default values, and saved keys in it are removed."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Reset"
+msgstr ""
+
+#. translators: %d: number of ratings on Google.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "%d rating"
+msgid_plural "%d ratings"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of reviews.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "%d review returned"
+msgid_plural "%d reviews returned"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Testing…"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Test connection"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "This key uses the older Places API. It still works; enable “Places API (New)” in Google Cloud when you can."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Hide key"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Show key"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Nothing to choose from yet."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Select…"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Select image"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Remove image"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Change image"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Open calendar"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Clear"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Search…"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "No options found"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Open menu"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Main navigation"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Expand sidebar"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Collapse sidebar"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Settings sections"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Close sections"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Toggle theme"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Light"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Dark"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "System"
+msgstr ""
+
+#. translators: 1: first row shown, 2: last row shown, 3: total rows.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "%1$s-%2$s of %3$s"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Previous"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Next"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Add New"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Your own reviews"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Add as many reviews and testimonials as you like, from any source, and group them in categories."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Custom Reviews"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Rating badges"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Link to your review profiles with badges that show your rating and number of reviews."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Review Badges"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Google reviews for your website"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Badges"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Google’s API returns up to 5 reviews per place, chosen by Google."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Reviews are cached, so Google is contacted at most once per cache period for each place."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Styles and scripts load only on pages that show reviews."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "If reviews are missing, administrators see the reason on the page; visitors see nothing."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Facebook and Yelp"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Show Facebook recommendations with your own Page access token, and Yelp excerpts with your own Yelp API plan."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Setup guide"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "How to get a Google API key and show your first reviews."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Read the guide"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Support"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Ask a question in the support forum on WordPress.org."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Open the forum"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "BizReview Pro"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Show your own reviews, rating badges, Facebook recommendations and Yelp excerpts."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Google reviews of your business."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Request failed. Please try again."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Loading preview…"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Preview"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Reset options"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Your shortcode"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Copied!"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Copy"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Choose options, preview the result and copy the shortcode."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Shortcode type"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Done"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Build a shortcode"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Setup checklist"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Create a Google API key"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "In Google Cloud, enable “Places API (New)” and create an API key."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "How to get a key"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Search for your business with Google’s Place ID Finder and copy the ID."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Open Place ID Finder"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Save and test"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Enter both in the Google settings and click “Test connection”."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Show your reviews"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Use the “Google Reviews (BizReview)” block, the Elementor widget, the sidebar widget or a shortcode."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Quick start"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Paste this shortcode into any page or post to show your reviews in a modern grid:"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Good to know"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Guides, support and a list of the shortcodes."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Shortcodes"
 msgstr ""

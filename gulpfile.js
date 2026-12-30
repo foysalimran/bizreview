@@ -54,6 +54,12 @@ gulp.task("check-version", function (done) {
   done();
 });
 
+// Build the admin app: bizreview-admin/ into src/Admin/assets/app/.
+gulp.task("admin", function (done) {
+  require("node:child_process").execFileSync("bash", ["tools/build-admin.sh"], { stdio: "inherit" });
+  done();
+});
+
 // Generate the .pot file with `wp i18n make-pot` (WP-CLI), which reads PHP and
 // JS alike, the same tool the WordPress.org translation system uses.
 gulp.task("makepot", function (done) {
@@ -69,10 +75,16 @@ gulp.task("makepot", function (done) {
         `languages/${SLUG}.pot`,
         `--slug=${SLUG}`,
         `--domain=${SLUG}`,
-        "--exclude=node_modules,build,vendor",
+        "--exclude=node_modules,build,vendor,tools,bizreview-admin,src/Admin/assets/app",
       ],
       { stdio: "inherit" },
     );
+    // The admin app is minified, so its strings come from the sources.
+    require("./tools/makepot-js.js")({
+      pot: `languages/${SLUG}.pot`,
+      domains: [SLUG],
+      scripts: [{ ref: "src/Admin/assets/app/bizreview-admin-app.js", src: ["bizreview-admin/src"] }],
+    });
     done();
   } catch (error) {
     onError.call({ emit: () => {} }, error);
@@ -107,6 +119,8 @@ gulp.task("copy", function () {
       "./**/*.*",
       "!./build/**",
       "!./node_modules/**",
+      "!./bizreview-admin/**",
+      "!./tools/**",
       "!./**/*.zip",
       "!./**/*.map",
       "!./**/.DS_Store",
@@ -161,10 +175,12 @@ exports.default = gulp.series(
   "clean-zip",
   "clean-build",
   "sass",
+  "admin",
   "makepot",
   "copy",
   "make-zip",
 );
 exports.sass = gulp.series("sass");
+exports.admin = gulp.series("admin");
 exports.makepot = gulp.series("makepot");
 exports.watch = gulp.series("watch");
