@@ -122,7 +122,7 @@ class InstagramRest extends AbstractRestController {
 	 * Advanced answers with the accounts to choose from.
 	 *
 	 * @param \WP_REST_Request $request Request.
-	 * @return array|\WP_Error { ids, names, errors, pages }
+	 * @return array|\WP_Error { ids, names, errors, pages, notice }
 	 */
 	public function finish( $request ) {
 		$flow = (string) $request->get_param( 'flow' );
@@ -137,6 +137,7 @@ class InstagramRest extends AbstractRestController {
 			}
 			return $done;
 		}
+		$notice = Networks::of( 'instagram' )->notice();
 		// Signing in again also repairs what was connected before.
 		$have = self::connected();
 		$old  = array_values(
@@ -154,7 +155,8 @@ class InstagramRest extends AbstractRestController {
 		if ( $old ) {
 			Instagram::remember( $list );
 		}
-		$done['pages'] = self::describe( $list );
+		$done['pages']  = self::describe( $list );
+		$done['notice'] = $notice;
 		return $done;
 	}
 
@@ -270,6 +272,7 @@ class InstagramRest extends AbstractRestController {
 			'names'  => array(),
 			'errors' => array(),
 			'pages'  => array(),
+			'notice' => '',
 		);
 	}
 

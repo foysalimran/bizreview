@@ -60,6 +60,7 @@ function Choices({ data, busy, loading, onChoose, onCancel }) {
           ))}
         </div>
       </fieldset>
+      {data.notice && <p className="m-0 rounded-lg bg-muted p-3 text-sm text-foreground">{data.notice}</p>}
       <p className="m-0 text-xs text-muted-foreground">{__("If you change your password there or stop managing it, you may have to connect again.", "bizreview")}</p>
       <div className="grid grid-cols-2 gap-2">
         <Button type="button" variant="outline" size="lg" disabled={busy} onClick={onCancel}>
@@ -118,8 +119,8 @@ export default function SignIn({ app, aim = "reviews", back, flow: returned = ""
       try {
         const found = await api(`/connect/choices?flow=${flow.current}`);
         setData(found);
-        // Nothing to choose: connect it right away.
-        if (single && found.items.length === 1) choose([found.items[0].id]);
+        // Nothing to choose: connect it right away, unless a Page may be missing.
+        if (single && found.items.length === 1 && !found.notice) choose([found.items[0].id]);
         else setStep("choose");
       } catch (e) {
         setError(e.message);

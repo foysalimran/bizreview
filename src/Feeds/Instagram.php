@@ -189,7 +189,7 @@ class Instagram extends Network {
 	 */
 	public function choices( array $tokens ) {
 		if ( 'instagram_page' === $tokens['app'] ) {
-			return $this->linked( $tokens['access_token'], 'facebook' );
+			return $this->linked( $tokens['access_token'], 'facebook', $tokens );
 		}
 		// Tokens of Facebook begin with EAA, those of Instagram with IG.
 		if ( 0 === strpos( $tokens['access_token'], 'EAA' ) ) {
@@ -247,12 +247,13 @@ class Instagram extends Network {
 	/**
 	 * Accounts linked to Facebook Pages.
 	 *
-	 * @param string $token Token of a person or a Page.
-	 * @param string $way   Id of the way.
+	 * @param string $token  Token of a person or a Page.
+	 * @param string $way    Id of the way.
+	 * @param array  $tokens Answer of the connection service, after a sign-in.
 	 * @return array[]|\WP_Error As choices().
 	 */
-	private function linked( $token, $way ) {
-		$pages = $this->pages( $token, 'id,name,instagram_business_account{id,username,profile_picture_url}' );
+	private function linked( $token, $way, array $tokens = array() ) {
+		$pages = $this->pages( $token, 'id,name,instagram_business_account{id,username,profile_picture_url}', $tokens );
 		if ( is_wp_error( $pages ) ) {
 			return $pages;
 		}
@@ -273,7 +274,7 @@ class Instagram extends Network {
 				);
 			}
 		}
-		return $list ? $list : new \WP_Error( 'bizreview_source', __( 'No linked Instagram account was found. Link your business account to your Page in the settings of the Page, and tick both in the Facebook window.', 'bizreview' ) );
+		return $list ? $list : new \WP_Error( 'bizreview_source', trim( __( 'No linked Instagram account was found. Link your business account to your Page in the settings of the Page, and tick both in the Facebook window.', 'bizreview' ) . ' ' . $this->notice() ) );
 	}
 
 	/**

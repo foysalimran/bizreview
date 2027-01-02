@@ -147,7 +147,7 @@ class FacebookPage extends Network {
 	 * @return array[]|\WP_Error
 	 */
 	public function choices( array $tokens ) {
-		$pages = $this->pages( $tokens['access_token'], 'id,name,category,picture.width(100){url}' );
+		$pages = $this->pages( $tokens['access_token'], 'id,name,category,picture.width(100){url}', $tokens );
 		if ( is_wp_error( $pages ) ) {
 			return $pages;
 		}
@@ -162,7 +162,7 @@ class FacebookPage extends Network {
 				'settings' => array( 'way' => 'signin' ),
 			);
 		}
-		return $list ? $list : new \WP_Error( 'bizreview_source', __( 'No Page was found. In the Facebook window, tick the Page you want to show.', 'bizreview' ) );
+		return $list ? $list : new \WP_Error( 'bizreview_source', trim( __( 'No Page was found.', 'bizreview' ) . ' ' . $this->notice() ) );
 	}
 
 	/**

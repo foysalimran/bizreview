@@ -197,8 +197,9 @@ class ConnectRest extends AbstractRestController {
 			);
 		}
 		return array(
-			'items' => $items,
-			'most'  => self::MOST,
+			'items'  => $items,
+			'most'   => self::MOST,
+			'notice' => $found['provider']->notice(),
 		);
 	}
 

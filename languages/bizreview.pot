@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2027-01-01T18:49:08+00:00\n"
+"POT-Creation-Date: 2027-01-02T08:39:46+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: bizreview\n"
@@ -347,18 +347,18 @@ msgstr ""
 msgid "This platform cannot be connected here."
 msgstr ""
 
-#: src/Admin/Rest/ConnectRest.php:252
+#: src/Admin/Rest/ConnectRest.php:253
 #: src/Admin/Rest/SourcesRest.php:194
 #: src/Admin/Rest/SourcesRest.php:249
 msgid "The platform could not be saved."
 msgstr ""
 
-#: src/Admin/Rest/ConnectRest.php:284
+#: src/Admin/Rest/ConnectRest.php:285
 #: src/Admin/Rest/SourcesRest.php:217
 msgid "Enter your Google API key first."
 msgstr ""
 
-#: src/Admin/Rest/ConnectRest.php:287
+#: src/Admin/Rest/ConnectRest.php:288
 msgid "Enter the name of your business."
 msgstr ""
 
@@ -392,7 +392,7 @@ msgid "This network can only be connected by signing in."
 msgstr ""
 
 #: src/Admin/Rest/FeedsRest.php:319
-#: src/Admin/Rest/InstagramRest.php:255
+#: src/Admin/Rest/InstagramRest.php:257
 msgid "The account could not be saved."
 msgstr ""
 
@@ -402,15 +402,15 @@ msgstr ""
 msgid "%1$s does not offer the sign-in with %2$s right now. Please try again later, or use Manual Setup."
 msgstr ""
 
-#: src/Admin/Rest/InstagramRest.php:183
+#: src/Admin/Rest/InstagramRest.php:185
 msgid "This list has expired. Please connect your Facebook account again."
 msgstr ""
 
-#: src/Admin/Rest/InstagramRest.php:204
+#: src/Admin/Rest/InstagramRest.php:206
 msgid "Enter the access token and the Instagram user ID. The ID has digits only."
 msgstr ""
 
-#: src/Admin/Rest/InstagramRest.php:222
+#: src/Admin/Rest/InstagramRest.php:224
 #: src/Connect/Service.php:132
 #: src/Connect/Service.php:190
 msgid "This sign-in has expired. Please start again."
@@ -1453,7 +1453,7 @@ msgid "This token is for several Pages. Enter the ID of one of them: %s"
 msgstr ""
 
 #: src/Feeds/FacebookPage.php:165
-msgid "No Page was found. In the Facebook window, tick the Page you want to show."
+msgid "No Page was found."
 msgstr ""
 
 #: src/Feeds/FeedEmbed.php:102
@@ -1965,17 +1965,37 @@ msgid "No Instagram account was chosen. Sign in again and select your business o
 msgstr ""
 
 #. translators: %s: name of a Facebook Page.
-#: src/Feeds/Instagram.php:266
+#: src/Feeds/Instagram.php:267
 #, php-format
 msgid "Page: %s"
 msgstr ""
 
-#: src/Feeds/Instagram.php:276
+#: src/Feeds/Instagram.php:277
 msgid "No linked Instagram account was found. Link your business account to your Page in the settings of the Page, and tick both in the Facebook window."
 msgstr ""
 
-#: src/Feeds/Instagram.php:336
+#: src/Feeds/Instagram.php:337
 msgid "Instagram did not name the account. Only business and creator accounts can be connected."
+msgstr ""
+
+#: src/Feeds/Meta.php:114
+msgid "If a Page is missing, sign in again. In the Facebook window, click “Edit settings” if you see it, choose “Opt in to current Pages only” and tick the Page."
+msgstr ""
+
+#: src/Feeds/Meta.php:152
+msgid "Facebook took too long to answer. Please try again."
+msgstr ""
+
+#. translators: %d: number of Pages.
+#: src/Feeds/Meta.php:157
+#, php-format
+msgid "%d Page you ticked could not be read."
+msgid_plural "%d Pages you ticked could not be read."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Feeds/Meta.php:158
+msgid "Check that you have full access on Facebook, then sign in again."
 msgstr ""
 
 #: src/Feeds/TikTok.php:71

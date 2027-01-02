@@ -118,6 +118,15 @@ abstract class Provider {
 	}
 
 	/**
+	 * What to know about the last choices(), e.g. why one may be missing.
+	 *
+	 * @return string
+	 */
+	public function notice() {
+		return '';
+	}
+
+	/**
 	 * What the platform allows. The editor hides options that are not.
 	 *
 	 * @return array {

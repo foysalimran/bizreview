@@ -52,12 +52,12 @@ function Brand() {
   );
 }
 
-/** Desktop nav bar (≥1024px), centered between the brand and the icons. */
+/** Desktop nav bar (≥1280px, as the WordPress menu takes 160px), centered between the brand and the icons. */
 function HeaderNav() {
   const { pathname } = useLocation();
 
   return (
-    <nav className="hidden min-w-0 flex-1 items-center justify-center gap-1 lg:flex">
+    <nav className="hidden min-w-0 flex-1 items-center justify-center gap-1 xl:flex">
       {NAV_LINKS.map((item) => {
         const active = isItemActive(pathname, item);
 
@@ -99,7 +99,7 @@ function HeaderNav() {
   );
 }
 
-/** Mobile nav (<1024px). A hamburger that opens a slide-in sheet of links. */
+/** Mobile nav (<1280px). A hamburger that opens a slide-in sheet of links. */
 function MobileNav() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
@@ -109,7 +109,7 @@ function MobileNav() {
         <Button
           variant="outline"
           size="icon"
-          className="lg:hidden"
+          className="xl:hidden"
           aria-label={__("Open menu", "bizreview")}
         >
           <Menu />

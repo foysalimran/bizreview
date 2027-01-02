@@ -61,7 +61,7 @@ const TYPES = [
 ];
 
 /** Accounts of a Facebook sign-in to choose from. */
-function PagesDialog({ items, busy, error, onClose, onConnect }) {
+function PagesDialog({ items, notice, busy, error, onClose, onConnect }) {
   const [picked, setPicked] = useState([]);
   const free = items.filter((p) => !p.connected).map((p) => p.id);
   const all = free.length > 0 && free.every((id) => picked.includes(id));
@@ -106,6 +106,7 @@ function PagesDialog({ items, busy, error, onClose, onConnect }) {
               ))}
             </div>
           </fieldset>
+          {notice && <p className="m-0 rounded-lg bg-muted p-3 text-sm text-foreground">{notice}</p>}
           <p className="m-0 rounded-lg bg-muted p-3 text-sm text-muted-foreground">
             {__("Changing the password, the privacy settings or the admins of the Facebook page may require connecting the account again.", "bizreview")}
           </p>
@@ -293,7 +294,7 @@ export default function InstagramDialog({ accounts, back, flow = "", type: wante
   const [step, setStep] = useState(flow ? "finishing" : "");
   const [error, setError] = useState("");
   const [host, setHost] = useState("themeatelier.net");
-  // Accounts of the last Facebook sign-in, and the list that is open: { items, flow }.
+  // Accounts of the last Facebook sign-in, and the list that is open: { items, notice, flow }.
   const [pages, setPages] = useState([]);
   const [list, setList] = useState(null);
   const [latest, setLatest] = useState("");
@@ -342,10 +343,10 @@ export default function InstagramDialog({ accounts, back, flow = "", type: wante
       const done = await api("/instagram/finish", { method: "POST", body: { flow } });
       if (done.pages.some((p) => !p.connected)) {
         setType("advanced");
-        setList({ items: done.pages, flow });
+        setList({ items: done.pages, notice: done.notice, flow });
         setError(done.errors.join(" "));
       } else if (done.ids.length) {
-        await connected(done);
+        await connected({ ...done, errors: [...done.errors, done.notice].filter(Boolean) });
       } else {
         throw new Error(done.errors.join(" "));
       }
@@ -474,6 +475,7 @@ export default function InstagramDialog({ accounts, back, flow = "", type: wante
       {list && (
         <PagesDialog
           items={list.items}
+          notice={list.notice}
           busy={busy}
           error={error}
           onClose={() => {
