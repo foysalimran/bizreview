@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bizreview/feed",
+	"title": "Social Feed (BizReview)",
+	"category": "bizreview",
+	"icon": "format-gallery",
+	"description": "Show posts from Instagram, Facebook, YouTube, TikTok or X.",
+	"keywords": [ "instagram", "youtube", "tiktok", "facebook", "social" ],
+	"textdomain": "bizreview",
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": true }
+	},
+	"attributes": {
+		"id": { "type": "number", "default": 0 },
+		"preview": { "type": "boolean", "default": false }
+	},
+	"example": {
+		"viewportWidth": 620,
+		"attributes": { "preview": true }
+	},
+	"editorScript": "bizreview-feed-block",
+	"editorStyle": "bizreview-feed"
+}

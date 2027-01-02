@@ -2,106 +2,131 @@
   margin: 0px;
 }
 
-.pt-80px {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .pt-80px,
+.pt-80px:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   padding-top: 80px;
 }
 
-.pb-80px {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .pb-80px,
+.pb-80px:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   padding-bottom: 80px;
 }
 
-.p-40px {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .p-40px,
+.p-40px:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   padding: 40px;
 }
 
-.p-50px {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .p-50px,
+.p-50px:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   padding: 50px;
 }
 
-.p-35px {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .p-35px,
+.p-35px:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   padding: 35px;
 }
 
-.p-30px-t {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .p-30px-t,
+.p-30px-t:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   padding-top: 30px;
 }
 
-.p-30px-b {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .p-30px-b,
+.p-30px-b:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   padding-bottom: 30px;
 }
 
-.p-20px {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .p-20px,
+.p-20px:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   padding: 20px;
 }
 
-.p-15px {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .p-15px,
+.p-15px:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   padding: 15px;
 }
 
-.p-15px-tb {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .p-15px-tb,
+.p-15px-tb:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   padding-top: 15px;
   padding-bottom: 15px;
 }
 
-.p-15px-lr {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .p-15px-lr,
+.p-15px-lr:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   padding-left: 15px;
   padding-right: 15px;
 }
 
-.m-auto {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .m-auto,
+.m-auto:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   margin: auto;
 }
 
-.m-15px-t {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .m-15px-t,
+.m-15px-t:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   margin-top: 15px;
 }
 
-.m-40px-t {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .m-40px-t,
+.m-40px-t:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   margin-top: 40px;
 }
 
-.m-40px-b {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .m-40px-b,
+.m-40px-b:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   margin-bottom: 40px;
 }
 
-.mb-0 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .mb-0,
+.mb-0:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   margin-bottom: 0 !important;
 }
 
-.m-5px-b {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .m-5px-b,
+.m-5px-b:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   margin-bottom: 5px;
 }
 
-.m-10px-b {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .m-10px-b,
+.m-10px-b:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   margin-bottom: 10px;
 }
 
-.m-15px-b {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .m-15px-b,
+.m-15px-b:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   margin-bottom: 15px;
 }
 
-.m-15px-tb {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .m-15px-tb,
+.m-15px-tb:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   margin-top: 15px;
   margin-bottom: 15px;
 }
 
-.m-40px-b {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .m-40px-b,
+.m-40px-b:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   margin-bottom: 40px;
 }
 
-.m-50px-b {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .m-50px-b,
+.m-50px-b:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   margin-bottom: 50px;
 }
 
-.m-50px-b {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .m-50px-b,
+.m-50px-b:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   margin-bottom: 50px;
 }
 
-.m-80px-b {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .m-80px-b,
+.m-80px-b:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   margin-bottom: 80px;
 }
 
-.m-30px-b {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .m-30px-b,
+.m-30px-b:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   margin-bottom: 30px;
 }
 
@@ -114,11 +139,13 @@
   border-radius: 3px;
 }
 
-.position-relative {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .position-relative,
+.position-relative:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   position: relative;
 }
 
-.position-absolute {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .position-absolute,
+.position-absolute:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   position: absolute;
   z-index: 1;
 }
@@ -127,49 +154,62 @@
   overflow: hidden;
 }
 
-.text-right {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .text-right,
+.text-right:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   text-align: right;
 }
 
-.text-center {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .text-center,
+.text-center:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   text-align: center;
 }
 
-.text-left {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .text-left,
+.text-left:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   text-align: left;
 }
 
-.gray-bg {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .gray-bg,
+.gray-bg:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   background: #e7e7e7;
 }
 
-.gray-bg-1 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .gray-bg-1,
+.gray-bg-1:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   background: #999999;
 }
 
-.gray-bg-2 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .gray-bg-2,
+.gray-bg-2:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   background: #f1f1f1;
 }
 
-.white-bg {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .white-bg,
+.white-bg:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   background: #fff;
 }
 
-.black-bg {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .black-bg,
+.black-bg:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   background: #000;
 }
 
-.bg-google-2 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .bg-google-2,
+.bg-google-2:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   background: rgba(231, 113, 27, 0.2);
 }
 
-.white-text,
-.white-text *,
-.white-text h4 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .white-text,
+.white-text:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .white-text *,
+.white-text:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) *,
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .white-text h4,
+.white-text:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) h4 {
   color: #fff;
 }
 
-.color-google {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .color-google,
+.color-google:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   color: #e7711b;
 }
 
@@ -190,11 +230,13 @@
   color: #999999;
 }
 
-.rating-fill {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .rating-fill,
+.rating-fill:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   color: #FFCC00;
 }
 
-.rating-unfill {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .rating-unfill,
+.rating-unfill:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   color: #e7e7e7;
 }
 
@@ -237,36 +279,46 @@
   border-radius: 3px;
 }
 
-.top-positioned-avater, .rigth-positioned-avater, .left-positioned-avater {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .top-positioned-avater,
+.top-positioned-avater:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .rigth-positioned-avater,
+.rigth-positioned-avater:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .left-positioned-avater,
+.left-positioned-avater:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   top: 0;
   left: 50%;
   transform: translate(-50%, -50%);
 }
 
-.left-positioned-avater {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .left-positioned-avater,
+.left-positioned-avater:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   left: 0;
   transform: translate(-20%, -50%);
 }
 
-.rigth-positioned-avater {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .rigth-positioned-avater,
+.rigth-positioned-avater:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   left: inherit;
   right: 0;
   transform: translate(50%, -50%);
 }
 
-.bottom-positioned-avater {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .bottom-positioned-avater,
+.bottom-positioned-avater:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   bottom: 0;
   left: 50%;
   transform: translate(-50%, 50%);
 }
 
-.bottom-left-positioned-avater {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .bottom-left-positioned-avater,
+.bottom-left-positioned-avater:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   bottom: 0;
   left: 0;
   transform: translate(-20%, 50%);
 }
 
-.bottom-right-positioned-avater {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .bottom-right-positioned-avater,
+.bottom-right-positioned-avater:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   bottom: 0;
   left: inherit;
   right: 0;
@@ -281,61 +333,37 @@
   margin-bottom: 15px;
 }
 
-.bt-mid-control .owl-nav {
-  position: absolute;
-  top: 50%;
-  transform: translate(0, -50%);
-  width: 100%;
-  margin-top: 0px;
-}
-
-.bt-mid-control .owl-prev {
-  float: left;
-}
-
-.bt-mid-control .owl-next {
-  float: right;
-}
-
-.bt-mid-control.owl-theme .owl-nav [class*=owl-] {
-  background: #000;
-  font-size: 18px;
-}
-
-.bt-mid-control-white.owl-theme .owl-nav [class*=owl-] {
-  background: #fff;
-  color: #000;
-}
-
-.bt-mid-control.owl-theme .owl-dots .owl-dot.active span, .bt-mid-control.owl-theme .owl-dots .owl-dot:hover span {
-  background: #000;
-}
-
-/* OWl image dot's test */
-.image-dots {
+/* Photos below the slider of style 14 */
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .image-dots,
+.image-dots:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   margin: 0;
   padding: 0;
   list-style: none;
   text-align: center;
 }
-.image-dots li {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .image-dots li,
+.image-dots:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) li {
   display: inline-block;
   margin-left: 5px;
   margin-right: 5px;
   width: 80px;
   height: 80px;
 }
-.image-dots li.active {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .image-dots li.active,
+.image-dots:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) li.active {
   background: #000;
 }
-.image-dots li img {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .image-dots li img,
+.image-dots:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) li img {
   max-width: 100%;
 }
 
-.arrow-up li.active {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .arrow-up li.active,
+.arrow-up:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) li.active {
   position: relative;
 }
-.arrow-up li.active:before {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .arrow-up li.active:before,
+.arrow-up:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) li.active:before {
   bottom: 99%;
   left: 50%;
   border: solid transparent;
@@ -350,16 +378,19 @@
   margin-left: -10px;
 }
 
-.place-info p {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .place-info p,
+.place-info:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) p {
   margin: 0px;
   padding: 0px;
 }
 
-.place-info h4 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .place-info h4,
+.place-info:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) h4 {
   margin: 10px 0px;
 }
 
-.place-info h4 a {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .place-info h4 a,
+.place-info:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) h4 a {
   font-weight: bold;
 }
 
@@ -415,15 +446,18 @@
   font-weight: bold;
 }
 
-.morecontent span {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .morecontent span,
+.morecontent:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) span {
   display: none;
 }
 
-.morelink {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .morelink,
+.morelink:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   display: block;
 }
 
-.place-info img {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .place-info img,
+.place-info:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) img {
   margin: 0 auto;
 }
 
@@ -439,8 +473,4 @@
   border: 0;
 }
 
-.owl-nav svg {
-  display: inline-block;
-  vertical-align: middle;
-}
 /*# sourceMappingURL=main.css.map */

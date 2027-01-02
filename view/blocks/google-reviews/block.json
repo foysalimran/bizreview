@@ -3,14 +3,15 @@
 	"apiVersion": 3,
 	"name": "bizreview/google-reviews",
 	"title": "Google Reviews (BizReview)",
-	"category": "widgets",
+	"category": "bizreview",
 	"icon": "star-filled",
 	"description": "Show your Google Business reviews and rating in a grid, slider, list, masonry or badge layout.",
 	"keywords": [ "google", "reviews", "rating", "testimonials", "bizreview" ],
 	"textdomain": "bizreview",
 	"supports": {
 		"html": false,
-		"align": [ "wide", "full" ]
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": true }
 	},
 	"attributes": {
 		"template": { "type": "string", "default": "grid" },
@@ -31,10 +32,12 @@
 		"accent_color": { "type": "string", "default": "" },
 		"card_color": { "type": "string", "default": "" },
 		"text_color": { "type": "string", "default": "" },
-		"radius": { "type": "number" }
+		"radius": { "type": "number" },
+		"preview": { "type": "boolean", "default": false }
 	},
 	"example": {
-		"attributes": { "template": "grid" }
+		"viewportWidth": 620,
+		"attributes": { "preview": true }
 	},
 	"editorScript": "bizreview-block-editor",
 	"editorStyle": "bizreview-block-editor"

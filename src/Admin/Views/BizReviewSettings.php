@@ -7,6 +7,7 @@
 
 namespace ThemeAtelier\BizReview\Admin\Views;
 
+use ThemeAtelier\BizReview\Admin\Views\Settings\Data;
 use ThemeAtelier\BizReview\Admin\Views\Settings\Google;
 use ThemeAtelier\BizReview\Admin\Views\Settings\ProSections;
 
@@ -27,6 +28,7 @@ class BizReviewSettings {
 	 */
 	public static function register( $prefix ) {
 		Google::section( $prefix );
+		Data::section( $prefix );
 		ProSections::section( $prefix );
 	}
 }

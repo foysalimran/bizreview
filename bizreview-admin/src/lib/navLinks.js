@@ -1,17 +1,42 @@
 import { __ } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
-import { EDITION_NAV } from "@/edition";
+import { EDITION_NAV, EDITION_REVIEW_NAV } from "@/edition";
 
 /**
  * The top bar's entries, shared by the desktop bar and the mobile menu.
  * An entry with `children` opens a menu. The edition adds its own screens.
  */
 export const NAV_LINKS = [
-  { to: "/", end: true, label: __("Get Started", "bizreview") },
-  ...EDITION_NAV,
-  { to: "/builder", label: __("Shortcode Builder", "bizreview") },
+  { to: "/", end: true, label: __("Dashboard", "bizreview") },
+  { to: "/platforms", label: __("Platforms", "bizreview") },
+  {
+    label: __("Widgets", "bizreview"),
+    children: [
+      { to: "/widgets", label: __("All widgets", "bizreview") },
+      ...EDITION_NAV,
+      { to: "/builder", label: __("Classic shortcodes", "bizreview") },
+    ],
+  },
+  { to: "/feeds", label: __("Social feeds", "bizreview") },
+  {
+    label: __("Reviews", "bizreview"),
+    children: [
+      { to: "/reviews", end: true, label: __("All reviews", "bizreview") },
+      { to: "/reviews/own", label: __("Your own reviews", "bizreview") },
+      ...EDITION_REVIEW_NAV,
+    ],
+  },
+  {
+    label: __("Collect reviews", "bizreview"),
+    children: [
+      { to: "/collect/form", label: __("Review form", "bizreview") },
+      { to: "/collect/links", label: __("Links and QR codes", "bizreview") },
+      { to: "/collect/emails", label: __("Email requests", "bizreview") },
+      { to: "/collect/shop", label: __("WooCommerce", "bizreview") },
+    ],
+  },
   { to: "/settings", label: __("Settings", "bizreview") },
-  { to: "/help", label: __("Get Help", "bizreview") },
+  { to: "/help", label: __("Get help", "bizreview") },
 ];
 
 /** True when `to` matches the current pathname (exact when `end`, else prefix). */
@@ -22,11 +47,6 @@ export function isPathActive(pathname, to, end) {
 export function isItemActive(pathname, item) {
   if (item.children) return item.children.some((c) => isPathActive(pathname, c.to, c.end));
   return isPathActive(pathname, item.to, item.end);
-}
-
-/** The nav's real destinations (mobile menu). */
-export function flatLinks() {
-  return NAV_LINKS.flatMap((item) => item.children || [item]);
 }
 
 export const navItemClass = (active) =>

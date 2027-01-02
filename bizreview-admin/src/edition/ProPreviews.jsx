@@ -12,7 +12,7 @@ function ListPreview({ title, rows }) {
     <>
       <PageHeader title={title}>
         <Button tabIndex={-1}>
-          <Plus /> {__("Add New", "bizreview")}
+          <Plus /> {__("Add review badge", "bizreview")}
         </Button>
       </PageHeader>
       <Card className="gap-0 divide-y divide-border rounded-lg p-0 shadow-sm">
@@ -31,37 +31,15 @@ function ListPreview({ title, rows }) {
   );
 }
 
-export function ReviewsPreview() {
-  return (
-    <Page>
-      <UpgradeOverlay
-        title={__("Your own reviews", "bizreview")}
-        description={__("Add as many reviews and testimonials as you like, from any source, and group them in categories.", "bizreview")}
-      >
-        <ListPreview
-          title={__("Custom Reviews", "bizreview")}
-          rows={[
-            ["Anna", "Google", 5],
-            ["Ben", "Facebook", 5],
-            ["Clara", "Trustpilot", 4],
-            ["David", "Yelp", 5],
-            ["Elena", "Google", 4],
-          ]}
-        />
-      </UpgradeOverlay>
-    </Page>
-  );
-}
-
 export function BadgesPreview() {
   return (
     <Page>
       <UpgradeOverlay
-        title={__("Rating badges", "bizreview")}
+        title={__("Review badges", "bizreview")}
         description={__("Link to your review profiles with badges that show your rating and number of reviews.", "bizreview")}
       >
         <ListPreview
-          title={__("Review Badges", "bizreview")}
+          title={__("Review badges", "bizreview")}
           rows={[
             ["Google", "Google", 4.8],
             ["Facebook", "Facebook", 4.9],

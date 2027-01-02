@@ -70,7 +70,7 @@
 	border-radius: var(--bizr-radius);
 	box-shadow: var(--bizr-shadow);
 }
-.bizr-summary__source { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--bizr-muted); text-transform: uppercase; letter-spacing: .04em; }
+.bizr-summary__source { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--bizr-muted); }
 .bizr .bizr-summary__name { margin: 6px 0 4px; font-size: 1.35em; line-height: 1.3; color: var(--bizr-text); }
 .bizr-summary__score { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .bizr-summary__rating { font-size: 2em; font-weight: 700; line-height: 1; }
@@ -99,7 +99,8 @@
 	min-width: 0;
 }
 .bizr-card__head { display: flex; align-items: center; gap: 12px; }
-.bizr-card__avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none; }
+/* Two classes: page builders reset img corners and height. */
+.bizr .bizr-card__avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none; }
 .bizr-card__avatar--initial {
 	display: inline-flex; align-items: center; justify-content: center;
 	background: color-mix(in srgb, var(--bizr-accent) 15%, var(--bizr-card));
@@ -125,8 +126,11 @@
 	color: var(--bizr-accent); font: inherit; font-size: .93em; font-weight: 600;
 	cursor: pointer;
 }
+.bizr .bizr-card__more[hidden] { display: none; }
+.bizr a.bizr-card__more { text-decoration: none; }
 .bizr .bizr-card__more:hover { text-decoration: underline; background: none; }
 .bizr__empty { text-align: center; color: var(--bizr-muted); }
+.bizr-gmaps { font-family: Roboto, Arial, sans-serif; font-size: 13px; font-weight: 400; font-style: normal; letter-spacing: normal; text-transform: none; white-space: nowrap; color: #5e5e5e; }
 .bizr__attribution { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 18px !important; font-size: 13px; color: var(--bizr-muted); }
 
 /* List */
@@ -136,37 +140,6 @@
 /* Masonry */
 .bizr--masonry .bizr__items { display: block; column-count: var(--bizr-cols); column-gap: var(--bizr-gap); }
 .bizr--masonry .bizr-card { break-inside: avoid; margin-bottom: var(--bizr-gap); }
-
-/* Slider */
-.bizr-carousel { position: relative; }
-.bizr .bizr-carousel__track {
-	display: grid;
-	grid-auto-flow: column;
-	grid-auto-columns: calc((100% - (var(--bizr-cols) - 1) * var(--bizr-gap)) / var(--bizr-cols));
-	grid-template-columns: none;
-	overflow-x: auto;
-	scroll-snap-type: x mandatory;
-	scroll-behavior: smooth;
-	scrollbar-width: none;
-	padding: 4px 2px 12px;
-	overscroll-behavior-x: contain;
-}
-.bizr-carousel__track::-webkit-scrollbar { display: none; }
-.bizr-carousel__track > .bizr-card { scroll-snap-align: start; }
-.bizr-carousel__nav { display: flex; justify-content: center; gap: 10px; margin-top: 10px; }
-.bizr-carousel__nav[hidden] { display: none; }
-.bizr .bizr-carousel__btn {
-	display: inline-flex; align-items: center; justify-content: center;
-	width: 44px; height: 44px; padding: 0;
-	border-radius: 50%;
-	border: 1px solid var(--bizr-border);
-	background: var(--bizr-card); color: var(--bizr-text);
-	box-shadow: var(--bizr-shadow);
-	cursor: pointer;
-	transition: background .15s ease, color .15s ease, opacity .15s ease;
-}
-.bizr .bizr-carousel__btn:hover:not(:disabled) { background: var(--bizr-accent); color: #fff; border-color: var(--bizr-accent); }
-.bizr .bizr-carousel__btn:disabled { opacity: .4; cursor: default; }
 
 /* Badge */
 .bizr--badge { display: flex; justify-content: center; }
@@ -201,7 +174,6 @@
 }
 @container (max-width: 560px) {
 	.bizr .bizr__items { --bizr-cols: 1; }
-	.bizr--slider .bizr-carousel__track { grid-auto-columns: 88%; }
 	.bizr-summary .bizr-btn { width: 100%; }
 }
 @supports not (container-type: inline-size) {
@@ -211,12 +183,10 @@
 }
 @media (max-width: 640px) {
 	.bizr .bizr__items { --bizr-cols: 1; }
-	.bizr--slider .bizr-carousel__track { grid-auto-columns: 88%; }
 	.bizr-summary { padding: 18px; }
 	.bizr-summary .bizr-btn { width: 100%; }
 	.bizr-card { padding: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
-	.bizr .bizr-carousel__track { scroll-behavior: auto; }
-	.bizr .bizr-btn, .bizr .bizr-badge, .bizr .bizr-carousel__btn { transition: none; }
+	.bizr .bizr-btn, .bizr .bizr-badge { transition: none; }
 }

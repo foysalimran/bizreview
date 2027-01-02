@@ -1,6 +1,6 @@
 {
   "name": "bizreview",
-  "version": "1.6.1",
+  "version": "2.0.0",
   "description": "Show Google reviews on your WordPress site with widgets, sliders and grids.",
   "private": true,
   "scripts": {

@@ -1,22 +1,22 @@
-# Copyright (C) 2026 ThemeAtelier
+# Copyright (C) 2027 ThemeAtelier
 # This file is distributed under the GPL2.
 msgid ""
 msgstr ""
-"Project-Id-Version: BizReview – Google Reviews Widget, Slider & Grid 1.6.1\n"
+"Project-Id-Version: BizReview – Google Reviews Widget & Social Feeds 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bizreview\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-30T10:57:50+00:00\n"
+"POT-Creation-Date: 2027-01-01T18:49:08+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: bizreview\n"
 
 #. Plugin Name of the plugin
 #: bizreview.php
-msgid "BizReview – Google Reviews Widget, Slider & Grid"
+msgid "BizReview – Google Reviews Widget & Social Feeds"
 msgstr ""
 
 #. Plugin URI of the plugin
@@ -26,7 +26,7 @@ msgstr ""
 
 #. Description of the plugin
 #: bizreview.php
-msgid "Show your Google Business reviews and rating with a block, shortcode, widget or Elementor widget, in modern grid, slider, list, masonry and badge layouts."
+msgid "Show Google reviews and social feeds in grids, sliders and badges, and collect new reviews with a form. Block, shortcode and Elementor."
 msgstr ""
 
 #. Author of the plugin
@@ -40,7 +40,7 @@ msgid "https://themeatelier.net/"
 msgstr ""
 
 #: bizreview.php:75
-#: src/Admin/Admin.php:60
+#: src/Admin/Admin.php:72
 #: src/Admin/assets/app/bizreview-admin-app.js
 msgid "Settings"
 msgstr ""
@@ -49,9 +49,21 @@ msgstr ""
 msgid "Go Pro!"
 msgstr ""
 
+#: inc/class-enqueue.php:151
+msgid "Show more >"
+msgstr ""
+
+#: inc/class-enqueue.php:152
+#: src/Feeds/FeedRenderer.php:402
+#: src/Frontend/Renderer.php:338
+#: view/google-frontend/class-bizreview-modern-layout.php:268
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Show less"
+msgstr ""
+
 #. translators: %s: star rating, e.g. 4.5.
 #: inc/functions.php:64
-#: view/google-frontend/class-bizreview-modern-layout.php:288
+#: view/google-frontend/class-bizreview-modern-layout.php:286
 #, php-format
 msgid "Rated %s out of 5"
 msgstr ""
@@ -76,262 +88,625 @@ msgstr ""
 msgid "Phone Number: "
 msgstr ""
 
-#: inc/functions.php:232
+#: inc/functions.php:241
 msgid "Modern Grid"
 msgstr ""
 
-#: inc/functions.php:233
+#: inc/functions.php:242
 msgid "Modern Slider"
 msgstr ""
 
-#: inc/functions.php:234
+#: inc/functions.php:243
 msgid "Modern List"
 msgstr ""
 
-#: inc/functions.php:235
+#: inc/functions.php:244
 msgid "Modern Masonry"
 msgstr ""
 
-#: inc/functions.php:236
-msgid "Rating Badge"
-msgstr ""
-
-#: inc/functions.php:239
-msgid "Style 1 (Grid)"
-msgstr ""
-
-#: inc/functions.php:240
-msgid "Style 2 (Grid)"
-msgstr ""
-
-#: inc/functions.php:241
-msgid "Style 3 (Grid)"
-msgstr ""
-
-#: inc/functions.php:242
-msgid "Style 4 (Grid)"
-msgstr ""
-
-#: inc/functions.php:243
-msgid "Style 5 (Grid)"
-msgstr ""
-
-#: inc/functions.php:244
-msgid "Style 6 (Grid)"
-msgstr ""
-
 #: inc/functions.php:245
-msgid "Style 7 (Grid)"
-msgstr ""
-
-#: inc/functions.php:246
-msgid "Style 8 (Masonry)"
-msgstr ""
-
-#: inc/functions.php:247
-msgid "Style 9 (Slider)"
+#: src/Frontend/WidgetSettings.php:346
+#: view/blocks/google-reviews/index.js:29
+msgid "Rating badge"
 msgstr ""
 
 #: inc/functions.php:248
-msgid "Style 10 (Slider)"
+msgid "Style 1 (Grid)"
 msgstr ""
 
 #: inc/functions.php:249
-msgid "Style 11 (Slider)"
+msgid "Style 2 (Grid)"
 msgstr ""
 
 #: inc/functions.php:250
-msgid "Style 12 (Slider)"
+msgid "Style 3 (Grid)"
 msgstr ""
 
 #: inc/functions.php:251
-msgid "Style 13 (Slider)"
+msgid "Style 4 (Grid)"
 msgstr ""
 
 #: inc/functions.php:252
+msgid "Style 5 (Grid)"
+msgstr ""
+
+#: inc/functions.php:253
+msgid "Style 6 (Grid)"
+msgstr ""
+
+#: inc/functions.php:254
+msgid "Style 7 (Grid)"
+msgstr ""
+
+#: inc/functions.php:255
+msgid "Style 8 (Masonry)"
+msgstr ""
+
+#: inc/functions.php:256
+msgid "Style 9 (Slider)"
+msgstr ""
+
+#: inc/functions.php:257
+msgid "Style 10 (Slider)"
+msgstr ""
+
+#: inc/functions.php:258
+msgid "Style 11 (Slider)"
+msgstr ""
+
+#: inc/functions.php:259
+msgid "Style 12 (Slider)"
+msgstr ""
+
+#: inc/functions.php:260
+msgid "Style 13 (Slider)"
+msgstr ""
+
+#: inc/functions.php:261
 msgid "Style 14 (Slider)"
 msgstr ""
 
-#: inc/functions.php:442
+#: inc/functions.php:451
 msgid "BizReview:"
 msgstr ""
 
-#: inc/functions.php:443
+#: inc/functions.php:452
+#: src/Admin/Rest/SourcesRest.php:230
+#: src/Sources/GooglePlaces.php:73
 msgid "Google returned no data for this place."
 msgstr ""
 
-#: inc/functions.php:445
+#: inc/functions.php:454
 msgid "Check the settings"
 msgstr ""
 
-#: inc/functions.php:446
+#: inc/functions.php:455
 msgid "Only administrators see this message."
 msgstr ""
 
-#: inc/google-review/google-api-config.php:96
+#: inc/google-review/google-api-config.php:108
 msgid "No Google API key has been saved."
 msgstr ""
 
-#: inc/google-review/google-api-config.php:100
+#: inc/google-review/google-api-config.php:112
 msgid "No Place ID was given and no global Place ID has been saved."
 msgstr ""
 
 #. translators: %s: error message returned by Google.
-#: inc/google-review/google-api-config.php:209
+#: inc/google-review/google-api-config.php:221
 #, php-format
 msgid "Places API (New): %s"
 msgstr ""
 
-#: inc/google-review/google-api-config.php:210
+#: inc/google-review/google-api-config.php:222
 msgid "unknown error"
 msgstr ""
 
-#: inc/google-review/google-api-config.php:215
+#: inc/google-review/google-api-config.php:227
 msgid "Places API (New) returned no place for this Place ID."
 msgstr ""
 
 #. translators: 1: status code returned by Google, 2: error message.
-#: inc/google-review/google-api-config.php:255
+#: inc/google-review/google-api-config.php:270
 #, php-format
 msgid "Places API (Legacy): %1$s.%2$s"
 msgstr ""
 
 #. translators: %d: HTTP status code.
-#: inc/google-review/google-api-config.php:286
+#: inc/google-review/google-api-config.php:301
 #, php-format
 msgid "Google returned an unreadable response (HTTP %d)."
 msgstr ""
 
-#: src/Admin/Admin.php:50
-#: src/Admin/Admin.php:51
+#: src/Admin/Admin.php:58
+#: src/Admin/Admin.php:59
 #: view/elementor-widgets/elementor-widget.php:198
 #: src/Admin/assets/app/bizreview-admin-app.js
 msgid "BizReview"
 msgstr ""
 
-#: src/Admin/Admin.php:58
+#: src/Admin/Admin.php:66
 #: src/Admin/assets/app/bizreview-admin-app.js
-msgid "Get Started"
+msgid "Dashboard"
 msgstr ""
 
-#: src/Admin/Admin.php:59
+#: src/Admin/Admin.php:67
 #: src/Admin/assets/app/bizreview-admin-app.js
-msgid "Shortcode Builder"
+msgid "Platforms"
 msgstr ""
 
-#: src/Admin/Admin.php:61
+#: src/Admin/Admin.php:68
 #: src/Admin/assets/app/bizreview-admin-app.js
-msgid "Get Help"
+msgid "Widgets"
 msgstr ""
 
-#: src/Admin/Admin.php:64
+#: src/Admin/Admin.php:69
+#: src/Feeds/FeedStore.php:37
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Social feeds"
+msgstr ""
+
+#. translators: %s: business name.
+#: src/Admin/Admin.php:70
+#: src/Admin/Rest/WidgetsRest.php:221
+#: src/Admin/Views/Builder/GoogleReviews.php:37
+#: src/Core/OwnReviews.php:44
+#: src/Core/Privacy.php:100
+#: src/Frontend/Renderer.php:67
+#: src/Frontend/Renderer.php:269
+#: src/Frontend/Sitewide.php:140
+#: view/google-frontend/class-bizreview-modern-layout.php:216
+#: view/google-frontend/class-google-review-templates.php:752
+#: view/google-frontend/class-google-review-templates.php:848
+#: view/google-frontend/class-google-review-templates.php:939
+#: view/google-frontend/class-google-review-templates.php:1028
+#: view/google-frontend/class-google-review-templates.php:1121
+#: view/google-frontend/class-google-review-templates.php:1206
+#: view/blocks/google-reviews/index.js:115
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Reviews"
+msgstr ""
+
+#: src/Admin/Admin.php:71
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Collect reviews"
+msgstr ""
+
+#: src/Admin/Admin.php:73
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Get help"
+msgstr ""
+
+#: src/Admin/Admin.php:76
 msgid "👑 Upgrade to Pro!"
 msgstr ""
 
-#: src/Admin/Admin.php:112
+#: src/Admin/Admin.php:124
 msgid "BizReview needs JavaScript to show this page."
 msgstr ""
 
-#: src/Admin/Rest/ToolsRest.php:74
-#: src/Admin/Views/Settings/Google.php:76
-msgid "Places API (New)"
-msgstr ""
-
-#: src/Admin/Rest/ToolsRest.php:75
-#: src/Admin/Views/Settings/Google.php:77
-msgid "Places API (Legacy)"
-msgstr ""
-
-#: src/Admin/Rest/ToolsRest.php:97
-msgid "Done. Reviews are requested again on the next page view."
-msgstr ""
-
-#: src/Admin/Rest/ToolsRest.php:138
-msgid "Unknown shortcode."
-msgstr ""
-
-#: src/Admin/Rest/ToolsRest.php:168
+#: src/Admin/Frame.php:59
 msgid "There is nothing to show with these options."
 msgstr ""
 
+#. translators: %s: name of a form field.
+#: src/Admin/Rest/AbstractRestController.php:143
+#, php-format
+msgid "Fill in “%s”."
+msgstr ""
+
+#: src/Admin/Rest/AbstractRestController.php:162
+msgid "You are not allowed to create pages."
+msgstr ""
+
+#: src/Admin/Rest/CollectRest.php:98
+msgid "Form on your website"
+msgstr ""
+
+#: src/Admin/Rest/CollectRest.php:136
+msgid "Planned"
+msgstr ""
+
+#: src/Admin/Rest/CollectRest.php:137
+msgid "Sent"
+msgstr ""
+
+#: src/Admin/Rest/CollectRest.php:138
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Not sent"
+msgstr ""
+
+#: src/Admin/Rest/CollectRest.php:139
+msgid "Skipped"
+msgstr ""
+
+#: src/Admin/Rest/CollectRest.php:140
+msgid "Does not want emails"
+msgstr ""
+
+#: src/Admin/Rest/CollectRest.php:141
+msgid "Reviewed"
+msgstr ""
+
+#: src/Admin/Rest/CollectRest.php:174
+msgid "Choose where the review should be written."
+msgstr ""
+
+#. translators: %s: what the user typed.
+#: src/Admin/Rest/CollectRest.php:187
+#, php-format
+msgid "“%s” is not an email address. Nothing after it was sent."
+msgstr ""
+
+#: src/Admin/Rest/CollectRest.php:201
+msgid "The request could not be saved."
+msgstr ""
+
+#: src/Admin/Rest/ConnectRest.php:153
+#: src/Admin/Rest/SourcesRest.php:180
+msgid "This platform cannot be connected here."
+msgstr ""
+
+#: src/Admin/Rest/ConnectRest.php:252
+#: src/Admin/Rest/SourcesRest.php:194
+#: src/Admin/Rest/SourcesRest.php:249
+msgid "The platform could not be saved."
+msgstr ""
+
+#: src/Admin/Rest/ConnectRest.php:284
+#: src/Admin/Rest/SourcesRest.php:217
+msgid "Enter your Google API key first."
+msgstr ""
+
+#: src/Admin/Rest/ConnectRest.php:287
+msgid "Enter the name of your business."
+msgstr ""
+
+#: src/Admin/Rest/FeedsRest.php:174
+msgid "Choose an account to see your own posts."
+msgstr ""
+
+#: src/Admin/Rest/FeedsRest.php:191
+msgid "No post fits these options."
+msgstr ""
+
+#: src/Admin/Rest/FeedsRest.php:204
+msgid "This feed does not exist any more."
+msgstr ""
+
+#: src/Admin/Rest/FeedsRest.php:249
+#: src/Admin/Rest/FeedsRest.php:338
+msgid "This account is not connected any more."
+msgstr ""
+
+#. translators: %s: name of a feed.
+#. translators: %s: widget name.
+#: src/Admin/Rest/FeedsRest.php:269
+#: src/Admin/Rest/WidgetsRest.php:236
+#, php-format
+msgid "%s (copy)"
+msgstr ""
+
+#: src/Admin/Rest/FeedsRest.php:308
+msgid "This network can only be connected by signing in."
+msgstr ""
+
+#: src/Admin/Rest/FeedsRest.php:319
+#: src/Admin/Rest/InstagramRest.php:255
+msgid "The account could not be saved."
+msgstr ""
+
+#. translators: 1: address of the sign-in service, 2: Instagram or Facebook.
+#: src/Admin/Rest/InstagramRest.php:109
+#, php-format
+msgid "%1$s does not offer the sign-in with %2$s right now. Please try again later, or use Manual Setup."
+msgstr ""
+
+#: src/Admin/Rest/InstagramRest.php:183
+msgid "This list has expired. Please connect your Facebook account again."
+msgstr ""
+
+#: src/Admin/Rest/InstagramRest.php:204
+msgid "Enter the access token and the Instagram user ID. The ID has digits only."
+msgstr ""
+
+#: src/Admin/Rest/InstagramRest.php:222
+#: src/Connect/Service.php:132
+#: src/Connect/Service.php:190
+msgid "This sign-in has expired. Please start again."
+msgstr ""
+
+#: src/Admin/Rest/RecordsRest.php:142
+msgid "This entry does not exist any more."
+msgstr ""
+
+#: src/Admin/Rest/RecordsRest.php:207
+#: src/Core/WidgetStore.php:84
+#: src/Core/WidgetStore.php:149
+msgid "(no title)"
+msgstr ""
+
+#: src/Admin/Rest/RecordsRest.php:283
+#: src/Admin/Rest/ReviewsRest.php:266
+#: src/Admin/Rest/ReviewsRest.php:276
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: src/Admin/Rest/RecordsRest.php:346
+msgid "This category does not exist any more."
+msgstr ""
+
+#: src/Admin/Rest/ReviewsRest.php:227
+msgid "(no name)"
+msgstr ""
+
+#: src/Admin/Rest/ReviewsRest.php:254
+#: src/Admin/Rest/ReviewsRest.php:282
+msgid "This review does not exist any more."
+msgstr ""
+
+#: src/Admin/Rest/ReviewsRest.php:263
+msgid "Imported reviews can be hidden or deleted."
+msgstr ""
+
+#: src/Admin/Rest/SourcesRest.php:213
+msgid "Enter the Place ID of your business."
+msgstr ""
+
+#: src/Admin/Rest/SourcesRest.php:298
+msgid "This platform is not connected any more."
+msgstr ""
+
+#: src/Admin/Rest/SourcesRest.php:359
+#: src/Sources/Provider.php:78
+msgid "This platform needs no connection."
+msgstr ""
+
+#: src/Admin/Rest/ToolsRest.php:76
+#: src/Admin/Views/Settings/Google.php:77
+msgid "Places API (New)"
+msgstr ""
+
+#: src/Admin/Rest/ToolsRest.php:77
+#: src/Admin/Views/Settings/Google.php:78
+msgid "Places API (Legacy)"
+msgstr ""
+
+#: src/Admin/Rest/ToolsRest.php:99
+msgid "Done. Reviews are requested again on the next page view."
+msgstr ""
+
+#: src/Admin/Rest/ToolsRest.php:140
+msgid "Unknown shortcode."
+msgstr ""
+
+#: src/Admin/Rest/WidgetsRest.php:148
+msgid "This platform has no reviews yet."
+msgstr ""
+
+#: src/Admin/Rest/WidgetsRest.php:150
+msgid "Choose a platform to see your own reviews."
+msgstr ""
+
+#: src/Admin/Rest/WidgetsRest.php:176
+msgid "This widget does not exist any more."
+msgstr ""
+
+#. translators: %s: business name.
+#: src/Admin/Rest/WidgetsRest.php:272
+#: src/Admin/Views/Builder/GoogleReviews.php:27
+#: view/elementor-widgets/widgets/google-review.php:28
+#: view/google-frontend/class-bizreview-modern-layout.php:52
+#: view/widgets/widget-google-review.php:149
+msgid "Google reviews"
+msgstr ""
+
+#: src/Admin/Rest/WidgetsRest.php:275
+msgid "Customer reviews"
+msgstr ""
+
+#: src/Admin/Rest/WidgetsRest.php:277
+msgid "This shortcode cannot be turned into a widget yet."
+msgstr ""
+
 #: src/Admin/Views/Builder/Fields.php:35
-#: view/elementor-widgets/widgets/google-review.php:123
-#: view/blocks/google-reviews/index.js:51
-#: view/blocks/google-reviews/index.js:53
+#: src/Feeds/FeedSettings.php:98
+#: src/Frontend/WidgetSettings.php:110
+#: view/elementor-widgets/widgets/google-review.php:126
+#: view/blocks/google-reviews/index.js:71
+#: src/Admin/assets/app/bizreview-admin-app.js
 msgid "Layout"
 msgstr ""
 
-#: src/Admin/Views/Builder/Fields.php:138
+#: src/Admin/Views/Builder/Fields.php:134
 msgid "Modern layout options"
 msgstr ""
 
-#: src/Admin/Views/Builder/Fields.php:139
-#: view/elementor-widgets/widgets/google-review.php:191
-#: view/blocks/google-reviews/index.js:70
+#: src/Admin/Views/Builder/Fields.php:135
+#: view/elementor-widgets/widgets/google-review.php:194
+#: view/blocks/google-reviews/index.js:98
 msgid "Columns"
 msgstr ""
 
-#: src/Admin/Views/Builder/Fields.php:140
-#: view/elementor-widgets/widgets/google-review.php:207
-#: view/blocks/google-reviews/index.js:129
+#: src/Admin/Views/Builder/Fields.php:136
+#: view/elementor-widgets/widgets/google-review.php:210
+#: view/blocks/google-reviews/index.js:161
 msgid "Lines before “Read more”"
 msgstr ""
 
-#: src/Admin/Views/Builder/Fields.php:141
-#: view/elementor-widgets/widgets/google-review.php:220
+#: src/Admin/Views/Builder/Fields.php:137
+#: src/Frontend/WidgetSettings.php:175
+#: view/elementor-widgets/widgets/google-review.php:223
 msgid "“Write a review” button"
 msgstr ""
 
-#: src/Admin/Views/Builder/Fields.php:142
-#: view/elementor-widgets/widgets/google-review.php:231
+#: src/Admin/Views/Builder/Fields.php:138
+#: src/Admin/Views/Records/CustomReview.php:91
+#: src/Frontend/WidgetSettings.php:212
+#: view/elementor-widgets/widgets/google-review.php:234
 msgid "Review date"
 msgstr ""
 
-#: src/Admin/Views/Builder/Fields.php:143
+#: src/Admin/Views/Builder/Fields.php:139
 msgid "Autoplay (slider)"
 msgstr ""
 
-#: src/Admin/Views/Builder/Fields.php:144
-#: view/blocks/google-reviews/index.js:142
+#: src/Admin/Views/Builder/Fields.php:140
+#: src/Frontend/WidgetSettings.php:260
+#: view/blocks/google-reviews/index.js:173
 msgid "Accent"
 msgstr ""
 
-#: src/Admin/Views/Builder/Fields.php:145
+#: src/Admin/Views/Builder/Fields.php:141
+#: src/Feeds/FeedSettings.php:191
+#: src/Frontend/WidgetSettings.php:262
 msgid "Card"
 msgstr ""
 
-#: src/Admin/Views/Builder/Fields.php:146
-#: view/blocks/google-reviews/index.js:144
+#: src/Admin/Views/Builder/Fields.php:142
+#: src/Feeds/FeedSettings.php:140
+#: src/Feeds/FeedSettings.php:192
+#: src/Frontend/WidgetSettings.php:263
+#: view/blocks/google-reviews/index.js:175
 msgid "Text"
 msgstr ""
 
-#: src/Admin/Views/Builder/Fields.php:147
+#: src/Admin/Views/Builder/Fields.php:143
 msgid "Corner radius (px)"
 msgstr ""
 
-#: src/Admin/Views/Builder/Fields.php:163
-#: view/elementor-widgets/widgets/google-review.php:256
+#: src/Admin/Views/Builder/Fields.php:159
+#: view/elementor-widgets/widgets/google-review.php:259
 msgid "Section"
 msgstr ""
 
-#: src/Admin/Views/Builder/Fields.php:164
-#: view/blocks/google-reviews/index.js:154
+#: src/Admin/Views/Builder/Fields.php:160
+#: view/blocks/google-reviews/index.js:191
 msgid "Padding top"
 msgstr ""
 
-#: src/Admin/Views/Builder/Fields.php:165
-#: view/blocks/google-reviews/index.js:161
+#: src/Admin/Views/Builder/Fields.php:161
+#: view/blocks/google-reviews/index.js:198
 msgid "Padding bottom"
 msgstr ""
 
-#: src/Admin/Views/Builder/Fields.php:166
+#: src/Admin/Views/Builder/Fields.php:162
+#: src/Feeds/FeedSettings.php:193
+#: src/Frontend/Carousel.php:140
+#: src/Frontend/WidgetSettings.php:264
 msgid "Background"
 msgstr ""
 
-#: src/Admin/Views/Builder/GoogleReviews.php:27
-#: view/google-frontend/class-bizreview-modern-layout.php:124
-#: view/blocks/google-reviews/index.js:188
-msgid "Google Reviews"
+#: src/Admin/Views/Builder/Fields.php:173
+msgid "How the reviews are arranged. The numbered layouts are the classic ones."
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:174
+msgid "At most this many are shown."
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:175
+#: src/Frontend/WidgetSettings.php:300
+msgid "Reviews with fewer stars are left out."
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:176
+msgid "Reviews next to each other on a computer."
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:177
+#: src/Frontend/WidgetSettings.php:321
+msgid "Longer reviews are cut off here. 0 shows the whole text."
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:178
+msgid "Takes visitors to Google, where they can review you."
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:179
+#: src/Frontend/WidgetSettings.php:316
+msgid "When the review was written."
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:180
+msgid "The next review comes by itself."
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:181
+#: src/Frontend/WidgetSettings.php:323
+msgid "Buttons and links."
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:182
+#: src/Frontend/WidgetSettings.php:325
+msgid "Behind each review."
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:183
+#: src/Feeds/FeedSettings.php:238
+#: src/Frontend/WidgetSettings.php:326
+msgid "Names and texts."
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:184
+#: src/Feeds/FeedSettings.php:240
+#: src/Frontend/WidgetSettings.php:328
+msgid "0 makes square corners."
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:185
+msgid "Empty space above, in pixels."
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:186
+msgid "Empty space below, in pixels."
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:187
+msgid "Distance to what is above, in pixels."
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:188
+msgid "Distance to what is below, in pixels."
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:189
+msgid "Behind the whole section."
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:190
+msgid "Shows another business. Empty uses the one from the settings."
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:191
+#: src/Frontend/WidgetSettings.php:301
+msgid "Choose which reviews come first."
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:192
+msgid "The order when “Most relevant” is chosen."
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:193
+msgid "Name, average rating and number of reviews above the reviews."
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:194
+#: src/Frontend/WidgetSettings.php:302
+msgid "Leave out reviews that have only stars."
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:195
+#: src/Frontend/WidgetSettings.php:297
+msgid "Show only the reviews of one category."
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:196
+msgid "Visitors turn the pages to see more reviews."
+msgstr ""
+
+#: src/Admin/Views/Builder/Fields.php:197
+msgid "The badge to show."
 msgstr ""
 
 #: src/Admin/Views/Builder/GoogleReviews.php:28
@@ -343,20 +718,12 @@ msgid "Save your Google API key to see a live preview."
 msgstr ""
 
 #: src/Admin/Views/Builder/GoogleReviews.php:32
-#: src/Admin/assets/app/bizreview-admin-app.js
 msgid "Go to Google settings"
 msgstr ""
 
-#: src/Admin/Views/Builder/GoogleReviews.php:37
-#: view/google-frontend/class-bizreview-modern-layout.php:202
-#: view/blocks/google-reviews/index.js:86
-#: src/Admin/assets/app/bizreview-admin-app.js
-msgid "Reviews"
-msgstr ""
-
 #: src/Admin/Views/Builder/GoogleReviews.php:43
-#: view/elementor-widgets/widgets/google-review.php:113
-#: view/blocks/google-reviews/index.js:59
+#: view/elementor-widgets/widgets/google-review.php:116
+#: view/blocks/google-reviews/index.js:86
 msgid "Place ID"
 msgstr ""
 
@@ -374,47 +741,164 @@ msgid "Min rating"
 msgstr ""
 
 #: src/Admin/Views/Builder/GoogleReviews.php:52
-#: view/elementor-widgets/widgets/google-review.php:166
-#: view/blocks/google-reviews/index.js:103
+#: src/Frontend/WidgetSettings.php:89
+#: view/elementor-widgets/widgets/google-review.php:169
+#: view/blocks/google-reviews/index.js:132
 msgid "Order"
 msgstr ""
 
 #: src/Admin/Views/Builder/GoogleReviews.php:55
-#: view/elementor-widgets/widgets/google-review.php:170
-#: view/blocks/google-reviews/index.js:106
+#: view/elementor-widgets/widgets/google-review.php:173
+#: view/blocks/google-reviews/index.js:135
 msgid "Most relevant (Google)"
 msgstr ""
 
 #: src/Admin/Views/Builder/GoogleReviews.php:56
-#: view/elementor-widgets/widgets/google-review.php:171
-#: view/blocks/google-reviews/index.js:107
+#: src/Frontend/WidgetSettings.php:93
+#: view/elementor-widgets/widgets/google-review.php:174
+#: view/blocks/google-reviews/index.js:136
 msgid "Newest first"
 msgstr ""
 
 #: src/Admin/Views/Builder/GoogleReviews.php:57
-#: view/elementor-widgets/widgets/google-review.php:172
-#: view/blocks/google-reviews/index.js:108
+#: src/Frontend/WidgetSettings.php:94
+#: view/elementor-widgets/widgets/google-review.php:175
+#: view/blocks/google-reviews/index.js:137
 msgid "Highest rating first"
 msgstr ""
 
 #: src/Admin/Views/Builder/GoogleReviews.php:58
-#: view/elementor-widgets/widgets/google-review.php:173
-#: view/blocks/google-reviews/index.js:109
+#: src/Frontend/WidgetSettings.php:95
+#: view/elementor-widgets/widgets/google-review.php:176
+#: view/blocks/google-reviews/index.js:138
 msgid "Lowest rating first"
 msgstr ""
 
 #: src/Admin/Views/Builder/GoogleReviews.php:61
-#: view/blocks/google-reviews/index.js:65
+#: view/blocks/google-reviews/index.js:93
 msgid "Show business summary"
 msgstr ""
 
 #: src/Admin/Views/Builder/GoogleReviews.php:62
-#: view/elementor-widgets/widgets/google-review.php:181
-#: view/blocks/google-reviews/index.js:114
+#: src/Frontend/WidgetSettings.php:99
+#: view/elementor-widgets/widgets/google-review.php:184
+#: view/blocks/google-reviews/index.js:144
 msgid "Hide reviews without text"
 msgstr ""
 
+#: src/Admin/Views/Records/CustomReview.php:35
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Other"
+msgstr ""
+
+#: src/Admin/Views/Records/CustomReview.php:49
+msgid "Reviewer"
+msgstr ""
+
+#: src/Admin/Views/Records/CustomReview.php:54
+#: src/Frontend/WidgetSettings.php:200
+msgid "Reviewer name"
+msgstr ""
+
+#: src/Admin/Views/Records/CustomReview.php:55
+msgid "Enter the name to show with the review."
+msgstr ""
+
+#: src/Admin/Views/Records/CustomReview.php:60
+msgid "Reviewer profile URL (optional)"
+msgstr ""
+
+#: src/Admin/Views/Records/CustomReview.php:61
+msgid "Link the name to the reviewer’s profile or website."
+msgstr ""
+
+#: src/Admin/Views/Records/CustomReview.php:67
+msgid "Reviewer image"
+msgstr ""
+
+#: src/Admin/Views/Records/CustomReview.php:68
+msgid "Choose a photo of the reviewer. Without one, the first letter of the name can be shown."
+msgstr ""
+
+#: src/Admin/Views/Records/CustomReview.php:72
+#: src/Core/Privacy.php:90
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Review"
+msgstr ""
+
+#: src/Admin/Views/Records/CustomReview.php:77
+#: src/Core/Privacy.php:89
+#: src/Frontend/Renderer.php:216
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Rating"
+msgstr ""
+
+#: src/Admin/Views/Records/CustomReview.php:78
+msgid "Choose how many stars the reviewer gave."
+msgstr ""
+
+#: src/Admin/Views/Records/CustomReview.php:92
+msgid "Set the day the review was written. Without one, the day you added it is used."
+msgstr ""
+
+#: src/Admin/Views/Records/CustomReview.php:97
+msgid "Review content"
+msgstr ""
+
+#: src/Admin/Views/Records/CustomReview.php:98
+msgid "Enter the text of the review, in the reviewer’s own words."
+msgstr ""
+
+#: src/Admin/Views/Records/CustomReview.php:103
+#: src/Admin/Views/Records/CustomReview.php:108
+#: src/Frontend/WidgetSettings.php:52
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Platform"
+msgstr ""
+
+#: src/Admin/Views/Records/CustomReview.php:109
+msgid "Choose where the review was written. Pick “Other” to use a name and logo of your own."
+msgstr ""
+
+#: src/Admin/Views/Records/CustomReview.php:117
+msgid "Platform name"
+msgstr ""
+
+#: src/Admin/Views/Records/CustomReview.php:118
+msgid "Enter the name of the platform to show with the review."
+msgstr ""
+
+#: src/Admin/Views/Records/CustomReview.php:124
+msgid "Platform image"
+msgstr ""
+
+#: src/Admin/Views/Records/CustomReview.php:125
+msgid "Choose the logo of the platform. A square picture works best."
+msgstr ""
+
+#: src/Admin/Views/Settings/Data.php:32
+msgid "Data"
+msgstr ""
+
+#: src/Admin/Views/Settings/Data.php:37
+msgid "When the plugin is deleted"
+msgstr ""
+
+#: src/Admin/Views/Settings/Data.php:42
+msgid "Delete all BizReview data"
+msgstr ""
+
+#: src/Admin/Views/Settings/Data.php:43
+msgid "Off: everything stays and is there again when you install the plugin later."
+msgstr ""
+
+#: src/Admin/Views/Settings/Data.php:51
+msgid "Deletes your widgets, your own reviews, badges, sources and settings together with the plugin. Nothing is deleted while the other edition of BizReview is installed. WooCommerce reviews are never deleted."
+msgstr ""
+
 #: src/Admin/Views/Settings/Google.php:32
+#: src/Sources/GoogleBusiness.php:49
+#: src/Sources/GooglePlaces.php:28
 msgid "Google"
 msgstr ""
 
@@ -423,19 +907,19 @@ msgid "Google Places connection"
 msgstr ""
 
 #: src/Admin/Views/Settings/Google.php:42
+#: src/Admin/assets/app/bizreview-admin-app.js
 msgid "Google API key"
 msgstr ""
 
 #: src/Admin/Views/Settings/Google.php:43
-msgid "Restrict the key to the Places API in Google Cloud. Requests are sent from your server, so use an IP restriction (or none), not a website restriction."
+msgid "Enable “Places API (New)” for this key in Google Cloud. Your server sends the requests: restrict the key to its IP address, or to the address of this website."
 msgstr ""
 
 #: src/Admin/Views/Settings/Google.php:50
-msgid "Used whenever a shortcode, block or widget does not set its own Place ID."
+msgid "Used when a shortcode, block or widget does not set its own Place ID."
 msgstr ""
 
 #: src/Admin/Views/Settings/Google.php:51
-#: src/Admin/assets/app/bizreview-admin-app.js
 msgid "Find your Place ID"
 msgstr ""
 
@@ -443,47 +927,68 @@ msgstr ""
 msgid "Connection"
 msgstr ""
 
-#: src/Admin/Views/Settings/Google.php:63
+#: src/Admin/Views/Settings/Google.php:56
+msgid "Asks Google with what you entered above. Save it afterwards."
+msgstr ""
+
+#: src/Admin/Views/Settings/Google.php:64
 msgid "Clear review cache"
 msgstr ""
 
-#: src/Admin/Views/Settings/Google.php:67
+#: src/Admin/Views/Settings/Google.php:68
 msgid "Request options"
 msgstr ""
 
-#: src/Admin/Views/Settings/Google.php:72
+#: src/Admin/Views/Settings/Google.php:73
 msgid "Google API"
 msgstr ""
 
-#: src/Admin/Views/Settings/Google.php:75
+#: src/Admin/Views/Settings/Google.php:76
 msgid "Automatic (recommended)"
 msgstr ""
 
-#: src/Admin/Views/Settings/Google.php:79
+#: src/Admin/Views/Settings/Google.php:80
 msgid "Automatic uses the Places API (New) and falls back to the legacy API for older keys. Google no longer lets new projects enable the legacy API."
 msgstr ""
 
 #: src/Admin/Views/Settings/Google.php:85
-msgid "Review language"
+msgid "Review text"
 msgstr ""
 
-#: src/Admin/Views/Settings/Google.php:87
-msgid "Optional language code such as en, de or pt-BR. Google may translate reviews into it. Leave empty to let Google decide."
+#: src/Admin/Views/Settings/Google.php:88
+msgid "As the reviewer wrote it"
 msgstr ""
 
 #: src/Admin/Views/Settings/Google.php:89
+#: src/Sources/GooglePlaces.php:197
+msgid "Translated by Google"
+msgstr ""
+
+#: src/Admin/Views/Settings/Google.php:91
+msgid "Google translates reviews that were written in another language. Choose whether visitors see the original or the translation."
+msgstr ""
+
+#: src/Admin/Views/Settings/Google.php:97
+msgid "Review language"
+msgstr ""
+
+#: src/Admin/Views/Settings/Google.php:99
+msgid "Optional language code such as en, de or pt-BR, for dates, place names and translated reviews. Leave empty to use the language of your site."
+msgstr ""
+
+#: src/Admin/Views/Settings/Google.php:101
 msgid "Enter a language code such as en, de or pt-BR, or leave it empty."
 msgstr ""
 
-#: src/Admin/Views/Settings/Google.php:94
+#: src/Admin/Views/Settings/Google.php:106
 msgid "Refresh reviews every"
 msgstr ""
 
-#: src/Admin/Views/Settings/Google.php:95
+#: src/Admin/Views/Settings/Google.php:107
 msgid "hours"
 msgstr ""
 
-#: src/Admin/Views/Settings/Google.php:100
+#: src/Admin/Views/Settings/Google.php:112
 msgid "Shorter periods show new reviews sooner but use more API requests."
 msgstr ""
 
@@ -496,6 +1001,7 @@ msgid "Show the recommendations of your Facebook Page with your own Page access 
 msgstr ""
 
 #: src/Admin/Views/Settings/ProSections.php:35
+#: src/Feeds/FacebookPage.php:100
 msgid "Page ID"
 msgstr ""
 
@@ -516,6 +1022,7 @@ msgid "Show Yelp review excerpts with your own Yelp API plan."
 msgstr ""
 
 #: src/Admin/Views/Settings/ProSections.php:42
+#: src/Feeds/YouTube.php:100
 msgid "API key"
 msgstr ""
 
@@ -524,23 +1031,2120 @@ msgid "Business ID"
 msgstr ""
 
 #: src/Admin/Views/Settings/ProSections.php:46
-msgid "Display"
+msgid "General"
 msgstr ""
 
 #: src/Admin/Views/Settings/ProSections.php:48
-msgid "Choose the date format and the length of long reviews, and see visitor statistics on the dashboard."
+msgid "Choose the date format and the length of long reviews."
 msgstr ""
 
 #: src/Admin/Views/Settings/ProSections.php:49
-msgid "Long review trim characters"
+msgid "Length of long reviews"
 msgstr ""
 
 #: src/Admin/Views/Settings/ProSections.php:49
 msgid "Review date format"
 msgstr ""
 
-#: src/Admin/Views/Settings/ProSections.php:49
-msgid "Visitor statistics"
+#: src/Collect/Form.php:87
+#: src/Collect/Form.php:243
+msgid "Your review could not be sent. Please try again later."
+msgstr ""
+
+#: src/Collect/Form.php:94
+msgid "Please turn on JavaScript to send a review."
+msgstr ""
+
+#: src/Collect/Form.php:96
+msgid "Your review"
+msgstr ""
+
+#: src/Collect/Form.php:97
+msgid "Your name"
+msgstr ""
+
+#: src/Collect/Form.php:100
+msgid "Your email address (not published)"
+msgstr ""
+
+#: src/Collect/Form.php:100
+msgid "Your email address (optional, not published)"
+msgstr ""
+
+#: src/Collect/Form.php:106
+msgid "Leave this empty"
+msgstr ""
+
+#: src/Collect/Form.php:122
+msgid "Your rating"
+msgstr ""
+
+#. translators: %d: number of stars.
+#: src/Collect/Form.php:126
+#, php-format
+msgid "%d star"
+msgid_plural "%d stars"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Collect/Form.php:184
+msgid "Share it publicly too"
+msgstr ""
+
+#: src/Collect/Form.php:195
+msgid "Please choose a rating."
+msgstr ""
+
+#: src/Collect/Form.php:198
+msgid "Please enter your name and your review."
+msgstr ""
+
+#: src/Collect/Form.php:201
+msgid "The text is too long."
+msgstr ""
+
+#: src/Collect/Form.php:204
+msgid "Please enter a valid email address."
+msgstr ""
+
+#: src/Collect/Form.php:207
+msgid "Please agree to the publication."
+msgstr ""
+
+#: src/Collect/Form.php:214
+msgid "You have sent several reviews already. Please try again later."
+msgstr ""
+
+#. translators: 1: site name, 2: number of stars.
+#: src/Collect/Form.php:251
+#, php-format
+msgid "[%1$s] New review with %2$d stars"
+msgstr ""
+
+#. translators: %s: site name.
+#: src/Collect/Requests.php:162
+#, php-format
+msgid "You get this email because you were a customer of %s."
+msgstr ""
+
+#: src/Collect/Requests.php:163
+msgid "Do not ask me again"
+msgstr ""
+
+#: src/Collect/Requests.php:180
+msgid "The server did not accept the email."
+msgstr ""
+
+#: src/Collect/Requests.php:200
+msgid "This link is not valid any more."
+msgstr ""
+
+#: src/Collect/Requests.php:205
+msgid "Done. We will not ask you for a review again."
+msgstr ""
+
+#: src/Collect/Requests.php:208
+msgid "Stop emails that ask you for a review?"
+msgstr ""
+
+#: src/Collect/Requests.php:208
+msgid "Yes, stop them"
+msgstr ""
+
+#: src/Collect/Settings.php:54
+#: src/Feeds/FeedSettings.php:130
+#: src/Frontend/WidgetSettings.php:169
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Title"
+msgstr ""
+
+#: src/Collect/Settings.php:54
+msgid "Leave a review"
+msgstr ""
+
+#: src/Collect/Settings.php:55
+msgid "Text above the form"
+msgstr ""
+
+#: src/Collect/Settings.php:56
+#: src/Collect/Settings.php:103
+#: src/Feeds/FeedSettings.php:190
+msgid "Button"
+msgstr ""
+
+#: src/Collect/Settings.php:56
+msgid "Send review"
+msgstr ""
+
+#: src/Collect/Settings.php:57
+msgid "Message after sending"
+msgstr ""
+
+#: src/Collect/Settings.php:57
+msgid "Thank you! Your review has been sent."
+msgstr ""
+
+#: src/Collect/Settings.php:58
+msgid "Consent checkbox"
+msgstr ""
+
+#: src/Collect/Settings.php:58
+msgid "I agree that my name and review are published on this website."
+msgstr ""
+
+#: src/Collect/Settings.php:59
+msgid "Ask for an email address"
+msgstr ""
+
+#: src/Collect/Settings.php:63
+msgid "The email address is required"
+msgstr ""
+
+#: src/Collect/Settings.php:67
+msgid "I check reviews before they appear"
+msgstr ""
+
+#: src/Collect/Settings.php:68
+msgid "Email me about new reviews"
+msgstr ""
+
+#: src/Collect/Settings.php:71
+msgid "Page with the form"
+msgstr ""
+
+#: src/Collect/Settings.php:80
+msgid "Link to a public profile after sending"
+msgstr ""
+
+#: src/Collect/Settings.php:92
+msgid "Subject"
+msgstr ""
+
+#: src/Collect/Settings.php:92
+msgid "How was {site}?"
+msgstr ""
+
+#: src/Collect/Settings.php:95
+msgid "Message"
+msgstr ""
+
+#. translators: keep {name} and {site} as they are.
+#: src/Collect/Settings.php:97
+msgid ""
+"Hi {name},\n"
+"\n"
+"thank you for choosing {site}. Would you tell others how it was? It takes about a minute."
+msgstr ""
+
+#: src/Collect/Settings.php:103
+#: src/Frontend/Renderer.php:155
+#: view/google-frontend/class-bizreview-modern-layout.php:155
+msgid "Write a review"
+msgstr ""
+
+#: src/Collect/Settings.php:125
+msgid "Shown above the form. Empty shows no title."
+msgstr ""
+
+#: src/Collect/Settings.php:126
+msgid "A few words to your customers."
+msgstr ""
+
+#: src/Collect/Settings.php:127
+msgid "Text on the button that sends the review. Empty uses the standard text."
+msgstr ""
+
+#: src/Collect/Settings.php:128
+msgid "Replaces the form when the review has been sent. Empty uses the standard text."
+msgstr ""
+
+#: src/Collect/Settings.php:129
+msgid "Text next to the checkbox. Empty shows no checkbox."
+msgstr ""
+
+#: src/Collect/Settings.php:130
+msgid "Only you see the address. It is never published."
+msgstr ""
+
+#: src/Collect/Settings.php:131
+msgid "A review cannot be sent without it."
+msgstr ""
+
+#: src/Collect/Settings.php:132
+msgid "New reviews wait for you. Otherwise they appear at once."
+msgstr ""
+
+#: src/Collect/Settings.php:133
+msgid "Sent to the administration address of your site."
+msgstr ""
+
+#: src/Collect/Settings.php:134
+msgid "Address of the page. Review links and emails lead there."
+msgstr ""
+
+#: src/Collect/Settings.php:135
+msgid "For example your Google review link. Everyone sees it, whatever the rating: platforms forbid asking only happy customers."
+msgstr ""
+
+#: src/Collect/Settings.php:136
+msgid "{site} becomes the name of your site."
+msgstr ""
+
+#: src/Collect/Settings.php:137
+msgid "{name} and {site} are replaced."
+msgstr ""
+
+#: src/Collect/Settings.php:138
+msgid "Text on the button that opens the review page."
+msgstr ""
+
+#: src/Connect/Service.php:135
+msgid "You closed the sign-in before it was finished."
+msgstr ""
+
+#: src/Connect/Service.php:136
+msgid "The permission was not ticked. Please sign in again and allow BizReview to read what you want to show."
+msgstr ""
+
+#: src/Connect/Service.php:138
+#: src/Connect/Service.php:148
+msgid "The sign-in did not work. Please try again."
+msgstr ""
+
+#: src/Connect/Service.php:163
+msgid "Back to BizReview"
+msgstr ""
+
+#: src/Connect/Service.php:224
+msgid "Google has ended the access. Sign in again under Platforms."
+msgstr ""
+
+#: src/Connect/Service.php:277
+msgid "The connection service did not answer. Please try again in a few minutes."
+msgstr ""
+
+#: src/Core/OwnReviews.php:57
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Categories"
+msgstr ""
+
+#: src/Core/Privacy.php:88
+#: src/Core/Privacy.php:112
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Name"
+msgstr ""
+
+#: src/Core/Privacy.php:91
+#: src/Core/Privacy.php:116
+#: src/Feeds/FeedSettings.php:142
+#: src/Feeds/FeedSettings.php:148
+msgid "Date"
+msgstr ""
+
+#: src/Core/Privacy.php:108
+msgid "Emails asking for a review"
+msgstr ""
+
+#: src/Core/Privacy.php:137
+msgid "Anonymous"
+msgstr ""
+
+#: src/Core/Privacy.php:160
+msgid "Our pages show reviews with the reviewer’s name, picture, rating and text. Google reviews are requested from Google by our server and kept for a short time. Reviewer pictures of Google reviews are loaded from Google, which receives your IP address."
+msgstr ""
+
+#: src/Core/Privacy.php:161
+msgid "Reviews from other platforms may load pictures from those platforms in the same way."
+msgstr ""
+
+#: src/Core/Privacy.php:162
+msgid "When you send a review with our form, we store your name, rating, text and, if you enter it, your email address, which is not published. To stop abuse we keep a code made from your IP address for one hour."
+msgstr ""
+
+#: src/Core/Privacy.php:163
+msgid "After a purchase we may ask you for a review by email. We store your name, email address and the date. Every such email has a link to stop them."
+msgstr ""
+
+#: src/Core/WidgetStore.php:38
+msgid "Review widgets"
+msgstr ""
+
+#: src/Core/WidgetStore.php:101
+#: src/Integrations/ElementorWidget.php:94
+#: view/blocks/widget/index.js:17
+msgid "Review widget"
+msgstr ""
+
+#: src/Edition/Edition.php:237
+msgid "Events"
+msgstr ""
+
+#: src/Edition/Edition.php:238
+msgid "Of your Page"
+msgstr ""
+
+#: src/Edition/Edition.php:240
+msgid "BizReview Pro shows the coming events of your Page with date, time and place."
+msgstr ""
+
+#: src/Feeds/FacebookPage.php:60
+msgid "With Facebook"
+msgstr ""
+
+#: src/Feeds/FacebookPage.php:61
+#: src/Feeds/YouTube.php:89
+msgid "Recommended"
+msgstr ""
+
+#: src/Feeds/FacebookPage.php:65
+msgid "You need to manage the Facebook Page."
+msgstr ""
+
+#: src/Feeds/FacebookPage.php:66
+msgid "Posts, photos, albums and videos of your Pages"
+msgstr ""
+
+#: src/Feeds/FacebookPage.php:67
+msgid "Several Pages in one go"
+msgstr ""
+
+#: src/Feeds/FacebookPage.php:68
+msgid "No personal profiles and no groups: Facebook does not allow it"
+msgstr ""
+
+#: src/Feeds/FacebookPage.php:70
+msgid "This only lets your website read your Pages. It cannot post, change or delete anything."
+msgstr ""
+
+#: src/Feeds/FacebookPage.php:74
+#: src/Feeds/FacebookPage.php:92
+msgid "Access token"
+msgstr ""
+
+#: src/Feeds/FacebookPage.php:75
+#: src/Feeds/XPosts.php:73
+msgid "From your own app"
+msgstr ""
+
+#: src/Feeds/FacebookPage.php:77
+msgid "A long-lived token with pages_show_list, pages_read_engagement and pages_read_user_content."
+msgstr ""
+
+#: src/Feeds/FacebookPage.php:95
+msgid "How to get one"
+msgstr ""
+
+#: src/Feeds/FacebookPage.php:101
+msgid "Only needed when the token is for several Pages."
+msgstr ""
+
+#: src/Feeds/FacebookPage.php:117
+msgid "Enter the ID of your Page."
+msgstr ""
+
+#: src/Feeds/FacebookPage.php:130
+msgid "This token is not for a Page."
+msgstr ""
+
+#. translators: %s: list of Pages with their IDs.
+#: src/Feeds/FacebookPage.php:134
+#, php-format
+msgid "This token is for several Pages. Enter the ID of one of them: %s"
+msgstr ""
+
+#: src/Feeds/FacebookPage.php:165
+msgid "No Page was found. In the Facebook window, tick the Page you want to show."
+msgstr ""
+
+#: src/Feeds/FeedEmbed.php:102
+#: src/Integrations/ElementorFeed.php:100
+#: view/blocks/feed/index.js:19
+msgid "Select a feed"
+msgstr ""
+
+#: src/Feeds/FeedEmbed.php:108
+#: src/Integrations/ElementorFeed.php:37
+msgid "Social Feed (BizReview)"
+msgstr ""
+
+#: src/Feeds/FeedEmbed.php:114
+#: src/Integrations/ElementorFeed.php:97
+#: view/blocks/feed/index.js:18
+msgid "Feed"
+msgstr ""
+
+#: src/Feeds/FeedRenderer.php:40
+msgid "This social feed does not exist any more."
+msgstr ""
+
+#: src/Feeds/FeedRenderer.php:94
+msgid "The account of this feed is not connected any more."
+msgstr ""
+
+#. translators: %s: name of an account.
+#: src/Feeds/FeedRenderer.php:159
+#, php-format
+msgid "Posts by %s"
+msgstr ""
+
+#. translators: %s: name of an account.
+#: src/Feeds/FeedRenderer.php:159
+msgid "Social media posts"
+msgstr ""
+
+#: src/Feeds/FeedRenderer.php:168
+#: src/Feeds/FeedSettings.php:138
+#: src/Feeds/FeedSettings.php:158
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Posts"
+msgstr ""
+
+#. translators: %s: number of likes.
+#: src/Feeds/FeedRenderer.php:212
+#: src/Feeds/FeedRenderer.php:313
+#, php-format
+msgid "%s like"
+msgid_plural "%s likes"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of followers.
+#: src/Feeds/FeedRenderer.php:216
+#, php-format
+msgid "%s follower"
+msgid_plural "%s followers"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Feeds/FeedRenderer.php:227
+msgid "Subscribe"
+msgstr ""
+
+#: src/Feeds/FeedRenderer.php:227
+msgid "Follow"
+msgstr ""
+
+#: src/Feeds/FeedRenderer.php:227
+#: src/Frontend/Renderer.php:155
+#: view/blocks/shared.js:99
+#: view/blocks/shared.js:108
+msgid "(opens in a new tab)"
+msgstr ""
+
+#. translators: 1: network, 2: date.
+#: src/Feeds/FeedRenderer.php:254
+#, php-format
+msgid "%1$s post of %2$s"
+msgstr ""
+
+#: src/Feeds/FeedRenderer.php:261
+msgid "Play:"
+msgstr ""
+
+#. translators: %s: number of views.
+#: src/Feeds/FeedRenderer.php:311
+#, php-format
+msgid "%s view"
+msgid_plural "%s views"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of comments.
+#: src/Feeds/FeedRenderer.php:315
+#, php-format
+msgid "%s comment"
+msgid_plural "%s comments"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: length of time, such as "2 days".
+#. translators: %s: time passed, e.g. "2 weeks".
+#: src/Feeds/FeedRenderer.php:332
+#: src/Frontend/Renderer.php:386
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#. translators: %s: name of a network.
+#: src/Feeds/FeedRenderer.php:394
+#: src/Feeds/FeedRenderer.php:409
+#, php-format
+msgid "Open the post on %s"
+msgstr ""
+
+#. translators: %s: reviewer name.
+#: src/Feeds/FeedRenderer.php:402
+#: src/Frontend/Renderer.php:336
+#: src/Frontend/Renderer.php:338
+#: view/google-frontend/class-bizreview-modern-layout.php:268
+msgid "Read more"
+msgstr ""
+
+#. translators: %s: name of a network.
+#: src/Feeds/FeedRenderer.php:409
+msgid "Play the video"
+msgstr ""
+
+#: src/Feeds/FeedRenderer.php:479
+msgid "Open the post on X"
+msgstr ""
+
+#: src/Feeds/FeedRenderer.php:482
+msgid "View on X"
+msgstr ""
+
+#: src/Feeds/FeedRenderer.php:532
+msgid "This is how a post of yours will look here."
+msgstr ""
+
+#: src/Feeds/FeedRenderer.php:543
+#: src/Feeds/FeedRenderer.php:552
+msgid "Your account"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:77
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Account"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:81
+msgid "Number of posts"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:84
+#: src/Frontend/Carousel.php:53
+#: view/elementor-widgets/widgets/google-review.php:139
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Show"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:87
+msgid "Everything"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:88
+msgid "Photos"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:89
+msgid "Videos"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:106
+msgid "Space between posts (px)"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:109
+msgid "Shape of the pictures"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:112
+msgid "As on the network"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:113
+msgid "Square"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:114
+msgid "Portrait (4:5)"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:115
+msgid "Tall (9:16)"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:116
+msgid "Wide (16:9)"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:125
+#: src/Frontend/WidgetSettings.php:165
+msgid "Header"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:126
+msgid "Show the profile"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:131
+msgid "Name of the account"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:134
+msgid "Cover photo"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:135
+msgid "Description"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:136
+msgid "Likes and followers"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:137
+msgid "“Follow” button"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:139
+msgid "A click on a post"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:141
+msgid "Lines of text"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:145
+msgid "Written as"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:149
+msgid "“2 days ago”"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:153
+msgid "Likes, comments and views"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:161
+msgid "Text below the picture"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:162
+msgid "With name and picture of the author"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:163
+msgid "Text on the picture"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:164
+msgid "Only the picture"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:171
+#: src/Frontend/WidgetSettings.php:248
+#: view/blocks/google-reviews/index.js:171
+msgid "Colors"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:174
+#: src/Frontend/WidgetSettings.php:255
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Light"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:175
+#: src/Frontend/WidgetSettings.php:256
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Dark"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:176
+#: src/Frontend/WidgetSettings.php:257
+msgid "Visitor’s setting"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:181
+#: src/Frontend/WidgetSettings.php:273
+msgid "Card style"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:184
+#: src/Frontend/WidgetSettings.php:276
+msgid "Shadow"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:185
+#: src/Frontend/WidgetSettings.php:277
+msgid "Outline"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:186
+#: src/Frontend/WidgetSettings.php:279
+msgid "No card"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:194
+#: src/Frontend/WidgetSettings.php:266
+msgid "Rounded corners (px)"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:195
+#: src/Frontend/WidgetSettings.php:267
+msgid "Text size (px)"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:196
+#: src/Frontend/WidgetSettings.php:268
+msgid "Space above and below (px)"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:217
+msgid "The feed shows at most this many posts."
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:218
+msgid "Show all posts, or only photos or videos."
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:219
+msgid "Distance between two posts."
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:220
+msgid "All pictures are cut to this shape."
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:221
+msgid "Picture, name and numbers of the account above the posts."
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:222
+msgid "Shown above the posts. Empty shows the name of the account."
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:223
+msgid "Large picture of your Facebook Page above the profile."
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:224
+msgid "Text from the profile."
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:225
+msgid "Numbers next to the name of the account."
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:226
+msgid "Takes visitors to your profile."
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:227
+msgid "Videos of YouTube and TikTok can play on your page. Other posts open on their network."
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:228
+msgid "Title or text of the post."
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:229
+msgid "Longer texts are cut off here."
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:230
+msgid "When the post was published."
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:231
+msgid "The day, or the time that has passed."
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:232
+msgid "Numbers below each post."
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:233
+msgid "What a post consists of."
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:234
+#: src/Frontend/WidgetSettings.php:322
+msgid "Light, dark, or as set on the visitor’s device."
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:235
+msgid "Look of the box around each post."
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:236
+msgid "“Follow” and other buttons."
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:237
+msgid "Behind each post."
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:239
+msgid "Behind the feed."
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:241
+msgid "Size of the text. The rest follows it."
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:242
+msgid "Empty space above and below the feed."
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:277
+#: src/Frontend/WidgetSettings.php:342
+#: view/blocks/google-reviews/index.js:25
+msgid "Grid"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:278
+#: src/Frontend/WidgetSettings.php:345
+#: view/blocks/google-reviews/index.js:28
+msgid "Masonry"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:279
+#: src/Feeds/FeedSettings.php:375
+#: src/Frontend/WidgetSettings.php:343
+#: view/blocks/google-reviews/index.js:26
+msgid "Slider"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:280
+#: src/Frontend/WidgetSettings.php:344
+#: view/blocks/google-reviews/index.js:27
+msgid "List"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:291
+msgid "Plays videos on your page"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:292
+msgid "Opens the network"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:347
+#: src/Frontend/WidgetSettings.php:269
+msgid "Cards"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:351
+msgid "Posts with author"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:358
+msgid "Photo wall"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:368
+msgid "Text on photo"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:382
+msgid "News list"
+msgstr ""
+
+#: src/Feeds/FeedSettings.php:390
+msgid "Night"
+msgstr ""
+
+#: src/Feeds/FeedStore.php:86
+#: src/Integrations/ElementorFeed.php:93
+#: view/blocks/feed/index.js:17
+msgid "Social feed"
+msgstr ""
+
+#: src/Feeds/Instagram.php:77
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Business Advanced"
+msgstr ""
+
+#: src/Feeds/Instagram.php:77
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Business Basic"
+msgstr ""
+
+#: src/Feeds/Instagram.php:98
+msgid "Connect Instagram in its own window."
+msgstr ""
+
+#: src/Feeds/Instagram.php:135
+msgid "No Instagram account has this user ID."
+msgstr ""
+
+#: src/Feeds/Instagram.php:244
+msgid "No Instagram account was chosen. Sign in again and select your business or creator account."
+msgstr ""
+
+#. translators: %s: name of a Facebook Page.
+#: src/Feeds/Instagram.php:266
+#, php-format
+msgid "Page: %s"
+msgstr ""
+
+#: src/Feeds/Instagram.php:276
+msgid "No linked Instagram account was found. Link your business account to your Page in the settings of the Page, and tick both in the Facebook window."
+msgstr ""
+
+#: src/Feeds/Instagram.php:336
+msgid "Instagram did not name the account. Only business and creator accounts can be connected."
+msgstr ""
+
+#: src/Feeds/TikTok.php:71
+msgid "With TikTok"
+msgstr ""
+
+#: src/Feeds/TikTok.php:72
+msgid "Sign in"
+msgstr ""
+
+#: src/Feeds/TikTok.php:76
+msgid "Works with every TikTok account."
+msgstr ""
+
+#: src/Feeds/TikTok.php:77
+msgid "Your profile and up to 60 of your newest public videos"
+msgstr ""
+
+#: src/Feeds/TikTok.php:78
+msgid "Videos play on your page"
+msgstr ""
+
+#: src/Feeds/TikTok.php:79
+msgid "Built in: no other plugin to install"
+msgstr ""
+
+#: src/Feeds/TikTok.php:80
+msgid "No private videos"
+msgstr ""
+
+#: src/Feeds/TikTok.php:94
+msgid "Sign in with TikTok to connect your account."
+msgstr ""
+
+#: src/Feeds/TikTok.php:141
+msgid "Sign in with TikTok again."
+msgstr ""
+
+#: src/Feeds/TikTok.php:148
+msgid "TikTok is being asked already. Please try again in a minute."
+msgstr ""
+
+#: src/Feeds/TikTok.php:157
+msgid "TikTok has ended the access. Sign in again."
+msgstr ""
+
+#: src/Feeds/TikTok.php:175
+msgid "TikTok did not name the account."
+msgstr ""
+
+#: src/Feeds/XPosts.php:72
+#: src/Feeds/XPosts.php:88
+msgid "Bearer token"
+msgstr ""
+
+#: src/Feeds/XPosts.php:76
+msgid "X charges you for reading posts: $0.005 for each post or picture, and $0.01 for the profile (December 2026). 10 posts, loaded once a day, cost about $2 to $4 a month."
+msgstr ""
+
+#: src/Feeds/XPosts.php:77
+msgid "Posts and pictures of any public account"
+msgstr ""
+
+#: src/Feeds/XPosts.php:78
+msgid "No replies and no reposts"
+msgstr ""
+
+#: src/Feeds/XPosts.php:83
+msgid "Username"
+msgstr ""
+
+#: src/Feeds/XPosts.php:89
+msgid "In the developer console of X: create an app, buy credits, and copy the bearer token under “Keys and tokens”."
+msgstr ""
+
+#: src/Feeds/XPosts.php:91
+msgid "Open the console"
+msgstr ""
+
+#: src/Feeds/XPosts.php:96
+msgid "Posts to load each day"
+msgstr ""
+
+#: src/Feeds/XPosts.php:120
+msgid "Enter the username of an account, for example @yourname"
+msgstr ""
+
+#: src/Feeds/XPosts.php:127
+#: src/Feeds/XPosts.php:163
+msgid "X does not know this account."
+msgstr ""
+
+#: src/Feeds/YouTube.php:82
+msgid "Link to the channel or playlist"
+msgstr ""
+
+#: src/Feeds/YouTube.php:88
+msgid "Channel link"
+msgstr ""
+
+#: src/Feeds/YouTube.php:93
+msgid "No key and no sign-in"
+msgstr ""
+
+#: src/Feeds/YouTube.php:94
+msgid "The 15 newest videos of any channel or playlist"
+msgstr ""
+
+#: src/Feeds/YouTube.php:95
+msgid "No profile picture and no number of subscribers"
+msgstr ""
+
+#: src/Feeds/YouTube.php:101
+msgid "More videos"
+msgstr ""
+
+#: src/Feeds/YouTube.php:107
+msgid "YouTube API key"
+msgstr ""
+
+#: src/Feeds/YouTube.php:108
+msgid "Free. Enable the YouTube Data API in your Google Cloud project and create a key."
+msgstr ""
+
+#: src/Feeds/YouTube.php:110
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Open Google Cloud"
+msgstr ""
+
+#: src/Feeds/YouTube.php:115
+msgid "The 50 newest videos"
+msgstr ""
+
+#: src/Feeds/YouTube.php:116
+msgid "Profile picture, description and number of subscribers"
+msgstr ""
+
+#: src/Feeds/YouTube.php:144
+msgid "Enter the link to a channel or a playlist, for example https://www.youtube.com/@yourchannel"
+msgstr ""
+
+#: src/Feeds/YouTube.php:170
+#: src/Feeds/YouTube.php:262
+msgid "YouTube does not know this channel."
+msgstr ""
+
+#: src/Feeds/YouTube.php:183
+msgid "YouTube did not say which channel this is. Check the link, or choose “API key”."
+msgstr ""
+
+#: src/Feeds/YouTube.php:215
+msgid "YouTube has no public videos here. Check the link, or add an API key."
+msgstr ""
+
+#: src/Frontend/Carousel.php:54
+#: view/elementor-widgets/widgets/google-review.php:140
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Hide"
+msgstr ""
+
+#: src/Frontend/Carousel.php:55
+msgid "Hide on Mobile"
+msgstr ""
+
+#: src/Frontend/Carousel.php:64
+msgid "Carousel Style"
+msgstr ""
+
+#: src/Frontend/Carousel.php:67
+msgid "Standard"
+msgstr ""
+
+#: src/Frontend/Carousel.php:68
+#: src/Frontend/WidgetSettings.php:126
+msgid "Center"
+msgstr ""
+
+#: src/Frontend/Carousel.php:69
+msgid "Multi Row"
+msgstr ""
+
+#: src/Frontend/Carousel.php:74
+msgid "Row(s)"
+msgstr ""
+
+#: src/Frontend/Carousel.php:74
+msgid "Set number of row(s) in different devices for responsive view."
+msgstr ""
+
+#: src/Frontend/Carousel.php:75
+msgid "Slides To Scroll"
+msgstr ""
+
+#: src/Frontend/Carousel.php:75
+msgid "Number of post(s) to scroll at a time."
+msgstr ""
+
+#: src/Frontend/Carousel.php:75
+msgid "Number of review(s) to scroll at a time."
+msgstr ""
+
+#: src/Frontend/Carousel.php:77
+msgid "Playback"
+msgstr ""
+
+#: src/Frontend/Carousel.php:78
+msgid "AutoPlay"
+msgstr ""
+
+#: src/Frontend/Carousel.php:79
+msgid "AutoPlay Speed"
+msgstr ""
+
+#: src/Frontend/Carousel.php:80
+msgid "Carousel Speed"
+msgstr ""
+
+#: src/Frontend/Carousel.php:81
+msgid "Pause on Hover"
+msgstr ""
+
+#: src/Frontend/Carousel.php:82
+msgid "Infinite Loop"
+msgstr ""
+
+#: src/Frontend/Carousel.php:83
+msgid "Loading"
+msgstr ""
+
+#: src/Frontend/Carousel.php:84
+msgid "Lazy Load"
+msgstr ""
+
+#: src/Frontend/Carousel.php:86
+msgid "Preloader Color"
+msgstr ""
+
+#: src/Frontend/Carousel.php:88
+msgid "Movement"
+msgstr ""
+
+#: src/Frontend/Carousel.php:91
+msgid "Carousel Direction"
+msgstr ""
+
+#: src/Frontend/Carousel.php:94
+msgid "Right to Left"
+msgstr ""
+
+#: src/Frontend/Carousel.php:95
+msgid "Left to Right"
+msgstr ""
+
+#: src/Frontend/Carousel.php:100
+msgid "Transition Effect"
+msgstr ""
+
+#: src/Frontend/Carousel.php:103
+msgid "Slide"
+msgstr ""
+
+#: src/Frontend/Carousel.php:104
+msgid "Fade"
+msgstr ""
+
+#: src/Frontend/Carousel.php:105
+msgid "Coverflow"
+msgstr ""
+
+#: src/Frontend/Carousel.php:106
+msgid "Cube"
+msgstr ""
+
+#: src/Frontend/Carousel.php:107
+msgid "Flip"
+msgstr ""
+
+#: src/Frontend/Carousel.php:115
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Navigation"
+msgstr ""
+
+#: src/Frontend/Carousel.php:118
+msgid "Select Position"
+msgstr ""
+
+#: src/Frontend/Carousel.php:121
+msgid "Top right"
+msgstr ""
+
+#: src/Frontend/Carousel.php:122
+msgid "Top center"
+msgstr ""
+
+#: src/Frontend/Carousel.php:123
+msgid "Top left"
+msgstr ""
+
+#: src/Frontend/Carousel.php:124
+#: src/Frontend/WidgetSettings.php:152
+msgid "Bottom left"
+msgstr ""
+
+#: src/Frontend/Carousel.php:125
+msgid "Bottom center"
+msgstr ""
+
+#: src/Frontend/Carousel.php:126
+#: src/Frontend/WidgetSettings.php:153
+msgid "Bottom right"
+msgstr ""
+
+#: src/Frontend/Carousel.php:127
+msgid "Vertically center outer"
+msgstr ""
+
+#: src/Frontend/Carousel.php:128
+msgid "Vertically center inner"
+msgstr ""
+
+#: src/Frontend/Carousel.php:129
+msgid "Vertically center inner on hover"
+msgstr ""
+
+#: src/Frontend/Carousel.php:134
+msgid "Choose an Icon"
+msgstr ""
+
+#: src/Frontend/Carousel.php:135
+msgid "Arrow Icon Size"
+msgstr ""
+
+#: src/Frontend/Carousel.php:136
+msgid "Navigation Border Radius"
+msgstr ""
+
+#: src/Frontend/Carousel.php:137
+msgid "Navigation Color"
+msgstr ""
+
+#: src/Frontend/Carousel.php:138
+#: src/Frontend/Carousel.php:160
+msgid "Color"
+msgstr ""
+
+#: src/Frontend/Carousel.php:139
+msgid "Hover Color"
+msgstr ""
+
+#: src/Frontend/Carousel.php:141
+msgid "Hover Background"
+msgstr ""
+
+#: src/Frontend/Carousel.php:142
+msgid "Border"
+msgstr ""
+
+#: src/Frontend/Carousel.php:143
+msgid "Hover Border"
+msgstr ""
+
+#: src/Frontend/Carousel.php:147
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Pagination"
+msgstr ""
+
+#: src/Frontend/Carousel.php:150
+msgid "Pagination Type"
+msgstr ""
+
+#: src/Frontend/Carousel.php:153
+msgid "Dots"
+msgstr ""
+
+#: src/Frontend/Carousel.php:154
+#: src/Frontend/Carousel.php:164
+msgid "Number"
+msgstr ""
+
+#: src/Frontend/Carousel.php:158
+msgid "Dynamic Pagination"
+msgstr ""
+
+#: src/Frontend/Carousel.php:159
+msgid "Pagination Color"
+msgstr ""
+
+#: src/Frontend/Carousel.php:161
+msgid "Active Color"
+msgstr ""
+
+#: src/Frontend/Carousel.php:165
+msgid "Active Number"
+msgstr ""
+
+#: src/Frontend/Carousel.php:169
+msgid "Adaptive Carousel Height"
+msgstr ""
+
+#: src/Frontend/Carousel.php:170
+msgid "Tab and Key Navigation"
+msgstr ""
+
+#: src/Frontend/Carousel.php:171
+msgid "Touch Swipe"
+msgstr ""
+
+#: src/Frontend/Carousel.php:172
+msgid "Mouse Draggable"
+msgstr ""
+
+#: src/Frontend/Carousel.php:173
+msgid "Mouse Wheel"
+msgstr ""
+
+#: src/Frontend/Carousel.php:194
+msgid "Choose how the slides are arranged."
+msgstr ""
+
+#: src/Frontend/Carousel.php:195
+msgid "Enable or disable automatic slide rotation."
+msgstr ""
+
+#: src/Frontend/Carousel.php:196
+msgid "Control the delay time between slides during autoplay."
+msgstr ""
+
+#: src/Frontend/Carousel.php:197
+msgid "Adjust the transition animation speed between slides."
+msgstr ""
+
+#: src/Frontend/Carousel.php:198
+msgid "Stop the carousel while the pointer is over it, so a visitor can read without it moving on."
+msgstr ""
+
+#: src/Frontend/Carousel.php:199
+msgid "Run the carousel continuously, rejoining the first post after the last."
+msgstr ""
+
+#: src/Frontend/Carousel.php:199
+msgid "Run the carousel continuously, rejoining the first review after the last."
+msgstr ""
+
+#: src/Frontend/Carousel.php:200
+msgid "Load each picture only as it comes into view, which makes the page faster."
+msgstr ""
+
+#: src/Frontend/Carousel.php:200
+msgid "Load the pictures of the reviewers only as they come into view, which makes the page faster."
+msgstr ""
+
+#: src/Frontend/Carousel.php:201
+msgid "Shown while a picture is loading."
+msgstr ""
+
+#: src/Frontend/Carousel.php:202
+msgid "Choose the sliding direction of the carousel."
+msgstr ""
+
+#: src/Frontend/Carousel.php:203
+msgid "Select how slides transition between each other (e.g., fade, cube, or flip)."
+msgstr ""
+
+#: src/Frontend/Carousel.php:204
+msgid "Show or hide the carousel navigation arrows."
+msgstr ""
+
+#: src/Frontend/Carousel.php:205
+msgid "Choose where the navigation arrows appear in the carousel."
+msgstr ""
+
+#: src/Frontend/Carousel.php:206
+msgid "Select an icon style for the navigation arrows."
+msgstr ""
+
+#: src/Frontend/Carousel.php:207
+msgid "Set the size of the navigation arrow icons."
+msgstr ""
+
+#: src/Frontend/Carousel.php:208
+msgid "Control the border radius of navigation arrow backgrounds."
+msgstr ""
+
+#: src/Frontend/Carousel.php:209
+msgid "Arrow icon."
+msgstr ""
+
+#: src/Frontend/Carousel.php:210
+msgid "Icon under the pointer."
+msgstr ""
+
+#: src/Frontend/Carousel.php:211
+msgid "Behind the icon."
+msgstr ""
+
+#: src/Frontend/Carousel.php:212
+msgid "Behind it under the pointer."
+msgstr ""
+
+#: src/Frontend/Carousel.php:213
+msgid "Around the arrow."
+msgstr ""
+
+#: src/Frontend/Carousel.php:214
+msgid "Around it under the pointer."
+msgstr ""
+
+#: src/Frontend/Carousel.php:215
+msgid "Show or hide the carousel pagination indicators."
+msgstr ""
+
+#: src/Frontend/Carousel.php:216
+msgid "Choose the style of pagination to display."
+msgstr ""
+
+#: src/Frontend/Carousel.php:217
+msgid "Shows only a few dots at a time, for better navigation with many slides."
+msgstr ""
+
+#: src/Frontend/Carousel.php:218
+msgid "The other slides."
+msgstr ""
+
+#: src/Frontend/Carousel.php:219
+msgid "The slide in view."
+msgstr ""
+
+#: src/Frontend/Carousel.php:220
+msgid "Digits of the other slides."
+msgstr ""
+
+#: src/Frontend/Carousel.php:221
+msgid "Digits of the slide in view."
+msgstr ""
+
+#: src/Frontend/Carousel.php:222
+msgid "Dynamically adjust the carousel height based on each slide’s content height."
+msgstr ""
+
+#: src/Frontend/Carousel.php:223
+msgid "Enable keyboard navigation using tab and arrow keys for carousel accessibility."
+msgstr ""
+
+#: src/Frontend/Carousel.php:224
+msgid "Allow users to navigate the carousel using touch gestures on mobile devices."
+msgstr ""
+
+#: src/Frontend/Carousel.php:225
+msgid "Enable dragging slides using the mouse on desktop devices."
+msgstr ""
+
+#: src/Frontend/Carousel.php:226
+msgid "Navigate carousel slides using the mouse wheel."
+msgstr ""
+
+#: src/Frontend/Carousel.php:276
+msgid "Rounded"
+msgstr ""
+
+#: src/Frontend/Carousel.php:277
+msgid "Double"
+msgstr ""
+
+#: src/Frontend/Carousel.php:278
+msgid "Circle"
+msgstr ""
+
+#: src/Frontend/Carousel.php:279
+msgid "Long arrow"
+msgstr ""
+
+#: src/Frontend/Carousel.php:280
+msgid "Wide arrow"
+msgstr ""
+
+#: src/Frontend/Carousel.php:281
+msgid "Triangle"
+msgstr ""
+
+#: src/Frontend/Carousel.php:282
+msgid "Thin"
+msgstr ""
+
+#. translators: {{index}} and {{slidesLength}} are filled in, keep them.
+#: src/Frontend/Carousel.php:438
+msgid "{{index}} of {{slidesLength}}"
+msgstr ""
+
+#. translators: {{index}} is filled in, keep it.
+#: src/Frontend/Carousel.php:440
+msgid "Go to slide {{index}}"
+msgstr ""
+
+#: src/Frontend/Carousel.php:448
+msgid "carousel"
+msgstr ""
+
+#: src/Frontend/Carousel.php:467
+msgid "Previous slide"
+msgstr ""
+
+#: src/Frontend/Carousel.php:467
+msgid "Next slide"
+msgstr ""
+
+#: src/Frontend/Columns.php:39
+msgid "Column(s)"
+msgstr ""
+
+#: src/Frontend/Columns.php:39
+msgid "Set number of column(s) in different devices for responsive view."
+msgstr ""
+
+#: src/Frontend/Columns.php:86
+msgid "Large Desktop - width > 1200px"
+msgstr ""
+
+#: src/Frontend/Columns.php:87
+msgid "Desktop - width > 992px"
+msgstr ""
+
+#: src/Frontend/Columns.php:88
+msgid "Tablet - width > 768px"
+msgstr ""
+
+#: src/Frontend/Columns.php:89
+msgid "Mobile Landscape - width > 576px"
+msgstr ""
+
+#: src/Frontend/Columns.php:90
+msgid "Mobile - width <= 576px"
+msgstr ""
+
+#: src/Frontend/Embed.php:52
+#: src/Integrations/ElementorWidget.php:101
+#: view/blocks/widget/index.js:19
+msgid "Select a widget"
+msgstr ""
+
+#: src/Frontend/Embed.php:59
+#: src/Integrations/ElementorWidget.php:38
+#: view/blocks/widget/index.js:16
+msgid "BizReview Widget"
+msgstr ""
+
+#: src/Frontend/Embed.php:65
+#: src/Integrations/ElementorWidget.php:98
+#: view/blocks/widget/index.js:18
+msgid "Widget"
+msgstr ""
+
+#: src/Frontend/Renderer.php:37
+msgid "This review widget does not exist any more."
+msgstr ""
+
+#. translators: %s: business name.
+#: src/Frontend/Renderer.php:67
+#, php-format
+msgid "Reviews of %s"
+msgstr ""
+
+#. translators: %s: number of reviews.
+#: src/Frontend/Renderer.php:146
+#: view/google-frontend/class-bizreview-modern-layout.php:144
+#, php-format
+msgid "Based on %s review"
+msgid_plural "Based on %s reviews"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of reviews.
+#: src/Frontend/Renderer.php:179
+#: src/Frontend/Renderer.php:222
+#: view/google-frontend/class-bizreview-modern-layout.php:186
+#, php-format
+msgid "%s review"
+msgid_plural "%s reviews"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Frontend/Renderer.php:241
+#: view/google-frontend/class-bizreview-modern-layout.php:71
+msgid "No reviews to show yet."
+msgstr ""
+
+#. translators: 1: reviewer name, 2: platform, e.g. "Google Maps".
+#: src/Frontend/Renderer.php:317
+#, php-format
+msgid "Read the review by %1$s on %2$s"
+msgstr ""
+
+#. translators: %s: reviewer name.
+#: src/Frontend/Renderer.php:336
+#, php-format
+msgid "Read more of the review by %s"
+msgstr ""
+
+#. translators: 1: rating, 2: highest rating.
+#: src/Frontend/Renderer.php:399
+#: src/Frontend/Renderer.php:404
+#, php-format
+msgid "Rated %1$s out of %2$s"
+msgstr ""
+
+#. translators: %s: platform, e.g. "Tripadvisor".
+#. translators: %s: "Google Maps" (not translated).
+#: src/Frontend/Renderer.php:489
+#: src/Frontend/Renderer.php:522
+#: view/google-frontend/class-bizreview-modern-layout.php:84
+#, php-format
+msgid "Reviews from %s"
+msgstr ""
+
+#: src/Frontend/Renderer.php:502
+msgid "sorted by relevance"
+msgstr ""
+
+#: src/Frontend/Renderer.php:503
+msgid "newest first"
+msgstr ""
+
+#: src/Frontend/Renderer.php:504
+msgid "highest rating first"
+msgstr ""
+
+#: src/Frontend/Renderer.php:505
+msgid "lowest rating first"
+msgstr ""
+
+#: src/Frontend/Renderer.php:509
+msgid "only 5-star reviews are shown"
+msgstr ""
+
+#. translators: %d: lowest number of stars.
+#: src/Frontend/Renderer.php:512
+#, php-format
+msgid "only reviews with %d or more stars are shown"
+msgstr ""
+
+#: src/Frontend/Renderer.php:515
+msgid "reviews without text are hidden"
+msgstr ""
+
+#: src/Frontend/Renderer.php:518
+msgid "short reviews are hidden"
+msgstr ""
+
+#: src/Frontend/Sitewide.php:132
+#: src/Frontend/Sitewide.php:140
+msgid "Close"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:57
+msgid "Filter and order"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:63
+msgid "Products"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:66
+msgid "Reviews of all products"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:67
+msgid "Only the product of the page"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:71
+msgid "Number of reviews"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:75
+msgid "Lowest rating to show"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:78
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "All"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:92
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Default"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:100
+msgid "Shortest review to show"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:118
+msgid "Space between cards (px)"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:122
+msgid "Position"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:125
+msgid "Start"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:127
+msgid "End"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:141
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Where to show it"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:149
+msgid "Corner"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:157
+msgid "Visitors can close it"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:158
+msgid "Hide on phones"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:170
+msgid "Business name"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:173
+msgid "Show the rating summary"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:174
+msgid "Show the address"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:179
+msgid "Button link"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:184
+msgid "Review cards"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:188
+msgid "Reviewer picture"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:191
+msgid "Photo"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:192
+msgid "Initial"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:193
+#: view/blocks/google-reviews/index.js:82
+msgid "None"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:203
+msgid "Full name"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:204
+msgid "First name and initial (Jane D.)"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:205
+msgid "First name only"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:215
+msgid "Time passed (2 weeks ago)"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:216
+msgid "Date in the site’s format"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:217
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Hidden"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:221
+msgid "Platform logo"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:222
+msgid "Product name"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:223
+msgid "“Read more” button"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:227
+msgid "“Read more” link"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:235
+msgid "Lines of text to show"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:252
+msgid "Color scheme"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:261
+msgid "Stars"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:265
+#: view/blocks/google-reviews/index.js:181
+msgid "Size and spacing"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:278
+msgid "Tinted"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:298
+msgid "Choose whose reviews the widget shows."
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:299
+msgid "The widget shows at most this many reviews."
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:303
+msgid "Leave out reviews with fewer characters. 0 shows all."
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:304
+msgid "Distance between two reviews."
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:305
+msgid "Where the badge stands in its row."
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:306
+msgid "Corner of the screen in which it appears."
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:307
+msgid "Adds a small button that closes it."
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:308
+msgid "Do not show it on small screens."
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:309
+msgid "Shown above the reviews. Empty shows the name of your business."
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:310
+msgid "Average rating and number of reviews above the reviews."
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:311
+msgid "Address of your business, as on Google."
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:312
+msgid "Takes visitors to the page where they can review you."
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:313
+msgid "The button appears when there is a link."
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:314
+msgid "Picture next to the name."
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:315
+msgid "Shorten the names to protect the privacy of your customers."
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:317
+msgid "Shows where each review comes from."
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:318
+msgid "Name of the reviewed product with a link to it."
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:319
+msgid "Opens long reviews. Without it they stay cut off."
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:320
+msgid "Page the button opens. Empty opens the whole review in its card."
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:324
+msgid "Rating stars."
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:327
+msgid "Behind the widget."
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:329
+msgid "Size of the review text. The rest follows it."
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:330
+msgid "Empty space above and below the widget."
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:331
+msgid "Look of the box around each review."
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:357
+msgid "Where I insert it"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:358
+msgid "Floating badge on every page"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:479
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "All categories"
+msgstr ""
+
+#: src/Frontend/WidgetSettings.php:492
+msgid "Category"
+msgstr ""
+
+#: src/Integrations/ElementorFeed.php:116
+msgid "Select a social feed."
+msgstr ""
+
+#: src/Integrations/ElementorWidget.php:108
+msgid "Add or edit widgets"
+msgstr ""
+
+#: src/Integrations/ElementorWidget.php:124
+msgid "Select a review widget."
+msgstr ""
+
+#: src/Sources/GoogleBusiness.php:87
+msgid "Sign in with Google to connect your business."
+msgstr ""
+
+#: src/Sources/GoogleBusiness.php:142
+msgid "This Google account manages no business. Sign in with the account that owns your Business Profile."
+msgstr ""
+
+#: src/Sources/GoogleBusiness.php:190
+msgid "A Google user"
+msgstr ""
+
+#. translators: %s: reason.
+#: src/Sources/GooglePlaces.php:151
+#, php-format
+msgid "Google did not accept the search: %s"
+msgstr ""
+
+#. translators: %s: month and year of the visit.
+#: src/Sources/GooglePlaces.php:201
+#, php-format
+msgid "Visited in %s"
+msgstr ""
+
+#: src/Sources/Own.php:29
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Your own reviews"
+msgstr ""
+
+#: src/Sources/Platforms.php:129
+msgid "Business"
+msgstr ""
+
+#: src/Sources/Platforms.php:130
+msgid "Travel"
+msgstr ""
+
+#: src/Sources/Platforms.php:131
+msgid "Food"
+msgstr ""
+
+#: src/Sources/Platforms.php:132
+msgid "Shops"
+msgstr ""
+
+#: src/Sources/Platforms.php:133
+msgid "Software"
+msgstr ""
+
+#: src/Sources/Platforms.php:134
+msgid "Home and local"
+msgstr ""
+
+#: src/Sources/Platforms.php:135
+msgid "Health and work"
+msgstr ""
+
+#: src/Sources/Registry.php:72
+msgid "The review source of this widget needs BizReview Pro."
+msgstr ""
+
+#: src/Sources/Registry.php:75
+msgid "The review source of this widget does not exist any more. Choose another one in the widget editor."
+msgstr ""
+
+#: src/Sources/Remote.php:240
+msgid "Access was refused. Check the key."
+msgstr ""
+
+#: src/Sources/Remote.php:242
+msgid "Nothing was found under this address or ID."
+msgstr ""
+
+#. translators: 1: platform name, 2: HTTP status code, 3: reason.
+#: src/Sources/Remote.php:247
+#, php-format
+msgid "%1$s answered with status %2$d. %3$s"
+msgstr ""
+
+#: src/Sources/Sample.php:28
+msgid "They answered every question before I had to ask. The work was finished a day early and looks better than the pictures."
+msgstr ""
+
+#: src/Sources/Sample.php:29
+msgid "Friendly, fast and fair."
+msgstr ""
+
+#: src/Sources/Sample.php:30
+msgid "Lovely people and a careful job. Parking nearby is a little hard to find, so plan a few extra minutes for it."
+msgstr ""
+
+#: src/Sources/Sample.php:31
+msgid "Third time here and the third time I leave happy. You can tell that they enjoy what they do."
+msgstr ""
+
+#: src/Sources/Sample.php:32
+msgid "Clear prices, no surprises. I have already recommended them to two friends."
+msgstr ""
+
+#: src/Sources/Sample.php:33
+msgid "Good advice and honest about what I did not need."
+msgstr ""
+
+#: src/Sources/Sample.php:58
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Your business"
+msgstr ""
+
+#: src/Sources/WooCommerce.php:27
+msgid "WooCommerce product reviews"
+msgstr ""
+
+#: src/Sources/WordPressOrg.php:37
+msgid "Address of the plugin"
+msgstr ""
+
+#: src/Sources/WordPressOrg.php:39
+msgid "WordPress.org has reviews for plugins and returns the 10 newest."
+msgstr ""
+
+#: src/Sources/WordPressOrg.php:65
+msgid "Enter the address of a plugin on WordPress.org."
 msgstr ""
 
 #: view/elementor-widgets/elementor-widget.php:102
@@ -562,160 +3166,84 @@ msgstr ""
 msgid "BizReview Review Elements"
 msgstr ""
 
-#: view/elementor-widgets/widgets/google-review.php:28
-#: view/widgets/widget-google-review.php:149
-msgid "Google Review"
+#: view/elementor-widgets/widgets/google-review.php:109
+msgid "Google review settings"
 msgstr ""
 
-#: view/elementor-widgets/widgets/google-review.php:106
-msgid "Google Review Settings"
-msgstr ""
-
-#: view/elementor-widgets/widgets/google-review.php:116
+#: view/elementor-widgets/widgets/google-review.php:119
 msgid "Leave empty to use the global Place ID from BizReview settings."
 msgstr ""
 
-#: view/elementor-widgets/widgets/google-review.php:116
+#: view/elementor-widgets/widgets/google-review.php:119
 msgid "Find a Place ID"
 msgstr ""
 
-#: view/elementor-widgets/widgets/google-review.php:134
+#: view/elementor-widgets/widgets/google-review.php:137
 msgid "Place Info"
 msgstr ""
 
-#: view/elementor-widgets/widgets/google-review.php:136
-msgid "Show"
-msgstr ""
-
-#: view/elementor-widgets/widgets/google-review.php:137
-msgid "Hide"
-msgstr ""
-
-#: view/elementor-widgets/widgets/google-review.php:146
+#: view/elementor-widgets/widgets/google-review.php:149
 msgid "Max Rows"
 msgstr ""
 
-#: view/elementor-widgets/widgets/google-review.php:156
+#: view/elementor-widgets/widgets/google-review.php:159
 msgid "Min Rating"
 msgstr ""
 
-#: view/elementor-widgets/widgets/google-review.php:208
-#: view/blocks/google-reviews/index.js:130
+#: view/elementor-widgets/widgets/google-review.php:211
+#: view/blocks/google-reviews/index.js:162
 msgid "0 shows the full text."
 msgstr ""
 
-#: view/elementor-widgets/widgets/google-review.php:242
-#: view/blocks/google-reviews/index.js:77
+#: view/elementor-widgets/widgets/google-review.php:245
+#: view/blocks/google-reviews/index.js:106
 msgid "Autoplay"
 msgstr ""
 
-#: view/elementor-widgets/widgets/google-review.php:264
+#: view/elementor-widgets/widgets/google-review.php:267
 msgid "Section Padding Top"
 msgstr ""
 
-#: view/elementor-widgets/widgets/google-review.php:273
+#: view/elementor-widgets/widgets/google-review.php:276
 msgid "Section Padding Bottom"
 msgstr ""
 
-#: view/elementor-widgets/widgets/google-review.php:282
+#: view/elementor-widgets/widgets/google-review.php:285
 msgid "Section Background Color"
 msgstr ""
 
-#: view/elementor-widgets/widgets/google-review.php:291
+#: view/elementor-widgets/widgets/google-review.php:294
 msgid "Accent Color"
 msgstr ""
 
-#: view/elementor-widgets/widgets/google-review.php:300
+#: view/elementor-widgets/widgets/google-review.php:303
 msgid "Card Background"
 msgstr ""
 
-#: view/elementor-widgets/widgets/google-review.php:309
+#: view/elementor-widgets/widgets/google-review.php:312
 msgid "Text Color"
 msgstr ""
 
-#: view/elementor-widgets/widgets/google-review.php:318
+#: view/elementor-widgets/widgets/google-review.php:321
 msgid "Corner Radius (px)"
 msgstr ""
 
 #. translators: %s: business name.
-#: view/google-frontend/class-bizreview-modern-layout.php:51
+#: view/google-frontend/class-bizreview-modern-layout.php:52
 #, php-format
 msgid "Google reviews of %s"
 msgstr ""
 
-#. translators: %s: business name.
-#: view/google-frontend/class-bizreview-modern-layout.php:51
-msgid "Google reviews"
-msgstr ""
-
-#: view/google-frontend/class-bizreview-modern-layout.php:70
-msgid "No reviews to show yet."
-msgstr ""
-
-#: view/google-frontend/class-bizreview-modern-layout.php:82
-msgid "Reviews from Google"
-msgstr ""
-
-#. translators: %s: number of reviews.
-#: view/google-frontend/class-bizreview-modern-layout.php:142
-#, php-format
-msgid "Based on %s review"
-msgid_plural "Based on %s reviews"
-msgstr[0] ""
-msgstr[1] ""
-
-#: view/google-frontend/class-bizreview-modern-layout.php:153
-msgid "Write a review"
-msgstr ""
-
-#: view/google-frontend/class-bizreview-modern-layout.php:153
+#: view/google-frontend/class-bizreview-modern-layout.php:155
 msgid "(opens Google in a new tab)"
 msgstr ""
 
-#: view/google-frontend/class-bizreview-modern-layout.php:175
+#: view/google-frontend/class-bizreview-modern-layout.php:177
 msgid "Google Rating"
 msgstr ""
 
-#. translators: %s: number of reviews.
-#: view/google-frontend/class-bizreview-modern-layout.php:184
-#, php-format
-msgid "%s review"
-msgid_plural "%s reviews"
-msgstr[0] ""
-msgstr[1] ""
-
-#: view/google-frontend/class-bizreview-modern-layout.php:202
-msgid "carousel"
-msgstr ""
-
-#. translators: 1: slide number, 2: number of slides.
-#: view/google-frontend/class-bizreview-modern-layout.php:208
-#, php-format
-msgid "%1$d of %2$d"
-msgstr ""
-
-#: view/google-frontend/class-bizreview-modern-layout.php:213
-msgid "Previous reviews"
-msgstr ""
-
-#: view/google-frontend/class-bizreview-modern-layout.php:214
-msgid "Next reviews"
-msgstr ""
-
-#: view/google-frontend/class-bizreview-modern-layout.php:237
-msgid "slide"
-msgstr ""
-
-#: view/google-frontend/class-bizreview-modern-layout.php:262
+#: view/google-frontend/class-bizreview-modern-layout.php:260
 msgid "Posted on Google"
-msgstr ""
-
-#: view/google-frontend/class-bizreview-modern-layout.php:270
-msgid "Show less"
-msgstr ""
-
-#: view/google-frontend/class-bizreview-modern-layout.php:270
-msgid "Read more"
 msgstr ""
 
 #: view/google-frontend/class-google-review-templates.php:81
@@ -737,7 +3265,7 @@ msgid "via Google"
 msgstr ""
 
 #: view/widgets/widget-google-review.php:31
-msgid "Google Review [BizReview]"
+msgid "Google reviews [BizReview]"
 msgstr ""
 
 #: view/widgets/widget-google-review.php:34
@@ -803,64 +3331,271 @@ msgstr ""
 msgid "Find google %1$s place id %2$s"
 msgstr ""
 
-#: view/blocks/google-reviews/index.js:60
+#: view/blocks/feed/index.js:16
+msgid "Social Feed"
+msgstr ""
+
+#: view/blocks/feed/index.js:20
+msgid "Layout, colors and posts are set in the feed itself."
+msgstr ""
+
+#: view/blocks/feed/index.js:21
+msgid "Choose the social feed to show here."
+msgstr ""
+
+#: view/blocks/feed/index.js:22
+msgid "Create your first social feed, then choose it here."
+msgstr ""
+
+#: view/blocks/feed/index.js:23
+msgid "There is no social feed yet. Ask an administrator to create one."
+msgstr ""
+
+#: view/blocks/feed/index.js:24
+msgid "This feed does not exist any more, so visitors see nothing here. Choose another one."
+msgstr ""
+
+#: view/blocks/feed/index.js:25
+msgid "This feed has nothing to show. Check it in BizReview."
+msgstr ""
+
+#: view/blocks/feed/index.js:26
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Create a feed"
+msgstr ""
+
+#: view/blocks/feed/index.js:27
+msgid "Create a new feed"
+msgstr ""
+
+#: view/blocks/feed/index.js:28
+msgid "Edit this feed"
+msgstr ""
+
+#: view/blocks/feed/index.js:29
+msgid "All feeds"
+msgstr ""
+
+#: view/blocks/form/index.js:17
+msgid "Edit the form"
+msgstr ""
+
+#: view/blocks/form/index.js:24
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Review form"
+msgstr ""
+
+#: view/blocks/form/index.js:25
+msgid "The form has the same fields and texts everywhere. New reviews appear under BizReview → Reviews."
+msgstr ""
+
+#: view/blocks/form/index.js:26
+msgid "See the reviews"
+msgstr ""
+
+#: view/blocks/form/index.js:29
+msgid "BizReview Form"
+msgstr ""
+
+#: view/blocks/google-reviews/index.js:72
+msgid "Modern layouts"
+msgstr ""
+
+#: view/blocks/google-reviews/index.js:80
+msgid "Classic layouts"
+msgstr ""
+
+#: view/blocks/google-reviews/index.js:87
 msgid "Leave empty to use the global Place ID from the settings."
 msgstr ""
 
-#: view/blocks/google-reviews/index.js:65
+#: view/blocks/google-reviews/index.js:93
 msgid "Show business name"
 msgstr ""
 
-#: view/blocks/google-reviews/index.js:78
+#: view/blocks/google-reviews/index.js:107
 msgid "Pauses on hover and focus, and never runs for visitors who prefer reduced motion."
 msgstr ""
 
-#: view/blocks/google-reviews/index.js:88
+#: view/blocks/google-reviews/index.js:117
 msgid "Maximum reviews"
 msgstr ""
 
-#: view/blocks/google-reviews/index.js:89
+#: view/blocks/google-reviews/index.js:118
 msgid "Google returns up to 5 reviews per place."
 msgstr ""
 
-#: view/blocks/google-reviews/index.js:96
+#: view/blocks/google-reviews/index.js:125
 msgid "Minimum rating"
 msgstr ""
 
-#: view/blocks/google-reviews/index.js:119
+#: view/blocks/google-reviews/index.js:150
 msgid "Show review date"
 msgstr ""
 
-#: view/blocks/google-reviews/index.js:124
+#: view/blocks/google-reviews/index.js:156
 msgid "Show “Write a review” button"
 msgstr ""
 
-#: view/blocks/google-reviews/index.js:140
-msgid "Style"
-msgstr ""
-
-#: view/blocks/google-reviews/index.js:141
+#: view/blocks/google-reviews/index.js:172
 msgid "Section background"
 msgstr ""
 
-#: view/blocks/google-reviews/index.js:143
+#: view/blocks/google-reviews/index.js:174
 msgid "Card background"
 msgstr ""
 
-#: view/blocks/google-reviews/index.js:146
+#: view/blocks/google-reviews/index.js:183
 msgid "Corner radius"
 msgstr ""
 
-#: view/blocks/google-reviews/index.js:172
-msgid "Add your Google API key in BizReview settings to show reviews."
+#: view/blocks/google-reviews/index.js:211
+msgid "Google settings"
 msgstr ""
 
-#: view/blocks/google-reviews/index.js:174
-msgid "Open settings"
+#: view/blocks/google-reviews/index.js:217
+#: view/blocks/google-reviews/index.js:222
+msgid "Google Reviews"
 msgstr ""
 
-#: view/blocks/google-reviews/index.js:189
+#: view/blocks/google-reviews/index.js:218
 msgid "No reviews to show. Check the Place ID and your API key in BizReview settings."
+msgstr ""
+
+#: view/blocks/google-reviews/index.js:224
+msgid "Add your Google API key to show reviews here, then reload this page."
+msgstr ""
+
+#: view/blocks/google-reviews/index.js:225
+msgid "Ask an administrator to add the Google API key in BizReview."
+msgstr ""
+
+#: view/blocks/google-reviews/index.js:226
+msgid "Add the key"
+msgstr ""
+
+#: view/blocks/shared.js:109
+msgid "Refresh preview"
+msgstr ""
+
+#: view/blocks/widget/index.js:20
+msgid "Layout, colors and reviews are set in the widget itself."
+msgstr ""
+
+#: view/blocks/widget/index.js:21
+msgid "Choose the review widget to show here."
+msgstr ""
+
+#: view/blocks/widget/index.js:22
+msgid "Create your first review widget, then choose it here."
+msgstr ""
+
+#: view/blocks/widget/index.js:23
+msgid "There is no review widget yet. Ask an administrator to create one."
+msgstr ""
+
+#: view/blocks/widget/index.js:24
+msgid "This widget does not exist any more, so visitors see nothing here. Choose another one."
+msgstr ""
+
+#: view/blocks/widget/index.js:25
+msgid "This widget has nothing to show. Check it in BizReview."
+msgstr ""
+
+#: view/blocks/widget/index.js:26
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Create a widget"
+msgstr ""
+
+#: view/blocks/widget/index.js:27
+msgid "Create a new widget"
+msgstr ""
+
+#: view/blocks/widget/index.js:28
+msgid "Edit this widget"
+msgstr ""
+
+#: view/blocks/widget/index.js:29
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "All widgets"
+msgstr ""
+
+#: view/blocks/feed/block.json
+msgctxt "block title"
+msgid "Social Feed (BizReview)"
+msgstr ""
+
+#: view/blocks/feed/block.json
+msgctxt "block description"
+msgid "Show posts from Instagram, Facebook, YouTube, TikTok or X."
+msgstr ""
+
+#: view/blocks/feed/block.json
+msgctxt "block keyword"
+msgid "instagram"
+msgstr ""
+
+#: view/blocks/feed/block.json
+msgctxt "block keyword"
+msgid "youtube"
+msgstr ""
+
+#: view/blocks/feed/block.json
+msgctxt "block keyword"
+msgid "tiktok"
+msgstr ""
+
+#: view/blocks/feed/block.json
+msgctxt "block keyword"
+msgid "facebook"
+msgstr ""
+
+#: view/blocks/feed/block.json
+msgctxt "block keyword"
+msgid "social"
+msgstr ""
+
+#: view/blocks/form/block.json
+msgctxt "block title"
+msgid "BizReview Form"
+msgstr ""
+
+#: view/blocks/form/block.json
+msgctxt "block description"
+msgid "Let visitors write a review. Its texts are set in BizReview."
+msgstr ""
+
+#: view/blocks/form/block.json
+#: view/blocks/google-reviews/block.json
+#: view/blocks/widget/block.json
+msgctxt "block keyword"
+msgid "reviews"
+msgstr ""
+
+#: view/blocks/form/block.json
+msgctxt "block keyword"
+msgid "form"
+msgstr ""
+
+#: view/blocks/form/block.json
+#: view/blocks/google-reviews/block.json
+#: view/blocks/widget/block.json
+msgctxt "block keyword"
+msgid "testimonials"
+msgstr ""
+
+#: view/blocks/form/block.json
+#: view/blocks/google-reviews/block.json
+#: view/blocks/widget/block.json
+msgctxt "block keyword"
+msgid "rating"
+msgstr ""
+
+#: view/blocks/form/block.json
+#: view/blocks/google-reviews/block.json
+#: view/blocks/widget/block.json
+msgctxt "block keyword"
+msgid "bizreview"
 msgstr ""
 
 #: view/blocks/google-reviews/block.json
@@ -874,36 +3609,140 @@ msgid "Show your Google Business reviews and rating in a grid, slider, list, mas
 msgstr ""
 
 #: view/blocks/google-reviews/block.json
+#: view/blocks/widget/block.json
 msgctxt "block keyword"
 msgid "google"
 msgstr ""
 
-#: view/blocks/google-reviews/block.json
-msgctxt "block keyword"
-msgid "reviews"
+#: view/blocks/widget/block.json
+msgctxt "block title"
+msgid "BizReview Widget"
 msgstr ""
 
-#: view/blocks/google-reviews/block.json
-msgctxt "block keyword"
-msgid "rating"
+#: view/blocks/widget/block.json
+msgctxt "block description"
+msgid "Show a review widget you designed in BizReview."
 msgstr ""
 
-#: view/blocks/google-reviews/block.json
-msgctxt "block keyword"
-msgid "testimonials"
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Other platform"
 msgstr ""
 
-#: view/blocks/google-reviews/block.json
-msgctxt "block keyword"
-msgid "bizreview"
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Live connection"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Import"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Paste the link to your page, or search a platform"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Kind of platform"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "BizReview does not know this website, but you can still add its reviews:"
+msgstr ""
+
+#. translators: %s: platform name.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "This is a page on %s. Click to add it:"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "BizReview does not know this website. Add its reviews as your own reviews instead."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "No platform has this name. Add its reviews as your own reviews instead."
+msgstr ""
+
+#. translators: %s: platform name.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Add reviews from %s"
+msgstr ""
+
+#. translators: %s: platform name.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Connect %s"
+msgstr ""
+
+#. translators: %s: platform name.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "The connection is checked before it is saved. Reviews are loaded live."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Part of BizReview Pro"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Paste the link to your page. Next you add its reviews from a file or one by one."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Shows up to 300 of your newest reviews. For the owner or a manager of the business."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Sign in and pick your Page. Nothing to copy."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Find your business and click it. Google gives up to 5 reviews this way."
+msgstr ""
+
+#. translators: %s: platform name.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "With Pro you can show your %s reviews, and combine them with your other platforms in one widget."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Continue"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Connect"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Checking the connection…"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Sign in instead"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Not the owner? Use your own Google API key"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Use an access token instead"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Import the reviews from a file instead"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "No key? Import the reviews from a file instead"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Use a live connection instead"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "stars"
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
 msgid "Choose colour"
-msgstr ""
-
-#: src/Admin/assets/app/bizreview-admin-app.js
-msgid "Default"
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
@@ -923,11 +3762,487 @@ msgid "Delete"
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Error"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Creating…"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Designs"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Hide preview"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Show preview"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Saving…"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Save"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "More actions"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Discard changes"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Options"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Control"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Miscellaneous"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Carousel"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Preview"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Screen"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "and click “Enable”."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Create an API key"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "and copy it here. You do this only once."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Add the city if the name is common. A Place ID works too."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Name of your business"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Search"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Found places"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Google found nothing with this name. Try the name and the city."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Not possible:"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Note:"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Connects via Instagram"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Connect Instagram Account"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Requires an Instagram Creator or Business account"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Displays profile info, avatar and posts"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Does not require a Facebook page"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Does not display hashtag feeds"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Connects via Facebook"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Connect Facebook Account"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Requires a connected Facebook page"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Connects multiple Instagram accounts"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Displays hashtag feeds (BizReview Pro)"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Manual Setup"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Connect via token"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Facebook Authorized Pages"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Choose which pages you would like to connect:"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Pages"
+msgstr ""
+
+#. translators: %d: number.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Select all"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "already connected"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Changing the password, the privacy settings or the admins of the Facebook page may require connecting the account again."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Connect Accounts"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Access Token"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Make both in your own Meta app, under “API setup with Instagram login”."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Step by step"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Enter a valid access token"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Instagram User ID"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Enter the user ID of this profile"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Loading the posts…"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Connect this Account"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Type of account"
+msgstr ""
+
+#. translators: 1: address of a website, 2: Instagram or Facebook.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "You will be redirected to %1$s, then to %2$s to approve access."
+msgstr ""
+
+#. translators: %s: name of an account.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Disconnect %s"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Reconnect"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Your Instagram account is connected."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Instagram Configuration"
+msgstr ""
+
+#. translators: %d: number of accounts.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "%d account connected."
+msgid_plural "%d accounts connected."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of accounts.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Choose the type of account to connect"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Connecting your account…"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Manage Instagram Accounts"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Add More Pages"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Connect More Accounts"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Let’s create an awesome feed to be added to your site!"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "It starts with a design that suits Instagram. You can change everything next."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Add New Feed"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Need help?"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Documentation"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Terms"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Privacy policy"
+msgstr ""
+
+#. translators: %s: address of a website.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Redirecting to %s"
+msgstr ""
+
+#. translators: %s: address of a website.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "This may take up to 5 seconds."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Photos, videos and reels"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Posts of your Page"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Channel or playlist"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Your videos"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Posts, formerly Twitter"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Paste the link to your profile or channel, or choose below"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Posts from this website cannot be shown. Instagram, Facebook, YouTube, TikTok and X work."
+msgstr ""
+
+#. translators: %d: number of accounts.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "%d account"
+msgid_plural "%d accounts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "How to connect"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Not available yet"
+msgstr ""
+
+#. translators: %s: name of a network.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Signing in with %s is not available yet"
+msgstr ""
+
+#. translators: %s: name of another way to connect.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "You can connect now with: %s."
+msgstr ""
+
+#. translators: %s: name of another way to connect.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "There is no other way to connect it at the moment."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Check again"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Checked just now: still not available."
+msgstr ""
+
+#. translators: %s: number of followers.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "%s followers"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Load now"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Connect again"
+msgstr ""
+
+#. translators: %s: name of a network.
+#. translators: %s: platform name.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "%s is connected"
+msgstr ""
+
+#. translators: %d: number of accounts.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Choose how to connect. The connection is checked before it is saved."
+msgstr ""
+
+#. translators: %s: name of a network.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "%s Configuration"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Add more from this sign-in"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Connect another account"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Now show the posts on your site"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "The feed is created with a design that suits the network. You can change everything next."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Back to the accounts"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Needs attention"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Connected"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Not connected"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Hide the key"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Show the key"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "(optional)"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Leave this empty to use the key you saved before."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Learn more"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Name (optional)"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Useful with more than one location."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "More details"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Loading preview…"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
 msgid "Pro"
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
 msgid "Upgrade to Pro"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "More with Pro"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "See BizReview Pro"
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
@@ -966,6 +4281,106 @@ msgstr ""
 msgid "Copy shortcode"
 msgstr ""
 
+#. translators: %d: number of entries.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "%d entry moved to the trash."
+msgid_plural "%d entries moved to the trash."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of entries.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "%d entry restored."
+msgid_plural "%d entries restored."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of entries.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "%d entry deleted."
+msgid_plural "%d entries deleted."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of entries.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "%d entry updated."
+msgid_plural "%d entries updated."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Drafts"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Status"
+msgstr ""
+
+#. translators: %d: number of selected entries.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "%d selected"
+msgid_plural "%d selected"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Restore"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Publish"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Move to drafts"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Delete permanently"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Move to trash"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Nothing found"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Try another search or status."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Actions"
+msgstr ""
+
+#. translators: %s: title.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Select %s"
+msgstr ""
+
+#. translators: %s: title.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Restore %s"
+msgstr ""
+
+#. translators: %s: title.
+#. translators: %s: feed name.
+#. translators: %s: widget name.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Delete %s"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Delete permanently?"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "This cannot be undone."
+msgstr ""
+
 #: src/Admin/assets/app/bizreview-admin-app.js
 msgid "Success"
 msgstr ""
@@ -987,19 +4402,7 @@ msgid "Open sections"
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
-msgid "Saving…"
-msgstr ""
-
-#: src/Admin/assets/app/bizreview-admin-app.js
 msgid "Saved"
-msgstr ""
-
-#: src/Admin/assets/app/bizreview-admin-app.js
-msgid "Save"
-msgstr ""
-
-#: src/Admin/assets/app/bizreview-admin-app.js
-msgid "More actions"
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
@@ -1017,6 +4420,108 @@ msgstr ""
 #: src/Admin/assets/app/bizreview-admin-app.js
 msgid "Reset"
 msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Which one do you want to show?"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Search by name or address"
+msgstr ""
+
+#. translators: %d: number.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Select the first %d"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "If you change your password there or stop managing it, you may have to connect again."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Loading the reviews…"
+msgstr ""
+
+#. translators: %s: Google, Facebook or TikTok.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Connect %s Account"
+msgstr ""
+
+#. translators: 1: address of a website, 2: Google, Facebook or TikTok.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "You will be redirected to %1$s, then to %2$s to approve access. The access is stored on your own website only."
+msgstr ""
+
+#. translators: %d: number of posts.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "%d post loaded."
+msgid_plural "%d posts loaded."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Account disconnected."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Disconnect"
+msgstr ""
+
+#. translators: %s: name of an account.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Disconnect %s?"
+msgstr ""
+
+#. translators: %s: list of feeds.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "These feeds show it: %s. They stay empty until you choose another account."
+msgstr ""
+
+#. translators: %s: list of feeds.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Its access and the saved copies of its pictures are deleted from this site."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "No categories yet"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Select categories"
+msgstr ""
+
+#. translators: %s: category name.
+#. translators: %s: source name.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Remove %s"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Search…"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "No categories found"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Add Category"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Category name"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Add"
+msgstr ""
+
+#. translators: %d: number of further pages.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "and %d more"
+msgid_plural "and %d more"
+msgstr[0] ""
+msgstr[1] ""
 
 #. translators: %d: number of ratings on Google.
 #: src/Admin/assets/app/bizreview-admin-app.js
@@ -1081,10 +4586,6 @@ msgid "Clear"
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
-msgid "Search…"
-msgstr ""
-
-#: src/Admin/assets/app/bizreview-admin-app.js
 msgid "No options found"
 msgstr ""
 
@@ -1117,14 +4618,6 @@ msgid "Toggle theme"
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
-msgid "Light"
-msgstr ""
-
-#: src/Admin/assets/app/bizreview-admin-app.js
-msgid "Dark"
-msgstr ""
-
-#: src/Admin/assets/app/bizreview-admin-app.js
 msgid "System"
 msgstr ""
 
@@ -1142,23 +4635,11 @@ msgid "Next"
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
-msgid "Add New"
+msgid "Add review badge"
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
-msgid "Your own reviews"
-msgstr ""
-
-#: src/Admin/assets/app/bizreview-admin-app.js
-msgid "Add as many reviews and testimonials as you like, from any source, and group them in categories."
-msgstr ""
-
-#: src/Admin/assets/app/bizreview-admin-app.js
-msgid "Custom Reviews"
-msgstr ""
-
-#: src/Admin/assets/app/bizreview-admin-app.js
-msgid "Rating badges"
+msgid "Review badges"
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
@@ -1166,15 +4647,91 @@ msgid "Link to your review profiles with badges that show your rating and number
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
-msgid "Review Badges"
+msgid "Show the reviews of your business on your website"
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
-msgid "Google reviews for your website"
+msgid "Spotlight"
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
-msgid "Badges"
+msgid "Moving band"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Highlight"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Review popups"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Bar across the page"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Several platforms in one widget"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Filter by words"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Categories for your own reviews"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "“Load more” button"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Your replies and customer photos"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Speech bubbles, centered cards, hearts and other symbols"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Instagram hashtags and Facebook events"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Several accounts in one feed"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Only posts with a word or hashtag"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Hide single posts, most popular first"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Open posts in a popup"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Link posts to your products"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Choose pages for each widget"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Open all reviews from the badge"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Photo uploads"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Cloudflare Turnstile spam protection"
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
@@ -1194,11 +4751,19 @@ msgid "If reviews are missing, administrators see the reason on the page; visito
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
-msgid "Facebook and Yelp"
+msgid "Show your posts from Instagram, Facebook, YouTube, TikTok and X."
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
-msgid "Show Facebook recommendations with your own Page access token, and Yelp excerpts with your own Yelp API plan."
+msgid "Put a review form on your site, share your review links and ask customers by email."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "60 platforms"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Airbnb, Booking.com, Tripadvisor, Facebook, Trustpilot, Etsy and many more, combined in one widget."
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
@@ -1230,7 +4795,19 @@ msgid "BizReview Pro"
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
-msgid "Show your own reviews, rating badges, Facebook recommendations and Yelp excerpts."
+msgid "60 platforms, combined widgets, popups, photo reviews and automatic review requests for WooCommerce."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "A widget you designed."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "A social feed you designed."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "The review form."
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
@@ -1242,11 +4819,59 @@ msgid "Request failed. Please try again."
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
-msgid "Loading preview…"
+msgid "Classic shortcodes"
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
-msgid "Preview"
+msgid "All reviews"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Links and QR codes"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Email requests"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "WooCommerce"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Large Desktop"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Desktop"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Tablet"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Mobile Landscape"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Mobile"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Basics"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Connections"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Save these options as a widget to change the design later without editing your pages. This shortcode keeps working."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Make this a widget"
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
@@ -1274,63 +4899,386 @@ msgid "Shortcode type"
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
-msgid "Done"
+msgid "Put it on a page"
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
-msgid "Build a shortcode"
+msgid "Add the “BizReview Form” block to a page, or paste the shortcode. Then enter the address of that page in “Page with the form”."
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
-msgid "Setup checklist"
+msgid "New reviews wait under Reviews until you approve them. They become part of “Your own reviews”."
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
-msgid "Create a Google API key"
+msgid "Copied"
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
-msgid "In Google Cloud, enable “Places API (New)” and create an API key."
+msgid "Print it on receipts, cards or a sign at the counter."
+msgstr ""
+
+#. translators: %s: address.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "QR code for %s"
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
-msgid "How to get a key"
+msgid "No review links yet"
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
-msgid "Search for your business with Google’s Place ID Finder and copy the ID."
+msgid "Connect a platform, or enter the page of your review form. Its link appears here."
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
-msgid "Open Place ID Finder"
+msgid "Copy link"
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
-msgid "Save and test"
+msgid "QR code"
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
-msgid "Enter both in the Google settings and click “Test connection”."
+msgid "Would you write a short review for us?"
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
-msgid "Show your reviews"
+msgid "Ask everyone, not only happy customers, and offer nothing in return on public platforms: their rules forbid both. Yelp does not allow asking for reviews at all."
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
-msgid "Use the “Google Reviews (BizReview)” block, the Elementor widget, the sidebar widget or a shortcode."
+msgid "Requests"
+msgstr ""
+
+#. translators: %d: order number.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Order %d"
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
-msgid "Quick start"
+msgid "Emails you send appear here."
+msgstr ""
+
+#. translators: %d: number of emails.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "%d email sent."
+msgid_plural "%d emails sent."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of people.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "%d person was asked in the last 30 days or does not want emails."
+msgid_plural "%d people were asked in the last 30 days or do not want emails."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of emails.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "%d email was not accepted by your mail server."
+msgid_plural "%d emails were not accepted by your mail server."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of emails.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Review requests"
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
-msgid "Paste this shortcode into any page or post to show your reviews in a modern grid:"
+msgid "Ask customers now"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Customers"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "One per line, up to 50. Write only to people who were your customers and whom you may email."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Where they write the review"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Sending…"
+msgstr ""
+
+#. translators: %d: number of emails.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Send %d email"
+msgid_plural "Send %d emails"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Where should they write?"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Connect a platform, or enter the page of your review form first."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Every email has a link to say no to further requests."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Automatic review requests"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Ask WooCommerce customers a few days after their order. One page lets them rate every product, add photos and get a thank-you coupon."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Ask for a review after each order"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "WooCommerce is not active"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Activate it to ask customers for reviews after their orders."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "How it works"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "You mark an order as completed."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "After the days you set, the customer gets the email from “Email requests”."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "A private page shows the products of the order. The customer rates them all in one go."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "The reviews are saved as WooCommerce product reviews of a verified buyer."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Cancelled and refunded orders are left out. In some countries you need the customer’s consent for such emails."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Make it easy for customers to write one."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Ways to collect reviews"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Add widget"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Create your first review widget"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Connect a platform, set the layout and place it on a page. Shortcodes, blocks and widgets you already use keep working as they are."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Get started"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Stored reviews shown"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Your widgets"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Widgets you create appear here."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Looking for the shortcode builder?"
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
 msgid "Good to know"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Display"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Content"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Style"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Show it on a page"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Open the page and publish it"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Look at it first"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Creating the page…"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Create a page with it"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Or add the “Social Feed” block or Elementor widget to a page you have, or paste the shortcode from the top of this screen."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Feed saved."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Feed deleted."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Edit feed"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "New feed"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Delete feed"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "The preview uses sample posts."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Feed name"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "e.g. Instagram on the homepage"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Show posts from"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Connect an account"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Instagram hashtag"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Add a hashtag"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Combine with"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Delete this feed?"
+msgstr ""
+
+#. translators: %s: list of page titles.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Pages that show it will be left without it. This cannot be undone."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Pro adds more layouts, accounts and filters for your feeds."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Choose a design"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Replaces the layout, colors and spacing. The account and texts stay."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Your changes to the feed are kept."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Where are your posts?"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Connect the account once. The design is chosen for you and can be changed next."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Connected accounts"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Choose a network"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Look around first with sample posts"
+msgstr ""
+
+#. translators: %s: list of page titles.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "It is used on: %s. The posts disappear from there. This cannot be undone."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Show your newest posts from Instagram, Facebook, YouTube, TikTok and X. They update by themselves."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Accounts"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Add feed"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Click your network to create a feed, or connect another one"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Used on"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Shortcode"
+msgstr ""
+
+#. translators: %s: feed name.
+#. translators: %s: widget name.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Duplicate %s"
 msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
@@ -1339,4 +5287,519 @@ msgstr ""
 
 #: src/Admin/assets/app/bizreview-admin-app.js
 msgid "Shortcodes"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Added"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Add to category…"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Reviews and testimonials you add yourself."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Add review"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Search reviews…"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "No reviews of your own yet"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Add the first review a customer sent you."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "The connection does not work"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "No reviews yet"
+msgstr ""
+
+#. translators: %d: number of reviews.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Live, up to %d reviews"
+msgstr ""
+
+#. translators: %d: number of reviews.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Live"
+msgstr ""
+
+#. translators: %d: number of widgets.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "%d widget"
+msgid_plural "%d widgets"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Check"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Add reviews"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "See reviews"
+msgstr ""
+
+#. translators: %s: source name.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Edit %s"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "These reviews are on your website already."
+msgstr ""
+
+#. translators: %d: number of connected businesses.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "%d connected."
+msgid_plural "%d connected."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Connect another one"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Now show the reviews on your site"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "The widget is created with a simple design. You can change everything next."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "All platforms"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Business reviews"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Connect where your posts and reviews are. A click on a card is enough to start."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Search, or paste the link to your page"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Kind of business"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "On your website"
+msgstr ""
+
+#. translators: %d: number of connected businesses.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "%d connected"
+msgid_plural "%d connected"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "No review platform has this name. Add its reviews as your own reviews instead."
+msgstr ""
+
+#. translators: %d: number of platforms.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Show all %d"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Reviews missing?"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "The review list is being refreshed."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Refresh the list"
+msgstr ""
+
+#. translators: %s: source name.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Shown in the header of your widgets."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Remove"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Remove this platform?"
+msgstr ""
+
+#. translators: %d: number of reviews.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Its %d imported review is deleted too."
+msgid_plural "Its %d imported reviews are deleted too."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of widgets.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "%d widget uses it and will show nothing from it any more."
+msgid_plural "%d widgets use it and will show nothing from it any more."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Your settings and classic shortcodes are not changed."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "To end the access as well, remove BizReview under “Third-party connections” in your Google account."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Edit review"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Review saved."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Only you see the title. Without one the reviewer’s name is used."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Only published reviews are shown on your site. A draft is only seen here in the admin."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Move this review to the trash?"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Edit review badge"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Badge saved."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Only you see the title. Without one the platform name is used."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Only a published badge is shown on your site. A draft is only seen here in the admin."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Move this badge to the trash?"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Manage categories"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "More info"
+msgstr ""
+
+#. translators: %s: the status shown, e.g. Draft.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Status: %s"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Publishing"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Save draft"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Discard unsaved changes"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Update"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "It is no longer shown on your site. You can restore it from the trash."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Shown"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Waiting"
+msgstr ""
+
+#. translators: %s: star rating.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "%s out of 5 stars"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Shown first"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Show more"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Approve"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Stop showing first"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Show first"
+msgstr ""
+
+#. translators: %s: reviewer name.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Show the review by %s first"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Unapprove"
+msgstr ""
+
+#. translators: %s: reviewer name.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Unapprove the review by %s"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Edit"
+msgstr ""
+
+#. translators: %s: reviewer name.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Edit the review by %s"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Open in WooCommerce"
+msgstr ""
+
+#. translators: %s: reviewer name.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Open the review by %s in WooCommerce"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Every review stored on your site. Live platforms do not allow storing theirs, so those only appear in widgets."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Saves the reviews of the current list as a CSV file"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Exporting…"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Export"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "All ratings"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "One platform"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Show all platforms"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Reviews are still being collected. Reload in a moment to see all of them."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Try another search or filter."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Add reviews customers sent you by e-mail, on paper or on another site."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Place"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Show reviews from"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Add a platform"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Each platform keeps its own rating in the header. An average over all of them would not be a real rating of anyone."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Widget saved."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Widget deleted."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Edit widget"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "New widget"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Delete widget"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "The preview uses sample reviews."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Where it appears"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Add the “BizReview Widget” block or Elementor widget and choose this widget, or paste the shortcode from the top of this screen."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Once saved, it appears on your site by itself. To take it away, choose “Where I insert it” under “Place”, or delete the widget."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Widget name"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "e.g. Homepage reviews"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "This widget appears on every page, so its layout is fixed. Change that under “Place”."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "This platform may not be asked on every page, so its widgets have to be inserted."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Delete this widget?"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Your changes to the widget are kept."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Platform added"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Import its reviews on the Platforms screen after saving."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Pro adds more layouts, styles and places for your reviews."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Design once, show anywhere. A change here updates every page that uses the widget."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "No widgets yet"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Choose where your reviews come from, set the layout and place it on a page. Shortcodes and blocks you already use keep working."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Create your first widget"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "No platform"
+msgstr ""
+
+#. translators: %s: list of page titles.
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "It is used on: %s. The reviews disappear from there. This cannot be undone."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Done"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Reviews and testimonials you add yourself. No account needed."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "What customers wrote about your products."
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Your widget is ready"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Or put it on a page you already have: add the “BizReview Widget” block or Elementor widget there, or paste this shortcode:"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Customize"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Go to the dashboard"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "My reviews"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Show your reviews in two steps"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Where are your reviews?"
+msgstr ""
+
+#: src/Admin/assets/app/bizreview-admin-app.js
+msgid "Or use what is already here"
 msgstr ""

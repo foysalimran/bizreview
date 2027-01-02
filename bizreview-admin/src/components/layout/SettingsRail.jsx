@@ -40,20 +40,24 @@ function NavItem({ node, active, collapsed, onClick }) {
   );
 }
 
+function GroupTitle({ children }) {
+  return <p className="m-0 px-4 pt-4 pb-1.5 text-xs font-semibold tracking-wide text-muted-foreground uppercase">{children}</p>;
+}
+
 function HelpLink({ collapsed, onClick }) {
   return (
     <div className="shrink-0 border-t">
       <Link
         to="/help"
         onClick={onClick}
-        title={collapsed ? __("Get Help", "bizreview") : undefined}
+        title={collapsed ? __("Get help", "bizreview") : undefined}
         className={cn(
           "flex w-full items-center py-2.5 text-sm text-muted-foreground no-underline transition-colors hover:bg-accent/60 hover:text-foreground",
           collapsed ? "justify-center px-0" : "gap-3 px-4",
         )}
       >
         <LifeBuoy className="size-4 shrink-0" aria-hidden="true" />
-        <span className={collapsed ? "sr-only" : undefined}>{__("Get Help", "bizreview")}</span>
+        <span className={collapsed ? "sr-only" : undefined}>{__("Get help", "bizreview")}</span>
       </Link>
     </div>
   );
@@ -110,8 +114,13 @@ export default function SettingsRail({ rail, active, onSelect, mobileOpen, setMo
           </button>
         </div>
         <div className="flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto pb-4">
-          {rail.map((node) => (
-            <NavItem key={node.id} node={node} active={active === node.id} collapsed={collapsed} onClick={() => onSelect(node.id)} />
+          {rail.map((group) => (
+            <div key={group.title} className={collapsed ? "border-b border-border last:border-b-0" : ""}>
+              {!collapsed && <GroupTitle>{group.title}</GroupTitle>}
+              {group.items.map((node) => (
+                <NavItem key={node.id} node={node} active={active === node.id} collapsed={collapsed} onClick={() => onSelect(node.id)} />
+              ))}
+            </div>
           ))}
         </div>
         <HelpLink collapsed={collapsed} />
@@ -146,16 +155,21 @@ export default function SettingsRail({ rail, active, onSelect, mobileOpen, setMo
           </button>
         </div>
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
-          {rail.map((node) => (
-            <NavItem
-              key={node.id}
-              node={node}
-              active={active === node.id}
-              onClick={() => {
-                onSelect(node.id);
-                setMobileOpen(false);
-              }}
-            />
+          {rail.map((group) => (
+            <div key={group.title}>
+              <GroupTitle>{group.title}</GroupTitle>
+              {group.items.map((node) => (
+                <NavItem
+                  key={node.id}
+                  node={node}
+                  active={active === node.id}
+                  onClick={() => {
+                    onSelect(node.id);
+                    setMobileOpen(false);
+                  }}
+                />
+              ))}
+            </div>
           ))}
         </div>
         <HelpLink onClick={() => setMobileOpen(false)} />

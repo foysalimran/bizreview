@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bizreview/widget",
+	"title": "BizReview Widget",
+	"category": "bizreview",
+	"icon": "star-filled",
+	"description": "Show a review widget you designed in BizReview.",
+	"keywords": [ "reviews", "rating", "testimonials", "google", "bizreview" ],
+	"textdomain": "bizreview",
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": true }
+	},
+	"attributes": {
+		"id": { "type": "number", "default": 0 },
+		"preview": { "type": "boolean", "default": false }
+	},
+	"example": {
+		"viewportWidth": 620,
+		"attributes": { "preview": true }
+	},
+	"editorScript": "bizreview-widget-block",
+	"editorStyle": "bizreview-widget"
+}

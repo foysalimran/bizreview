@@ -44,7 +44,7 @@ export function PageHeader({ title, back, children, subtitle }) {
 }
 
 /** Tabs with counts (status, upcoming/past). */
-export function Tabs({ tabs, value, onChange, counts = {}, label }) {
+export function Tabs({ tabs, value, onChange, counts = {}, label, compact }) {
   return (
     <div role="tablist" aria-label={label} className="inline-flex flex-wrap items-center gap-1">
       {tabs.map((t) => {
@@ -57,7 +57,8 @@ export function Tabs({ tabs, value, onChange, counts = {}, label }) {
             aria-selected={active}
             onClick={() => onChange(t.key)}
             className={cn(
-              "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md px-3 text-sm font-medium transition",
+              "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md text-sm font-medium transition",
+              compact ? "px-2.5" : "px-3",
               active ? "bg-muted text-foreground" : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
             )}
           >
@@ -73,7 +74,7 @@ export function Tabs({ tabs, value, onChange, counts = {}, label }) {
 }
 
 /** Search box with the icon inside. */
-export function SearchBox({ value, onChange, placeholder }) {
+export function SearchBox({ value, onChange, placeholder, large }) {
   return (
     <div className="relative">
       <Search className="pointer-events-none absolute !left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -81,7 +82,7 @@ export function SearchBox({ value, onChange, placeholder }) {
         type="search"
         aria-label={placeholder}
         placeholder={placeholder}
-        className="w-full appearance-none !pl-9 sm:w-64 [&::-webkit-search-cancel-button]:appearance-none"
+        className={cn("w-full appearance-none !pl-9 [&::-webkit-search-cancel-button]:appearance-none", large ? "!h-11 text-base" : "sm:w-64")}
         value={value}
         onChange={(e) => onChange(e.target.value)}
       />

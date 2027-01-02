@@ -28,7 +28,7 @@ parent::__construct(
 
 
 // Widget name will appear in UI
-esc_html__( 'Google Review [BizReview]', 'bizreview' ), 
+esc_html__( 'Google reviews [BizReview]', 'bizreview' ), 
 
 // Widget description
 array( 'description' => esc_html__( 'Add google review widget.', 'bizreview' ), ) 
@@ -57,7 +57,7 @@ if ( empty( $data ) ) {
 }
 
 bizreview_enqueue_style_assets( 'widget' );
-wp_enqueue_script( 'main-script' );
+wp_enqueue_script( 'bizreview-classic' );
 
 // before and after widget arguments are defined by themes
 echo wp_kses_post( $args['before_widget'] );
@@ -146,7 +146,7 @@ public function form( $instance ) {
 if ( isset( $instance[ 'title' ] ) ) {
 	$title = $instance[ 'title' ];
 }else {
-	$title = esc_html__( 'Google Review', 'bizreview' );
+	$title = esc_html__( 'Google reviews', 'bizreview' );
 }
 
 //Place id

@@ -49,13 +49,25 @@ class BizReview_Google_API {
 	private $source = '';
 
 	/**
-	 * @param array $args apikey, placeid and optionally api_version, language.
+	 * Show reviews as they were written, not Google's translation.
+	 *
+	 * @var bool
+	 */
+	private $original;
+
+	/**
+	 * @param array $args apikey, placeid and optionally api_version, language, review_text.
 	 */
 	public function __construct( array $args ) {
 		$this->apikey   = isset( $args['apikey'] ) ? trim( (string) $args['apikey'] ) : '';
 		$this->placeId  = isset( $args['placeid'] ) ? trim( (string) $args['placeid'] ) : '';
 		$this->version  = isset( $args['api_version'] ) && in_array( $args['api_version'], array( 'auto', 'new', 'legacy' ), true ) ? $args['api_version'] : 'auto';
 		$this->language = isset( $args['language'] ) ? (string) $args['language'] : '';
+		$this->original = 'translated' !== ( isset( $args['review_text'] ) ? $args['review_text'] : bizreview_get_option( 'review_text', 'original' ) );
+		// Google answers in English when it is not told a language.
+		if ( '' === $this->language && preg_match( '/^[a-z]{2,3}(_[A-Z]{2})?/', get_locale(), $locale ) ) {
+			$this->language = str_replace( '_', '-', $locale[0] );
+		}
 	}
 
 	/**
@@ -101,7 +113,7 @@ class BizReview_Google_API {
 			return array();
 		}
 
-		$cache_key = 'bizreview_gp_' . md5( $this->placeId . '|' . $this->apikey . '|' . $this->version . '|' . $this->language );
+		$cache_key = 'bizreview_gp_' . md5( $this->placeId . '|' . $this->apikey . '|' . $this->version . '|' . $this->language . ( $this->original ? '|original' : '' ) );
 
 		if ( ! $force ) {
 			$cached = get_transient( $cache_key );
@@ -234,6 +246,9 @@ class BizReview_Google_API {
 		if ( '' !== $this->language ) {
 			$args['language'] = rawurlencode( $this->language );
 		}
+		if ( $this->original ) {
+			$args['reviews_no_translations'] = 'true';
+		}
 
 		$response = wp_remote_get(
 			add_query_arg( $args, self::LEGACY_ENDPOINT ),
@@ -315,7 +330,9 @@ class BizReview_Google_API {
 		if ( ! empty( $place['reviews'] ) && is_array( $place['reviews'] ) ) {
 			foreach ( $place['reviews'] as $review ) {
 				$text = '';
-				if ( isset( $review['text']['text'] ) ) {
+				if ( $this->original && isset( $review['originalText']['text'] ) ) {
+					$text = $review['originalText']['text'];
+				} elseif ( isset( $review['text']['text'] ) ) {
 					$text = $review['text']['text'];
 				} elseif ( isset( $review['originalText']['text'] ) ) {
 					$text = $review['originalText']['text'];

@@ -25,7 +25,7 @@ class Bizreview_Google extends Widget_Base {
 	}
 
 	public function get_title() {
-		return esc_html__( 'Google Review', 'bizreview' );
+		return esc_html__( 'Google reviews', 'bizreview' );
 	}
 
 	public function get_icon() {
@@ -48,14 +48,14 @@ class Bizreview_Google extends Widget_Base {
 	public function get_style_depends() {
 		bizreview_register_frontend_assets();
 		if ( $this->is_editor() ) {
-			return array( 'bizreview-modern', 'bizreview-main', 'owl-default' );
+			return array( 'bizreview-modern', 'bizreview-main', 'bizreview-carousel' );
 		}
 		$style = (string) $this->get_settings( 'style' );
 		if ( bizreview_is_modern_style( $style ) ) {
-			return array( 'bizreview-modern' );
+			return 'slider' === $style ? array( 'bizreview-modern', 'bizreview-carousel' ) : array( 'bizreview-modern' );
 		}
 		$number = absint( $style );
-		return ( $number >= 9 && $number <= 14 ) ? array( 'bizreview-main', 'owl-default' ) : array( 'bizreview-main' );
+		return ( $number >= 9 && $number <= 14 ) ? array( 'bizreview-main', 'bizreview-carousel' ) : array( 'bizreview-main' );
 	}
 
 	/**
@@ -66,17 +66,20 @@ class Bizreview_Google extends Widget_Base {
 	public function get_script_depends() {
 		bizreview_register_frontend_assets();
 		if ( $this->is_editor() ) {
-			return array( 'bizreview-modern', 'owl-carousel', 'isotope-pkgd', 'main-script' );
+			return array( 'bizreview-modern', 'bizreview-carousel', 'isotope-pkgd', 'bizreview-classic' );
 		}
 		$style = (string) $this->get_settings( 'style' );
 		if ( bizreview_is_modern_style( $style ) ) {
+			if ( 'slider' === $style ) {
+				return array( 'bizreview-modern', 'bizreview-carousel' );
+			}
 			return 'badge' === $style ? array() : array( 'bizreview-modern' );
 		}
 		$number = absint( $style );
 		if ( 8 === $number ) {
-			return array( 'isotope-pkgd', 'main-script' );
+			return array( 'isotope-pkgd', 'bizreview-classic' );
 		}
-		return ( $number >= 9 && $number <= 14 ) ? array( 'owl-carousel', 'main-script' ) : array( 'main-script' );
+		return ( $number >= 9 && $number <= 14 ) ? array( 'bizreview-carousel', 'bizreview-classic' ) : array( 'bizreview-classic' );
 	}
 
 	/**
@@ -103,7 +106,7 @@ class Bizreview_Google extends Widget_Base {
 		$this->start_controls_section(
 			'bizreview_google_set',
 			array(
-				'label' => esc_html__( 'Google Review Settings', 'bizreview' ),
+				'label' => esc_html__( 'Google review settings', 'bizreview' ),
 			)
 		);
 

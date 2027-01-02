@@ -7,6 +7,8 @@
 
 namespace ThemeAtelier\BizReview\Admin\Rest;
 
+use ThemeAtelier\BizReview\Sources\Provider;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -89,5 +91,88 @@ abstract class AbstractRestController {
 	 */
 	protected function fail( $message, $status = 400 ) {
 		return new \WP_Error( 'bizreview_error', $message, array( 'status' => $status ) );
+	}
+
+	/**
+	 * Form fields for the app.
+	 *
+	 * @param Provider   $provider Provider.
+	 * @param array|null $fields   Fields, when it has several forms.
+	 * @return array[]
+	 */
+	protected function provider_fields( Provider $provider, $fields = null ) {
+		return array_map(
+			static function ( $field ) use ( $provider ) {
+				if ( ! empty( $field['secret'] ) && '' !== $provider->saved_secret() ) {
+					$field['optional'] = true;
+					$field['saved']    = true;
+				}
+				if ( isset( $field['options'] ) ) {
+					$names            = empty( $field['named'] ) ? array_keys( $field['options'] ) : array_values( $field['options'] );
+					$field['options'] = array_map( 'strval', array_keys( $field['options'] ) );
+					$field['names']   = array_map( 'strval', $names );
+				}
+				return $field;
+			},
+			null === $fields ? $provider->fields() : $fields
+		);
+	}
+
+	/**
+	 * Clean the values of a connect form.
+	 *
+	 * @param Provider   $provider Provider.
+	 * @param array      $input    Submitted values.
+	 * @param array|null $fields   Fields, when it has several forms.
+	 * @return array|\WP_Error { values, secret }
+	 */
+	protected function provider_values( Provider $provider, array $input, $fields = null ) {
+		$values = array();
+		$secret = '';
+		foreach ( null === $fields ? $provider->fields() : $fields as $field ) {
+			$id    = $field['id'];
+			$value = isset( $input[ $id ] ) && is_scalar( $input[ $id ] ) ? trim( sanitize_text_field( (string) $input[ $id ] ) ) : '';
+			if ( ! empty( $field['secret'] ) ) {
+				$value  = '' !== $value ? $value : $provider->saved_secret();
+				$secret = $value;
+			} else {
+				$values[ $id ] = $value;
+			}
+			if ( '' === $value && empty( $field['optional'] ) ) {
+				/* translators: %s: name of a form field. */
+				return $this->fail( sprintf( __( 'Fill in “%s”.', 'bizreview' ), $field['label'] ) );
+			}
+		}
+		return array(
+			'values' => $values,
+			'secret' => $secret,
+		);
+	}
+
+	/**
+	 * Make a draft page with one block.
+	 *
+	 * @param string $title Title.
+	 * @param string $block Block name.
+	 * @param int    $id    What the block shows.
+	 * @return array|\WP_Error { edit, view }
+	 */
+	protected function draft_page( $title, $block, $id ) {
+		if ( ! current_user_can( 'edit_pages' ) ) {
+			return $this->fail( __( 'You are not allowed to create pages.', 'bizreview' ), 403 );
+		}
+		$page = wp_insert_post(
+			array(
+				'post_type'    => 'page',
+				'post_status'  => 'draft',
+				'post_title'   => wp_slash( $title ),
+				'post_content' => '<!-- wp:' . $block . ' {"id":' . (int) $id . '} /-->',
+			),
+			true
+		);
+		return is_wp_error( $page ) ? $this->fail( $page->get_error_message() ) : array(
+			'edit' => get_edit_post_link( $page, 'raw' ),
+			'view' => get_preview_post_link( $page ),
+		);
 	}
 }

@@ -43,10 +43,10 @@ class ProSections {
 			),
 			array(
 				'id'          => 'general',
-				'title'       => __( 'Display', 'bizreview' ),
+				'title'       => __( 'General', 'bizreview' ),
 				'icon'        => 'gear',
-				'description' => __( 'Choose the date format and the length of long reviews, and see visitor statistics on the dashboard.', 'bizreview' ),
-				'fields'      => array( __( 'Long review trim characters', 'bizreview' ), __( 'Review date format', 'bizreview' ), __( 'Visitor statistics', 'bizreview' ) ),
+				'description' => __( 'Choose the date format and the length of long reviews.', 'bizreview' ),
+				'fields'      => array( __( 'Length of long reviews', 'bizreview' ), __( 'Review date format', 'bizreview' ) ),
 			),
 		);
 		foreach ( $sections as $section ) {

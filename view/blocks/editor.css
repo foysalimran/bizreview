@@ -1,0 +1,14 @@
+/* BizReview blocks in the editor: the start card, the sidebar and the preview. */
+.bizr-block__card.components-placeholder { min-height: 0; padding: 28px; border: 1px solid #e0e0e0; border-radius: 8px; box-shadow: none; }
+.bizr-block__card .components-placeholder__label svg { flex: none; margin-inline-end: 8px; color: #e8711c; fill: currentColor; }
+.bizr-block__card .components-placeholder__fieldset { display: flex; flex-flow: column; align-items: flex-start; gap: 12px; }
+.bizr-block__card .components-placeholder__fieldset > div { width: 100%; }
+.bizr-block__card .components-base-control { width: 100%; max-width: 360px; margin: 0; }
+.bizr-block__card .components-notice { box-sizing: border-box; width: 100%; margin: 0 0 16px; }
+.bizr-block__actions { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+.bizr-block__actions .components-button { justify-content: center; }
+.bizr-block__preview { position: relative; min-height: 40px; }
+.bizr-block__layouts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 16px; }
+.bizr-block__layouts .components-button { flex-direction: column; justify-content: center; gap: 4px; height: 64px; padding: 6px; border-radius: 4px; box-shadow: inset 0 0 0 1px #ddd; font-size: 12px; }
+.bizr-block__layouts .components-button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--wp-admin-theme-color, #3858e9); background: none; color: inherit; }
+.bizr-block__layouts svg { fill: currentColor; }

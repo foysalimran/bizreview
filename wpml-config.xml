@@ -1,0 +1,19 @@
+<wpml-config>
+	<custom-types>
+		<custom-type translate="1" display-as-translated="1">bizreview</custom-type>
+	</custom-types>
+	<taxonomies>
+		<taxonomy translate="1" display-as-translated="1">review_category</taxonomy>
+	</taxonomies>
+	<custom-fields>
+		<custom-field action="translate">bizreviewcontent</custom-field>
+		<custom-field action="translate">bizreviewplatform_name</custom-field>
+		<custom-field action="copy">bizreviewreviewer_name</custom-field>
+		<custom-field action="copy">bizreviewreviewe_url</custom-field>
+		<custom-field action="copy">bizreviewreviewer_pic</custom-field>
+		<custom-field action="copy">bizreviewreview_rating</custom-field>
+		<custom-field action="copy">bizreviewreviewer_date</custom-field>
+		<custom-field action="copy">bizreviewreview_platform</custom-field>
+		<custom-field action="copy">bizreviewplatform_pic</custom-field>
+	</custom-fields>
+</wpml-config>

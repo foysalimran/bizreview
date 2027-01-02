@@ -1,58 +1,87 @@
-=== BizReview – Google Reviews Widget, Slider & Grid ===
+=== BizReview – Google Reviews Widget & Social Feeds ===
 Contributors: ThemeAtelier, shshakib2001
 Tags: google reviews, reviews, google places, testimonials, review slider
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.1
+Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Show your Google Business reviews and rating in modern grid, slider, list, masonry and badge layouts with a block, shortcode, widget or Elementor.
+Show Google reviews and social feeds in grids, sliders and badges, and collect new reviews with a form. Block, shortcode and Elementor.
 
 == Description ==
 
 **BizReview** displays reviews from your Google Business Profile on your WordPress site. Add social proof to your homepage, service pages or sidebar so visitors can see what your customers say, without leaving your site.
 
-Enter a Google API key and your Place ID once. Then place reviews anywhere with the block, a shortcode, a sidebar widget or an Elementor widget. Each placement can use a different Place ID, so you can show reviews for several locations.
+Connect Google with your own API key and find your business by name. Then design a widget with a live preview and place it anywhere with a block, a shortcode or an Elementor widget. You can connect several places and make a widget for each of them.
+
+You can also show reviews of your WooCommerce products, reviews of your plugin on WordPress.org and reviews you add yourself, collect new reviews with a form, and show your social media posts.
 
 **🚀 [BizReview Pro](https://themeatelier.net/downloads/bizreview/) | 👩🏼‍💻 [Support](https://wordpress.org/support/plugin/bizreview/)**
 
 = Modern layouts =
 
 * **Grid** – responsive cards that adapt to the width of the area they are placed in.
-* **Slider** – a lightweight, touch-friendly carousel with keyboard support and optional autoplay.
+* **Slider** – a touch-friendly carousel with options for autoplay, speed, loop, arrows, dots, keyboard and mouse wheel.
 * **List** – a single readable column.
 * **Masonry** – cards of different heights packed neatly together.
-* **Rating badge** – a compact card with your average rating and review count.
+* **Rating badge** – a compact card with your average rating and review count, on a page or floating in the corner of every page.
 
 Each review shows the reviewer's photo and name, their star rating, the review text and when it was posted. Long reviews are trimmed with an accessible "Read more" button. A summary header shows your business name, average rating, total review count and a **Write a review** button that opens Google.
 
-The 14 classic layouts from earlier versions (grid styles 1–7, masonry style 8 and slider styles 9–14) are still included, so existing pages look exactly as before.
+The 14 classic layouts from earlier versions (grid styles 1–7, masonry style 8 and slider styles 9–14) are still included, and existing shortcodes, blocks and widgets keep working.
 
 = Display options =
 
 * **Minimum rating** – only show reviews with, for example, four stars or more.
 * **Order** – Google's order, newest first, highest rating first or lowest rating first.
-* **Hide reviews without text.**
-* **Number of reviews** – up to five per place (Google's limit).
-* **Colours, corner radius, columns, padding and background** for the modern layouts.
-* **Place ID per placement** – use the default Place ID or set a different one in each block, shortcode or widget.
+* **Hide reviews without text**, or reviews shorter than the length you choose.
+* **Number of reviews** – up to five per place with a Google API key (Google's limit).
+* **Columns for five screen sizes**, from large desktop to mobile.
+* **Colours, light and dark scheme, card style, corner radius, text size and spacing.**
+* **"Read more" button** – on, off, or a link to a page of your choice.
+* **Original text or Google's translation.**
 * **Google attribution**, as Google requires.
 
 = Ways to add reviews =
 
-* **Block** – "Google Reviews (BizReview)" with a live preview and every option in the sidebar.
-* **Shortcode** – `[bizr_google_place]`. **BizReview → Shortcode Builder** builds it for you with a live preview.
-* **Classic widget** – "Google Review [BizReview]", with a title, Place ID, place info, number of reviews, minimum rating and an optional "Write a review" link.
-* **Elementor widget** – "Google Review", with all layouts and options.
+* **Saved widgets** – design a widget under **BizReview → Widgets**, then show it with the "BizReview Widget" block, the "BizReview Widget" for Elementor or `[bizreview id="…"]`. A change to the widget appears everywhere it is used.
+* **Google block** – "Google Reviews (BizReview)" with a live preview and every option in the sidebar.
+* **Classic shortcode** – `[bizr_google_place]`. **BizReview → Widgets → Classic shortcodes** builds it for you with a live preview.
+* **Classic widget** – "Google reviews [BizReview]", with a title, Place ID, place info, number of reviews, minimum rating and an optional "Write a review" link.
+* **Elementor widget** – "Google reviews", with all layouts and options of the classic shortcode.
+
+= More than Google =
+
+* **Your own reviews** – add reviews and testimonials that customers sent you, with photo, rating, date and platform. They can be translated with WPML and Polylang.
+* **WooCommerce** – show the reviews of all products, or of the product a visitor is looking at.
+* **WordPress.org** – show the ten newest reviews of your plugin.
+
+= Collect reviews =
+
+* **Review form** – as the "BizReview Form" block or `[bizreview_form]`. New reviews wait for your approval.
+* **Review links with QR codes** to print or share.
+* **Email requests** – ask a customer for a review. Every email has a link to stop them.
+
+= Social feeds =
+
+Show your posts as well as your reviews. Open **BizReview → Platforms**, click the network and connect it. One more click creates the feed with a design that suits it, and its shortcode is ready to copy:
+
+* **YouTube** – paste the link to a channel or playlist. No key needed for the 15 newest videos; with your own free key up to 50, with likes and subscribers.
+* **Instagram** – photos, reels and albums of business and creator accounts, connected with Instagram, with the Facebook Page linked to it, or with your own access token.
+* **Facebook** – posts of your Page.
+* **TikTok** – your public videos.
+* **X** – your newest posts, with the access token of your own X app. X charges your X account for each post that is read, so BizReview loads them once a day only.
+
+Grid, masonry, slider and list layouts, four post designs (one looks like the network itself, with author, date, linked hashtags and "Read more"), the cover photo of your Facebook Page, light and dark colours. Players load only after a click. Use the "Social Feed" block, the Elementor widget or `[bizreview_feed id="…"]`.
 
 = Fast, accessible and API-friendly =
 
 * Supports Google's **Places API (New)** and keeps working with older keys that only have the legacy Places API.
-* Styles and scripts load **only on pages that show reviews**. The modern layouts need no jQuery, icon fonts or carousel library.
+* Styles and scripts load **only on pages that show reviews**. The modern layouts need no jQuery or icon fonts, and the carousel script loads only with a slider.
 * Google results are cached (6 hours by default, adjustable from 1 to 24 hours), and a failing key is not retried on every visit.
-* **Test connection** and **Clear review cache** buttons on the settings page.
+* **Test connection** and **Clear review cache** buttons under **Settings → Google**.
 * Administrators see why reviews are missing (for example, a disabled API); visitors never see errors.
 * Screen-reader friendly star ratings, keyboard-friendly slider and "Read more" buttons, and support for reduced motion.
 
@@ -60,23 +89,30 @@ The 14 classic layouts from earlier versions (grid styles 1–7, masonry style 8
 
 [BizReview Pro](https://themeatelier.net/downloads/bizreview/) adds:
 
-* **Your own reviews** – add as many reviews and testimonials as you like, from any source, with categories, a minimum rating and the same modern layouts.
-* **Rating badges** and a badge slider that link to your review profiles.
-* **Facebook recommendations**, with your own Facebook Page access token.
-* **Yelp review excerpts**, with your own Yelp API plan that includes reviews.
+* **More platforms** – Facebook, Yelp, Trustpilot, Tripadvisor, Etsy, Judge.me, Feefo and the App Store. Most need an API key or access token of your own, and some platforms charge for it.
+* **Import** – add reviews from Booking.com, Airbnb, G2 and many other platforms from a file or a pasted table.
+* **Several platforms in one widget**, each with its own rating.
+* **Spotlight and moving band layouts**, more card designs and carousel effects, and a "Load more" button.
+* **Review popups and a bar across the page**, on the pages you choose.
+* **Categories** for your own reviews, filters by words, and customer photos.
+* **Review badges** and a badge slider that link to your review profiles.
+* **WooCommerce review requests** after an order, with a reminder and a coupon, and a product review feed for Google Merchant Center.
+* **Social feeds**: several accounts in one feed, a popup, a "Load more" button, filters by word or hashtag, public Instagram posts with a hashtag, events of your Facebook Page, and links from posts to your products.
 * WPBakery Page Builder elements and more Elementor widgets.
 
 == Source code ==
 
 The admin pages are a React app. The compiled files are in `src/Admin/assets/app`; the readable source and the build script are in `bizreview-admin` and `tools` at [github.com/foysalimran/bizreview](https://github.com/foysalimran/bizreview).
 
+Sliders use [Swiper](https://github.com/nolimits4web/swiper) 11.2.10 (MIT license). Its minified files are in `assets/js` and `assets/css`.
+
 == Installation ==
 
 1. In your WordPress dashboard, go to **Plugins → Add New Plugin** and search for "BizReview".
 2. Click **Install Now**, then **Activate**.
-3. In the [Google Cloud Console](https://console.cloud.google.com/), enable **Places API (New)** and create an API key.
-4. Go to **BizReview → Settings → Google**, enter your API key and your [Google Place ID](https://developers.google.com/maps/documentation/places/web-service/place-id), save, and click **Test connection**.
-5. Add the **Google Reviews (BizReview)** block to any page, or build a shortcode under **BizReview → Shortcode Builder**. You can also use the widget or the Elementor widget.
+3. Go to **BizReview → Platforms**, click **Google** and follow the steps: continue with Google, or enter your own API key and search for your business by name.
+4. Click **Show them on your site**, set the layout and save the widget.
+5. Add the **BizReview Widget** block to any page and choose it. The **Google Reviews (BizReview)** block, the shortcodes, the sidebar widget and the Elementor widget still work as before.
 
 To install manually, upload the `bizreview` folder to `/wp-content/plugins/` and activate it on the **Plugins** screen.
 
@@ -84,11 +120,11 @@ To install manually, upload the `bizreview` folder to `/wp-content/plugins/` and
 
 = Why are only five reviews shown? =
 
-The Google Places API returns at most five reviews for each place. That's a Google limit, not a plugin limit. Google also doesn't allow plugins to save its reviews to build a longer list. To show more, you can add reviews that customers sent you as your own with [BizReview Pro](https://themeatelier.net/downloads/bizreview/).
+The Google Places API returns at most five reviews for each place. That's a Google limit, not a plugin limit. Google also doesn't allow plugins to save its reviews to build a longer list. To show more, add reviews that customers sent you under **BizReview → Reviews → Your own reviews**, or collect new ones with the review form.
 
 = Do I need a Google API key? =
 
-Yes. Create a key in the Google Cloud Console and enable **Places API (New)** for it. Google may charge for API usage beyond its free tier. BizReview caches results (six hours by default) to keep the number of requests low.
+Not if you own or manage the business and BizReview offers you **Continue with Google**. Otherwise yes. Create a key in the Google Cloud Console and enable **Places API (New)** for it. Google may charge for API usage beyond its free tier. BizReview caches results (six hours by default) to keep the number of requests low.
 
 = My key worked before. Do I need to change anything? =
 
@@ -96,21 +132,23 @@ No. Keys that only have the legacy Places API enabled keep working: BizReview tr
 
 = Reviews are not showing. What should I check? =
 
-Open the page while logged in as an administrator: BizReview shows the reason (for example "API key not valid" or "API not enabled") in place of the reviews. Visitors don't see it. You can also click **Test connection** on the Google Settings tab.
+Open the page while logged in as an administrator: BizReview shows the reason (for example "API key not valid" or "API not enabled") in place of the reviews. Visitors don't see it. You can also click **Test connection** under **BizReview → Settings → Google**.
 
 = How do I find my Place ID? =
 
-Use Google's [Place ID Finder](https://developers.google.com/maps/documentation/places/web-service/place-id), search for your business and copy the ID.
+Use Google's [Place ID Finder](https://developers.google.com/maps/documentation/places/web-service/place-id), search for your business and copy the ID. Under **BizReview → Platforms** you don't need it: search for your business by name.
 
 = Can I show reviews for more than one location? =
 
-Yes. Set a different `place_id` in each shortcode, widget or Elementor widget.
+Yes. Connect each place under **BizReview → Platforms** and make a widget for it. With the classic shortcode, block and widgets, set a different Place ID in each of them.
 
 = Can I hide low ratings? =
 
-Yes. Set a minimum rating in the shortcode (`min_rating="4"`), the widget or the Elementor widget.
+Yes. Set **Lowest rating to show** in the widget editor, or a minimum rating in the classic shortcode (`min_rating="4"`), the block, the classic widget or the Elementor widget.
 
 = What shortcode attributes are available? =
+
+A saved widget needs only its number: `[bizreview id="12"]`. Everything else is set in the widget editor. The classic shortcode has these attributes:
 
 `[bizr_google_place style="grid" place_id="YOUR_PLACE_ID" place_info="show" max_rows="5" min_rating="4" sort="newest"]`
 
@@ -122,7 +160,7 @@ Yes. Set a minimum rating in the shortcode (`min_rating="4"`), the widget or the
 * `padding_top`, `padding_bottom` (pixels) and `bg_color`.
 * Modern layouts only: `columns` (1–4), `lines` (lines of text before "Read more", `0` for the full text), `write_review` and `show_date` (`show`/`hide`), `autoplay` (`yes`/`no`), `accent_color`, `card_color`, `text_color` and `radius` (pixels).
 
-**BizReview → Shortcode Builder** writes the shortcode for you.
+**BizReview → Widgets → Classic shortcodes** writes the shortcode for you.
 
 = Why don't new reviews appear right away? =
 
@@ -142,7 +180,7 @@ Yes. All text uses the `bizreview` text domain.
 
 == External services ==
 
-This plugin connects to the **Google Places API** (Place Details) to fetch your business information and reviews. A request is sent from your server to `places.googleapis.com` (Places API (New)) and, for keys that only have the legacy API, to `maps.googleapis.com` when reviews are displayed and the cached copy has expired, or when an administrator clicks **Test connection**. The request contains your API key, the Place ID, your site address and, if set, the review language. No visitor data is sent.
+This plugin connects to the **Google Places API** (Place Details) to fetch your business information and reviews, if you connect Google with your own API key. A request is sent from your server to `places.googleapis.com` (Places API (New)) and, for keys that only have the legacy API, to `maps.googleapis.com` when reviews are displayed and the cached copy has expired, or when an administrator clicks **Test connection**. The request contains your API key, the Place ID, your site address and the review language. No visitor data is sent.
 
 The **Write a review** button links to Google's review form (`search.google.com`) and opens only when a visitor clicks it.
 
@@ -150,6 +188,34 @@ Reviewer profile photos and the business icon are loaded from Google's servers i
 
 * [Google Maps Platform Terms of Service](https://cloud.google.com/maps-platform/terms)
 * [Google Privacy Policy](https://policies.google.com/privacy)
+
+When you add a Google place by its name, the text you type and your API key are sent to the same Google addresses (Place Autocomplete) at the moment you click **Search**.
+
+**Sign in with Google.** This is optional. It uses a connection service run by the plugin's author on `themeatelier.net`, because Google requires a secret that cannot be shipped inside a plugin.
+
+* When an administrator opens the Google dialog under **Platforms**, your server asks the service whether the sign-in is available. The request contains the version of the plugin.
+* When you click **Continue with Google**, a window opens the service, which receives the address of your admin area, and sends you to Google. After you agree, the service passes the access to your website and keeps no copy.
+* About once an hour while reviews are being loaded, your server sends the service its renewal token and gets a new access token. The token is not stored there.
+* Your server then reads your locations and reviews directly from Google (`mybusinessaccountmanagement.googleapis.com`, `mybusinessbusinessinformation.googleapis.com` and `mybusiness.googleapis.com`). Reviews never pass through the service. They are kept for up to 36 hours and loaded again twice a day.
+
+You can end the access at any time under "Third-party connections" in your Google account.
+
+* ThemeAtelier [Terms](https://themeatelier.net/terms-conditions/) and [Privacy Policy](https://themeatelier.net/privacy-policy/)
+* [Google API Services Terms](https://developers.google.com/terms) and [Google Privacy Policy](https://policies.google.com/privacy)
+
+**WordPress.org reviews.** If you connect a plugin of WordPress.org, your server asks `api.wordpress.org` for its rating and newest reviews. The request contains the short name of the plugin and, as with every request WordPress sends, your site address. The answer is kept for six hours. Pictures of the reviewers are loaded from the address WordPress.org gives (Gravatar) in the visitor's browser. [Privacy Policy](https://wordpress.org/about/privacy/)
+
+**Social feeds.** Nothing is requested before you connect an account. Posts are then loaded once an hour (X: once a day) by your server, and your visitors' browsers do not contact the network until they click, except where noted.
+
+* **YouTube**: your server reads `www.youtube.com` (the public list of videos of the channel) or, with your own API key, `www.googleapis.com`. Preview pictures come from YouTube's servers (`i.ytimg.com`) in the visitor's browser. After a click, the video plays from `www.youtube-nocookie.com`. [YouTube Terms of Service](https://www.youtube.com/t/terms), [Google Privacy Policy](https://policies.google.com/privacy)
+* **Instagram**: your server reads your profile and posts from `graph.facebook.com`, or from `graph.instagram.com` if you enter an access token made with the older Instagram login. [Terms](https://help.instagram.com/581066165581870), [Privacy Policy](https://privacycenter.instagram.com/policy)
+* **Facebook**: your server reads your Page and its posts from `graph.facebook.com` with your access token. [Terms](https://www.facebook.com/terms.php), [Privacy Policy](https://www.facebook.com/privacy/policy)
+* **TikTok**: your server reads your profile and videos from `open.tiktokapis.com`. After a click, the video plays from `www.tiktok.com`. [Terms](https://www.tiktok.com/legal/terms-of-service), [Privacy Policy](https://www.tiktok.com/legal/privacy-policy)
+* **X**: your server sends the username you enter and the access token of your own app to `api.x.com` and reads your profile and posts. [Terms](https://x.com/en/tos), [Privacy Policy](https://x.com/en/privacy)
+
+Small copies of Instagram, Facebook, TikTok and X pictures are kept in `uploads/bizreview-feeds`, because the links of the networks expire. Until a copy is made, the picture comes from the network. Copies are deleted when the post is gone or you disconnect the account.
+
+**Sign in with Instagram, Facebook or TikTok** is optional and uses the same connection service on `themeatelier.net` as the Google sign-in above, in the same way. For TikTok, your server sends the service its renewal token about once a day to get a new one. Posts never pass through the service.
 
 == Screenshots ==
 
@@ -165,6 +231,39 @@ Reviewer profile photos and the business icon are loaded from Google's servers i
 10. Shortcode Builder with a live preview and a ready-to-copy shortcode.
 
 == Changelog ==
+
+= 2.0.0 – January 2, 2027 =
+* New: Saved widgets. Design a widget once with a live preview, then show it with the "BizReview Widget" block, the Elementor widget or `[bizreview id="…"]`.
+* New: Setup in two steps for the first widget, and a "Make this a widget" button that turns a classic shortcode into a saved widget.
+* New: Show your WooCommerce product reviews, the WordPress.org reviews of your plugin, and reviews you type in yourself, next to Google reviews.
+* New: Google places are found by name. If you manage the business, you can also connect with your Google account instead of an API key, where that sign-in is available.
+* New: One list of your own, form and WooCommerce reviews: approve, hide or show single reviews first, and export them as a CSV file.
+* New: Rating badge that floats in the corner of every page.
+* New: Collect reviews with a form on your site, as a block or with `[bizreview_form]`. New reviews wait for your approval.
+* New: Review links with QR codes, and emails that ask a customer for a review. Every email has a link to stop them.
+* New: Social feeds from Instagram, Facebook, YouTube, TikTok and X, with a block, an Elementor widget or `[bizreview_feed id="…"]`. Small copies of the pictures are kept on your site.
+* New: Carousel options for sliders in widgets and social feeds: slides per step, autoplay, speed, loop, direction, arrows, dots, keyboard, touch and mouse wheel.
+* New: Number of columns for five screen sizes, from large desktop to mobile.
+* New: Widget options for the "Read more" button (on, off or a link to a page of your choice) and for the shortest review to show.
+* New: Your own reviews can be translated with WPML and Polylang.
+* New: Option to delete all BizReview data together with the plugin. Off by default.
+* New: Email addresses and reviews from the form are part of WordPress' tools to export and erase personal data.
+* Changed: The admin pages are one new app with a dark mode. The shortcode builder is now under Widgets → Classic shortcodes.
+* Changed: The credit in the modern layouts now reads "Google Maps".
+* Changed: Google reviews are shown as the customer wrote them. Google's translation can be chosen under Settings → Google → Review text. Sites that already set a review language keep the translation.
+* Changed: Without a review language, Google is asked in the language of your site instead of English.
+* Changed: Sliders use Swiper instead of Owl Carousel. Custom CSS written for its classes needs an update. In the classic sliders the arrows are always visible at the top right, and cards in a row have the same height.
+* Fixed: The styles of the classic layouts changed other parts of some themes, such as Bootstrap and WooCommerce pages.
+* Fixed: Sliders did not start in themes that use the same script name as BizReview.
+* Fixed: Sliders stopped at the last review, and did not work well on right-to-left sites.
+* Fixed: In classic style 14, a click on a photo could open the wrong review.
+* Fixed: A new cache period took effect only after the old copy had run out.
+* Fixed: "Show more" and "Show less" can be translated.
+* Improved: The blocks have a "BizReview" group of their own in the block editor, with a preview in the list of blocks. Choose or create a widget or feed inside the block, edit it from the toolbar, and see sliders move in the editor.
+* Improved: In the "Google Reviews (BizReview)" block you pick the layout from small drawings, and colors and spacing are in the Styles tab.
+* Improved: A Shortcode block with a BizReview widget, feed or form can be changed into the matching block.
+* Changed: The plugin is now called "BizReview – Google Reviews Widget & Social Feeds".
+* Unchanged: `[bizr_google_place]`, its block, the widgets, all 14 classic styles and your settings keep working.
 
 = 1.6.1 – December 30, 2026 =
 * Updated: The links to BizReview Pro open its new page on themeatelier.net.
@@ -254,6 +353,9 @@ Reviewer profile photos and the business icon are loaded from Google's servers i
 * Initial release.
 
 == Upgrade Notice ==
+
+= 2.0.0 =
+Saved widgets with a live editor, a review form, social feeds and a new admin. Your existing shortcodes, blocks and settings keep working.
 
 = 1.6.0 =
 Security and performance release: removes the Appsero SDK, caches Google reviews and fixes a fatal error when the Google API fails. Update recommended.

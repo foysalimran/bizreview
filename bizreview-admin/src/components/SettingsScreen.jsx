@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import { UpgradeOverlay } from "@/components/ProGate";
-import FieldRenderer from "@/components/fields/FieldRenderer";
+import { FieldCard } from "@/components/fields/FieldRenderer";
 import SettingsRail from "@/components/layout/SettingsRail";
 import { buildModel, readSectionParam } from "@/lib/settingsRailModel";
 import { useSaveShortcut } from "@/hooks/useSaveShortcut";
@@ -198,7 +198,7 @@ export default function SettingsScreen() {
   }
 
   const fields = panel && (
-    <FieldRenderer fields={panel.fields} values={values} onChange={setField} errors={errors} />
+    <FieldCard fields={panel.fields} values={values} onChange={setField} errors={errors} />
   );
 
   return (

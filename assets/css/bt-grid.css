@@ -7,18 +7,19 @@
 @-ms-viewport {
   width: device-width;
 }
-html {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   box-sizing: border-box;
   -ms-overflow-style: scrollbar;
 }
 
-*,
-*::before,
-*::after {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) *,
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) *::before,
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) *::after {
   box-sizing: inherit;
 }
 
-.container {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .container,
+.container:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   width: 100%;
   padding-right: 15px;
   padding-left: 15px;
@@ -26,27 +27,32 @@ html {
   margin-left: auto;
 }
 @media (min-width: 576px) {
-  .container {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .container,
+.container:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     max-width: 540px;
   }
 }
 @media (min-width: 768px) {
-  .container {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .container,
+.container:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     max-width: 720px;
   }
 }
 @media (min-width: 992px) {
-  .container {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .container,
+.container:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     max-width: 960px;
   }
 }
 @media (min-width: 1200px) {
-  .container {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .container,
+.container:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     max-width: 1140px;
   }
 }
 
-.container-fluid {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .container-fluid,
+.container-fluid:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   width: 100%;
   padding-right: 15px;
   padding-left: 15px;
@@ -54,29 +60,167 @@ html {
   margin-left: auto;
 }
 
-.row {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .row,
+.row:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   display: flex;
   flex-wrap: wrap;
   margin-right: -15px;
   margin-left: -15px;
 }
 
-.no-gutters {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .no-gutters,
+.no-gutters:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   margin-right: 0;
   margin-left: 0;
 }
-.no-gutters > .col,
-.no-gutters > [class*=col-] {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .no-gutters > .col,
+.no-gutters:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) > .col,
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .no-gutters > [class*=col-],
+.no-gutters:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) > [class*=col-] {
   padding-right: 0;
   padding-left: 0;
 }
 
-.col-xl,
-.col-xl-auto, .col-xl-12, .col-xl-11, .col-xl-10, .col-xl-9, .col-xl-8, .col-xl-7, .col-xl-6, .col-xl-5, .col-xl-4, .col-xl-3, .col-xl-2, .col-xl-1, .col-lg,
-.col-lg-auto, .col-lg-12, .col-lg-11, .col-lg-10, .col-lg-9, .col-lg-8, .col-lg-7, .col-lg-6, .col-lg-5, .col-lg-4, .col-lg-3, .col-lg-2, .col-lg-1, .col-md,
-.col-md-auto, .col-md-12, .col-md-11, .col-md-10, .col-md-9, .col-md-8, .col-md-7, .col-md-6, .col-md-5, .col-md-4, .col-md-3, .col-md-2, .col-md-1, .col-sm,
-.col-sm-auto, .col-sm-12, .col-sm-11, .col-sm-10, .col-sm-9, .col-sm-8, .col-sm-7, .col-sm-6, .col-sm-5, .col-sm-4, .col-sm-3, .col-sm-2, .col-sm-1, .col,
-.col-auto, .col-12, .col-11, .col-10, .col-9, .col-8, .col-7, .col-6, .col-5, .col-4, .col-3, .col-2, .col-1 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-xl,
+.col-xl:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-xl-auto,
+.col-xl-auto:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-xl-12,
+.col-xl-12:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-xl-11,
+.col-xl-11:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-xl-10,
+.col-xl-10:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-xl-9,
+.col-xl-9:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-xl-8,
+.col-xl-8:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-xl-7,
+.col-xl-7:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-xl-6,
+.col-xl-6:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-xl-5,
+.col-xl-5:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-xl-4,
+.col-xl-4:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-xl-3,
+.col-xl-3:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-xl-2,
+.col-xl-2:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-xl-1,
+.col-xl-1:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-lg,
+.col-lg:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-lg-auto,
+.col-lg-auto:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-lg-12,
+.col-lg-12:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-lg-11,
+.col-lg-11:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-lg-10,
+.col-lg-10:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-lg-9,
+.col-lg-9:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-lg-8,
+.col-lg-8:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-lg-7,
+.col-lg-7:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-lg-6,
+.col-lg-6:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-lg-5,
+.col-lg-5:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-lg-4,
+.col-lg-4:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-lg-3,
+.col-lg-3:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-lg-2,
+.col-lg-2:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-lg-1,
+.col-lg-1:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-md,
+.col-md:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-md-auto,
+.col-md-auto:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-md-12,
+.col-md-12:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-md-11,
+.col-md-11:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-md-10,
+.col-md-10:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-md-9,
+.col-md-9:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-md-8,
+.col-md-8:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-md-7,
+.col-md-7:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-md-6,
+.col-md-6:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-md-5,
+.col-md-5:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-md-4,
+.col-md-4:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-md-3,
+.col-md-3:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-md-2,
+.col-md-2:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-md-1,
+.col-md-1:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-sm,
+.col-sm:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-sm-auto,
+.col-sm-auto:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-sm-12,
+.col-sm-12:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-sm-11,
+.col-sm-11:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-sm-10,
+.col-sm-10:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-sm-9,
+.col-sm-9:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-sm-8,
+.col-sm-8:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-sm-7,
+.col-sm-7:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-sm-6,
+.col-sm-6:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-sm-5,
+.col-sm-5:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-sm-4,
+.col-sm-4:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-sm-3,
+.col-sm-3:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-sm-2,
+.col-sm-2:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-sm-1,
+.col-sm-1:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col,
+.col:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-auto,
+.col-auto:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-12,
+.col-12:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-11,
+.col-11:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-10,
+.col-10:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-9,
+.col-9:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-8,
+.col-8:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-7,
+.col-7:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-6,
+.col-6:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-5,
+.col-5:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-4,
+.col-4:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-3,
+.col-3:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-2,
+.col-2:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper),
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-1,
+.col-1:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   position: relative;
   width: 100%;
   min-height: 1px;
@@ -84,1396 +228,1799 @@ html {
   padding-left: 15px;
 }
 
-.col {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col,
+.col:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   flex-basis: 0;
   flex-grow: 1;
   max-width: 100%;
 }
 
-.col-auto {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-auto,
+.col-auto:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   flex: 0 0 auto;
   width: auto;
   max-width: none;
 }
 
-.col-1 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-1,
+.col-1:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   flex: 0 0 8.3333333333%;
   max-width: 8.3333333333%;
 }
 
-.col-2 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-2,
+.col-2:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   flex: 0 0 16.6666666667%;
   max-width: 16.6666666667%;
 }
 
-.col-3 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-3,
+.col-3:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   flex: 0 0 25%;
   max-width: 25%;
 }
 
-.col-4 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-4,
+.col-4:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   flex: 0 0 33.3333333333%;
   max-width: 33.3333333333%;
 }
 
-.col-5 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-5,
+.col-5:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   flex: 0 0 41.6666666667%;
   max-width: 41.6666666667%;
 }
 
-.col-6 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-6,
+.col-6:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   flex: 0 0 50%;
   max-width: 50%;
 }
 
-.col-7 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-7,
+.col-7:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   flex: 0 0 58.3333333333%;
   max-width: 58.3333333333%;
 }
 
-.col-8 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-8,
+.col-8:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   flex: 0 0 66.6666666667%;
   max-width: 66.6666666667%;
 }
 
-.col-9 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-9,
+.col-9:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   flex: 0 0 75%;
   max-width: 75%;
 }
 
-.col-10 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-10,
+.col-10:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   flex: 0 0 83.3333333333%;
   max-width: 83.3333333333%;
 }
 
-.col-11 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-11,
+.col-11:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   flex: 0 0 91.6666666667%;
   max-width: 91.6666666667%;
 }
 
-.col-12 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-12,
+.col-12:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   flex: 0 0 100%;
   max-width: 100%;
 }
 
-.order-first {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-first,
+.order-first:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   order: -1;
 }
 
-.order-last {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-last,
+.order-last:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   order: 13;
 }
 
-.order-0 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-0,
+.order-0:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   order: 0;
 }
 
-.order-1 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-1,
+.order-1:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   order: 1;
 }
 
-.order-2 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-2,
+.order-2:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   order: 2;
 }
 
-.order-3 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-3,
+.order-3:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   order: 3;
 }
 
-.order-4 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-4,
+.order-4:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   order: 4;
 }
 
-.order-5 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-5,
+.order-5:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   order: 5;
 }
 
-.order-6 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-6,
+.order-6:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   order: 6;
 }
 
-.order-7 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-7,
+.order-7:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   order: 7;
 }
 
-.order-8 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-8,
+.order-8:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   order: 8;
 }
 
-.order-9 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-9,
+.order-9:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   order: 9;
 }
 
-.order-10 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-10,
+.order-10:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   order: 10;
 }
 
-.order-11 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-11,
+.order-11:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   order: 11;
 }
 
-.order-12 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-12,
+.order-12:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   order: 12;
 }
 
-.offset-1 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-1,
+.offset-1:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   margin-left: 8.3333333333%;
 }
 
-.offset-2 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-2,
+.offset-2:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   margin-left: 16.6666666667%;
 }
 
-.offset-3 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-3,
+.offset-3:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   margin-left: 25%;
 }
 
-.offset-4 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-4,
+.offset-4:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   margin-left: 33.3333333333%;
 }
 
-.offset-5 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-5,
+.offset-5:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   margin-left: 41.6666666667%;
 }
 
-.offset-6 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-6,
+.offset-6:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   margin-left: 50%;
 }
 
-.offset-7 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-7,
+.offset-7:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   margin-left: 58.3333333333%;
 }
 
-.offset-8 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-8,
+.offset-8:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   margin-left: 66.6666666667%;
 }
 
-.offset-9 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-9,
+.offset-9:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   margin-left: 75%;
 }
 
-.offset-10 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-10,
+.offset-10:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   margin-left: 83.3333333333%;
 }
 
-.offset-11 {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-11,
+.offset-11:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   margin-left: 91.6666666667%;
 }
 
 @media (min-width: 576px) {
-  .col-sm {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-sm,
+.col-sm:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex-basis: 0;
     flex-grow: 1;
     max-width: 100%;
   }
-  .col-sm-auto {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-sm-auto,
+.col-sm-auto:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 auto;
     width: auto;
     max-width: none;
   }
-  .col-sm-1 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-sm-1,
+.col-sm-1:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 8.3333333333%;
     max-width: 8.3333333333%;
   }
-  .col-sm-2 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-sm-2,
+.col-sm-2:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 16.6666666667%;
     max-width: 16.6666666667%;
   }
-  .col-sm-3 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-sm-3,
+.col-sm-3:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 25%;
     max-width: 25%;
   }
-  .col-sm-4 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-sm-4,
+.col-sm-4:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 33.3333333333%;
     max-width: 33.3333333333%;
   }
-  .col-sm-5 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-sm-5,
+.col-sm-5:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 41.6666666667%;
     max-width: 41.6666666667%;
   }
-  .col-sm-6 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-sm-6,
+.col-sm-6:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 50%;
     max-width: 50%;
   }
-  .col-sm-7 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-sm-7,
+.col-sm-7:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 58.3333333333%;
     max-width: 58.3333333333%;
   }
-  .col-sm-8 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-sm-8,
+.col-sm-8:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 66.6666666667%;
     max-width: 66.6666666667%;
   }
-  .col-sm-9 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-sm-9,
+.col-sm-9:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 75%;
     max-width: 75%;
   }
-  .col-sm-10 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-sm-10,
+.col-sm-10:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 83.3333333333%;
     max-width: 83.3333333333%;
   }
-  .col-sm-11 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-sm-11,
+.col-sm-11:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 91.6666666667%;
     max-width: 91.6666666667%;
   }
-  .col-sm-12 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-sm-12,
+.col-sm-12:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 100%;
     max-width: 100%;
   }
-  .order-sm-first {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-sm-first,
+.order-sm-first:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: -1;
   }
-  .order-sm-last {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-sm-last,
+.order-sm-last:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 13;
   }
-  .order-sm-0 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-sm-0,
+.order-sm-0:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 0;
   }
-  .order-sm-1 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-sm-1,
+.order-sm-1:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 1;
   }
-  .order-sm-2 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-sm-2,
+.order-sm-2:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 2;
   }
-  .order-sm-3 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-sm-3,
+.order-sm-3:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 3;
   }
-  .order-sm-4 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-sm-4,
+.order-sm-4:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 4;
   }
-  .order-sm-5 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-sm-5,
+.order-sm-5:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 5;
   }
-  .order-sm-6 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-sm-6,
+.order-sm-6:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 6;
   }
-  .order-sm-7 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-sm-7,
+.order-sm-7:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 7;
   }
-  .order-sm-8 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-sm-8,
+.order-sm-8:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 8;
   }
-  .order-sm-9 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-sm-9,
+.order-sm-9:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 9;
   }
-  .order-sm-10 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-sm-10,
+.order-sm-10:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 10;
   }
-  .order-sm-11 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-sm-11,
+.order-sm-11:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 11;
   }
-  .order-sm-12 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-sm-12,
+.order-sm-12:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 12;
   }
-  .offset-sm-0 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-sm-0,
+.offset-sm-0:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 0;
   }
-  .offset-sm-1 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-sm-1,
+.offset-sm-1:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 8.3333333333%;
   }
-  .offset-sm-2 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-sm-2,
+.offset-sm-2:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 16.6666666667%;
   }
-  .offset-sm-3 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-sm-3,
+.offset-sm-3:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 25%;
   }
-  .offset-sm-4 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-sm-4,
+.offset-sm-4:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 33.3333333333%;
   }
-  .offset-sm-5 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-sm-5,
+.offset-sm-5:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 41.6666666667%;
   }
-  .offset-sm-6 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-sm-6,
+.offset-sm-6:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 50%;
   }
-  .offset-sm-7 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-sm-7,
+.offset-sm-7:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 58.3333333333%;
   }
-  .offset-sm-8 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-sm-8,
+.offset-sm-8:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 66.6666666667%;
   }
-  .offset-sm-9 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-sm-9,
+.offset-sm-9:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 75%;
   }
-  .offset-sm-10 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-sm-10,
+.offset-sm-10:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 83.3333333333%;
   }
-  .offset-sm-11 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-sm-11,
+.offset-sm-11:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 91.6666666667%;
   }
 }
 @media (min-width: 768px) {
-  .col-md {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-md,
+.col-md:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex-basis: 0;
     flex-grow: 1;
     max-width: 100%;
   }
-  .col-md-auto {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-md-auto,
+.col-md-auto:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 auto;
     width: auto;
     max-width: none;
   }
-  .col-md-1 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-md-1,
+.col-md-1:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 8.3333333333%;
     max-width: 8.3333333333%;
   }
-  .col-md-2 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-md-2,
+.col-md-2:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 16.6666666667%;
     max-width: 16.6666666667%;
   }
-  .col-md-3 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-md-3,
+.col-md-3:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 25%;
     max-width: 25%;
   }
-  .col-md-4 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-md-4,
+.col-md-4:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 33.3333333333%;
     max-width: 33.3333333333%;
   }
-  .col-md-5 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-md-5,
+.col-md-5:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 41.6666666667%;
     max-width: 41.6666666667%;
   }
-  .col-md-6 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-md-6,
+.col-md-6:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 50%;
     max-width: 50%;
   }
-  .col-md-7 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-md-7,
+.col-md-7:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 58.3333333333%;
     max-width: 58.3333333333%;
   }
-  .col-md-8 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-md-8,
+.col-md-8:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 66.6666666667%;
     max-width: 66.6666666667%;
   }
-  .col-md-9 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-md-9,
+.col-md-9:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 75%;
     max-width: 75%;
   }
-  .col-md-10 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-md-10,
+.col-md-10:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 83.3333333333%;
     max-width: 83.3333333333%;
   }
-  .col-md-11 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-md-11,
+.col-md-11:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 91.6666666667%;
     max-width: 91.6666666667%;
   }
-  .col-md-12 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-md-12,
+.col-md-12:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 100%;
     max-width: 100%;
   }
-  .order-md-first {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-md-first,
+.order-md-first:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: -1;
   }
-  .order-md-last {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-md-last,
+.order-md-last:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 13;
   }
-  .order-md-0 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-md-0,
+.order-md-0:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 0;
   }
-  .order-md-1 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-md-1,
+.order-md-1:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 1;
   }
-  .order-md-2 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-md-2,
+.order-md-2:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 2;
   }
-  .order-md-3 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-md-3,
+.order-md-3:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 3;
   }
-  .order-md-4 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-md-4,
+.order-md-4:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 4;
   }
-  .order-md-5 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-md-5,
+.order-md-5:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 5;
   }
-  .order-md-6 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-md-6,
+.order-md-6:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 6;
   }
-  .order-md-7 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-md-7,
+.order-md-7:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 7;
   }
-  .order-md-8 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-md-8,
+.order-md-8:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 8;
   }
-  .order-md-9 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-md-9,
+.order-md-9:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 9;
   }
-  .order-md-10 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-md-10,
+.order-md-10:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 10;
   }
-  .order-md-11 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-md-11,
+.order-md-11:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 11;
   }
-  .order-md-12 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-md-12,
+.order-md-12:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 12;
   }
-  .offset-md-0 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-md-0,
+.offset-md-0:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 0;
   }
-  .offset-md-1 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-md-1,
+.offset-md-1:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 8.3333333333%;
   }
-  .offset-md-2 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-md-2,
+.offset-md-2:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 16.6666666667%;
   }
-  .offset-md-3 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-md-3,
+.offset-md-3:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 25%;
   }
-  .offset-md-4 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-md-4,
+.offset-md-4:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 33.3333333333%;
   }
-  .offset-md-5 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-md-5,
+.offset-md-5:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 41.6666666667%;
   }
-  .offset-md-6 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-md-6,
+.offset-md-6:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 50%;
   }
-  .offset-md-7 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-md-7,
+.offset-md-7:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 58.3333333333%;
   }
-  .offset-md-8 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-md-8,
+.offset-md-8:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 66.6666666667%;
   }
-  .offset-md-9 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-md-9,
+.offset-md-9:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 75%;
   }
-  .offset-md-10 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-md-10,
+.offset-md-10:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 83.3333333333%;
   }
-  .offset-md-11 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-md-11,
+.offset-md-11:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 91.6666666667%;
   }
 }
 @media (min-width: 992px) {
-  .col-lg {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-lg,
+.col-lg:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex-basis: 0;
     flex-grow: 1;
     max-width: 100%;
   }
-  .col-lg-auto {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-lg-auto,
+.col-lg-auto:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 auto;
     width: auto;
     max-width: none;
   }
-  .col-lg-1 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-lg-1,
+.col-lg-1:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 8.3333333333%;
     max-width: 8.3333333333%;
   }
-  .col-lg-2 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-lg-2,
+.col-lg-2:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 16.6666666667%;
     max-width: 16.6666666667%;
   }
-  .col-lg-3 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-lg-3,
+.col-lg-3:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 25%;
     max-width: 25%;
   }
-  .col-lg-4 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-lg-4,
+.col-lg-4:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 33.3333333333%;
     max-width: 33.3333333333%;
   }
-  .col-lg-5 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-lg-5,
+.col-lg-5:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 41.6666666667%;
     max-width: 41.6666666667%;
   }
-  .col-lg-6 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-lg-6,
+.col-lg-6:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 50%;
     max-width: 50%;
   }
-  .col-lg-7 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-lg-7,
+.col-lg-7:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 58.3333333333%;
     max-width: 58.3333333333%;
   }
-  .col-lg-8 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-lg-8,
+.col-lg-8:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 66.6666666667%;
     max-width: 66.6666666667%;
   }
-  .col-lg-9 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-lg-9,
+.col-lg-9:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 75%;
     max-width: 75%;
   }
-  .col-lg-10 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-lg-10,
+.col-lg-10:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 83.3333333333%;
     max-width: 83.3333333333%;
   }
-  .col-lg-11 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-lg-11,
+.col-lg-11:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 91.6666666667%;
     max-width: 91.6666666667%;
   }
-  .col-lg-12 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-lg-12,
+.col-lg-12:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 100%;
     max-width: 100%;
   }
-  .order-lg-first {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-lg-first,
+.order-lg-first:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: -1;
   }
-  .order-lg-last {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-lg-last,
+.order-lg-last:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 13;
   }
-  .order-lg-0 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-lg-0,
+.order-lg-0:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 0;
   }
-  .order-lg-1 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-lg-1,
+.order-lg-1:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 1;
   }
-  .order-lg-2 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-lg-2,
+.order-lg-2:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 2;
   }
-  .order-lg-3 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-lg-3,
+.order-lg-3:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 3;
   }
-  .order-lg-4 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-lg-4,
+.order-lg-4:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 4;
   }
-  .order-lg-5 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-lg-5,
+.order-lg-5:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 5;
   }
-  .order-lg-6 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-lg-6,
+.order-lg-6:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 6;
   }
-  .order-lg-7 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-lg-7,
+.order-lg-7:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 7;
   }
-  .order-lg-8 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-lg-8,
+.order-lg-8:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 8;
   }
-  .order-lg-9 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-lg-9,
+.order-lg-9:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 9;
   }
-  .order-lg-10 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-lg-10,
+.order-lg-10:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 10;
   }
-  .order-lg-11 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-lg-11,
+.order-lg-11:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 11;
   }
-  .order-lg-12 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-lg-12,
+.order-lg-12:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 12;
   }
-  .offset-lg-0 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-lg-0,
+.offset-lg-0:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 0;
   }
-  .offset-lg-1 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-lg-1,
+.offset-lg-1:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 8.3333333333%;
   }
-  .offset-lg-2 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-lg-2,
+.offset-lg-2:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 16.6666666667%;
   }
-  .offset-lg-3 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-lg-3,
+.offset-lg-3:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 25%;
   }
-  .offset-lg-4 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-lg-4,
+.offset-lg-4:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 33.3333333333%;
   }
-  .offset-lg-5 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-lg-5,
+.offset-lg-5:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 41.6666666667%;
   }
-  .offset-lg-6 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-lg-6,
+.offset-lg-6:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 50%;
   }
-  .offset-lg-7 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-lg-7,
+.offset-lg-7:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 58.3333333333%;
   }
-  .offset-lg-8 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-lg-8,
+.offset-lg-8:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 66.6666666667%;
   }
-  .offset-lg-9 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-lg-9,
+.offset-lg-9:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 75%;
   }
-  .offset-lg-10 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-lg-10,
+.offset-lg-10:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 83.3333333333%;
   }
-  .offset-lg-11 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-lg-11,
+.offset-lg-11:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 91.6666666667%;
   }
 }
 @media (min-width: 1200px) {
-  .col-xl {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-xl,
+.col-xl:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex-basis: 0;
     flex-grow: 1;
     max-width: 100%;
   }
-  .col-xl-auto {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-xl-auto,
+.col-xl-auto:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 auto;
     width: auto;
     max-width: none;
   }
-  .col-xl-1 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-xl-1,
+.col-xl-1:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 8.3333333333%;
     max-width: 8.3333333333%;
   }
-  .col-xl-2 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-xl-2,
+.col-xl-2:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 16.6666666667%;
     max-width: 16.6666666667%;
   }
-  .col-xl-3 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-xl-3,
+.col-xl-3:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 25%;
     max-width: 25%;
   }
-  .col-xl-4 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-xl-4,
+.col-xl-4:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 33.3333333333%;
     max-width: 33.3333333333%;
   }
-  .col-xl-5 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-xl-5,
+.col-xl-5:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 41.6666666667%;
     max-width: 41.6666666667%;
   }
-  .col-xl-6 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-xl-6,
+.col-xl-6:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 50%;
     max-width: 50%;
   }
-  .col-xl-7 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-xl-7,
+.col-xl-7:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 58.3333333333%;
     max-width: 58.3333333333%;
   }
-  .col-xl-8 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-xl-8,
+.col-xl-8:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 66.6666666667%;
     max-width: 66.6666666667%;
   }
-  .col-xl-9 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-xl-9,
+.col-xl-9:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 75%;
     max-width: 75%;
   }
-  .col-xl-10 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-xl-10,
+.col-xl-10:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 83.3333333333%;
     max-width: 83.3333333333%;
   }
-  .col-xl-11 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-xl-11,
+.col-xl-11:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 91.6666666667%;
     max-width: 91.6666666667%;
   }
-  .col-xl-12 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .col-xl-12,
+.col-xl-12:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex: 0 0 100%;
     max-width: 100%;
   }
-  .order-xl-first {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-xl-first,
+.order-xl-first:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: -1;
   }
-  .order-xl-last {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-xl-last,
+.order-xl-last:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 13;
   }
-  .order-xl-0 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-xl-0,
+.order-xl-0:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 0;
   }
-  .order-xl-1 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-xl-1,
+.order-xl-1:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 1;
   }
-  .order-xl-2 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-xl-2,
+.order-xl-2:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 2;
   }
-  .order-xl-3 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-xl-3,
+.order-xl-3:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 3;
   }
-  .order-xl-4 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-xl-4,
+.order-xl-4:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 4;
   }
-  .order-xl-5 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-xl-5,
+.order-xl-5:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 5;
   }
-  .order-xl-6 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-xl-6,
+.order-xl-6:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 6;
   }
-  .order-xl-7 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-xl-7,
+.order-xl-7:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 7;
   }
-  .order-xl-8 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-xl-8,
+.order-xl-8:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 8;
   }
-  .order-xl-9 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-xl-9,
+.order-xl-9:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 9;
   }
-  .order-xl-10 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-xl-10,
+.order-xl-10:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 10;
   }
-  .order-xl-11 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-xl-11,
+.order-xl-11:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 11;
   }
-  .order-xl-12 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .order-xl-12,
+.order-xl-12:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     order: 12;
   }
-  .offset-xl-0 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-xl-0,
+.offset-xl-0:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 0;
   }
-  .offset-xl-1 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-xl-1,
+.offset-xl-1:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 8.3333333333%;
   }
-  .offset-xl-2 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-xl-2,
+.offset-xl-2:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 16.6666666667%;
   }
-  .offset-xl-3 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-xl-3,
+.offset-xl-3:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 25%;
   }
-  .offset-xl-4 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-xl-4,
+.offset-xl-4:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 33.3333333333%;
   }
-  .offset-xl-5 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-xl-5,
+.offset-xl-5:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 41.6666666667%;
   }
-  .offset-xl-6 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-xl-6,
+.offset-xl-6:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 50%;
   }
-  .offset-xl-7 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-xl-7,
+.offset-xl-7:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 58.3333333333%;
   }
-  .offset-xl-8 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-xl-8,
+.offset-xl-8:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 66.6666666667%;
   }
-  .offset-xl-9 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-xl-9,
+.offset-xl-9:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 75%;
   }
-  .offset-xl-10 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-xl-10,
+.offset-xl-10:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 83.3333333333%;
   }
-  .offset-xl-11 {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .offset-xl-11,
+.offset-xl-11:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     margin-left: 91.6666666667%;
   }
 }
-.d-none {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-none,
+.d-none:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   display: none !important;
 }
 
-.d-inline {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-inline,
+.d-inline:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   display: inline !important;
 }
 
-.d-inline-block {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-inline-block,
+.d-inline-block:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   display: inline-block !important;
 }
 
-.d-block {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-block,
+.d-block:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   display: block !important;
 }
 
-.d-table {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-table,
+.d-table:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   display: table !important;
 }
 
-.d-table-row {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-table-row,
+.d-table-row:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   display: table-row !important;
 }
 
-.d-table-cell {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-table-cell,
+.d-table-cell:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   display: table-cell !important;
 }
 
-.d-flex {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-flex,
+.d-flex:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   display: flex !important;
 }
 
-.d-inline-flex {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-inline-flex,
+.d-inline-flex:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   display: inline-flex !important;
 }
 
 @media (min-width: 576px) {
-  .d-sm-none {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-sm-none,
+.d-sm-none:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: none !important;
   }
-  .d-sm-inline {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-sm-inline,
+.d-sm-inline:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: inline !important;
   }
-  .d-sm-inline-block {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-sm-inline-block,
+.d-sm-inline-block:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: inline-block !important;
   }
-  .d-sm-block {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-sm-block,
+.d-sm-block:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: block !important;
   }
-  .d-sm-table {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-sm-table,
+.d-sm-table:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: table !important;
   }
-  .d-sm-table-row {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-sm-table-row,
+.d-sm-table-row:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: table-row !important;
   }
-  .d-sm-table-cell {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-sm-table-cell,
+.d-sm-table-cell:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: table-cell !important;
   }
-  .d-sm-flex {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-sm-flex,
+.d-sm-flex:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: flex !important;
   }
-  .d-sm-inline-flex {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-sm-inline-flex,
+.d-sm-inline-flex:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: inline-flex !important;
   }
 }
 @media (min-width: 768px) {
-  .d-md-none {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-md-none,
+.d-md-none:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: none !important;
   }
-  .d-md-inline {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-md-inline,
+.d-md-inline:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: inline !important;
   }
-  .d-md-inline-block {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-md-inline-block,
+.d-md-inline-block:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: inline-block !important;
   }
-  .d-md-block {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-md-block,
+.d-md-block:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: block !important;
   }
-  .d-md-table {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-md-table,
+.d-md-table:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: table !important;
   }
-  .d-md-table-row {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-md-table-row,
+.d-md-table-row:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: table-row !important;
   }
-  .d-md-table-cell {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-md-table-cell,
+.d-md-table-cell:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: table-cell !important;
   }
-  .d-md-flex {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-md-flex,
+.d-md-flex:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: flex !important;
   }
-  .d-md-inline-flex {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-md-inline-flex,
+.d-md-inline-flex:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: inline-flex !important;
   }
 }
 @media (min-width: 992px) {
-  .d-lg-none {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-lg-none,
+.d-lg-none:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: none !important;
   }
-  .d-lg-inline {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-lg-inline,
+.d-lg-inline:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: inline !important;
   }
-  .d-lg-inline-block {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-lg-inline-block,
+.d-lg-inline-block:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: inline-block !important;
   }
-  .d-lg-block {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-lg-block,
+.d-lg-block:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: block !important;
   }
-  .d-lg-table {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-lg-table,
+.d-lg-table:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: table !important;
   }
-  .d-lg-table-row {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-lg-table-row,
+.d-lg-table-row:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: table-row !important;
   }
-  .d-lg-table-cell {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-lg-table-cell,
+.d-lg-table-cell:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: table-cell !important;
   }
-  .d-lg-flex {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-lg-flex,
+.d-lg-flex:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: flex !important;
   }
-  .d-lg-inline-flex {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-lg-inline-flex,
+.d-lg-inline-flex:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: inline-flex !important;
   }
 }
 @media (min-width: 1200px) {
-  .d-xl-none {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-xl-none,
+.d-xl-none:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: none !important;
   }
-  .d-xl-inline {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-xl-inline,
+.d-xl-inline:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: inline !important;
   }
-  .d-xl-inline-block {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-xl-inline-block,
+.d-xl-inline-block:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: inline-block !important;
   }
-  .d-xl-block {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-xl-block,
+.d-xl-block:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: block !important;
   }
-  .d-xl-table {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-xl-table,
+.d-xl-table:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: table !important;
   }
-  .d-xl-table-row {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-xl-table-row,
+.d-xl-table-row:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: table-row !important;
   }
-  .d-xl-table-cell {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-xl-table-cell,
+.d-xl-table-cell:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: table-cell !important;
   }
-  .d-xl-flex {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-xl-flex,
+.d-xl-flex:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: flex !important;
   }
-  .d-xl-inline-flex {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-xl-inline-flex,
+.d-xl-inline-flex:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: inline-flex !important;
   }
 }
 @media print {
-  .d-print-none {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-print-none,
+.d-print-none:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: none !important;
   }
-  .d-print-inline {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-print-inline,
+.d-print-inline:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: inline !important;
   }
-  .d-print-inline-block {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-print-inline-block,
+.d-print-inline-block:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: inline-block !important;
   }
-  .d-print-block {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-print-block,
+.d-print-block:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: block !important;
   }
-  .d-print-table {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-print-table,
+.d-print-table:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: table !important;
   }
-  .d-print-table-row {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-print-table-row,
+.d-print-table-row:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: table-row !important;
   }
-  .d-print-table-cell {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-print-table-cell,
+.d-print-table-cell:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: table-cell !important;
   }
-  .d-print-flex {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-print-flex,
+.d-print-flex:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: flex !important;
   }
-  .d-print-inline-flex {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .d-print-inline-flex,
+.d-print-inline-flex:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     display: inline-flex !important;
   }
 }
-.flex-row {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .flex-row,
+.flex-row:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   flex-direction: row !important;
 }
 
-.flex-column {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .flex-column,
+.flex-column:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   flex-direction: column !important;
 }
 
-.flex-row-reverse {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .flex-row-reverse,
+.flex-row-reverse:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   flex-direction: row-reverse !important;
 }
 
-.flex-column-reverse {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .flex-column-reverse,
+.flex-column-reverse:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   flex-direction: column-reverse !important;
 }
 
-.flex-wrap {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .flex-wrap,
+.flex-wrap:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   flex-wrap: wrap !important;
 }
 
-.flex-nowrap {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .flex-nowrap,
+.flex-nowrap:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   flex-wrap: nowrap !important;
 }
 
-.flex-wrap-reverse {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .flex-wrap-reverse,
+.flex-wrap-reverse:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   flex-wrap: wrap-reverse !important;
 }
 
-.justify-content-start {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .justify-content-start,
+.justify-content-start:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   justify-content: flex-start !important;
 }
 
-.justify-content-end {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .justify-content-end,
+.justify-content-end:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   justify-content: flex-end !important;
 }
 
-.justify-content-center {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .justify-content-center,
+.justify-content-center:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   justify-content: center !important;
 }
 
-.justify-content-between {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .justify-content-between,
+.justify-content-between:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   justify-content: space-between !important;
 }
 
-.justify-content-around {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .justify-content-around,
+.justify-content-around:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   justify-content: space-around !important;
 }
 
-.align-items-start {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-items-start,
+.align-items-start:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   align-items: flex-start !important;
 }
 
-.align-items-end {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-items-end,
+.align-items-end:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   align-items: flex-end !important;
 }
 
-.align-items-center {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-items-center,
+.align-items-center:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   align-items: center !important;
 }
 
-.align-items-baseline {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-items-baseline,
+.align-items-baseline:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   align-items: baseline !important;
 }
 
-.align-items-stretch {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-items-stretch,
+.align-items-stretch:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   align-items: stretch !important;
 }
 
-.align-content-start {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-content-start,
+.align-content-start:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   align-content: flex-start !important;
 }
 
-.align-content-end {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-content-end,
+.align-content-end:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   align-content: flex-end !important;
 }
 
-.align-content-center {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-content-center,
+.align-content-center:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   align-content: center !important;
 }
 
-.align-content-between {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-content-between,
+.align-content-between:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   align-content: space-between !important;
 }
 
-.align-content-around {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-content-around,
+.align-content-around:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   align-content: space-around !important;
 }
 
-.align-content-stretch {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-content-stretch,
+.align-content-stretch:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   align-content: stretch !important;
 }
 
-.align-self-auto {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-self-auto,
+.align-self-auto:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   align-self: auto !important;
 }
 
-.align-self-start {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-self-start,
+.align-self-start:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   align-self: flex-start !important;
 }
 
-.align-self-end {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-self-end,
+.align-self-end:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   align-self: flex-end !important;
 }
 
-.align-self-center {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-self-center,
+.align-self-center:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   align-self: center !important;
 }
 
-.align-self-baseline {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-self-baseline,
+.align-self-baseline:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   align-self: baseline !important;
 }
 
-.align-self-stretch {
+:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-self-stretch,
+.align-self-stretch:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
   align-self: stretch !important;
 }
 
 @media (min-width: 576px) {
-  .flex-sm-row {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .flex-sm-row,
+.flex-sm-row:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex-direction: row !important;
   }
-  .flex-sm-column {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .flex-sm-column,
+.flex-sm-column:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex-direction: column !important;
   }
-  .flex-sm-row-reverse {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .flex-sm-row-reverse,
+.flex-sm-row-reverse:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex-direction: row-reverse !important;
   }
-  .flex-sm-column-reverse {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .flex-sm-column-reverse,
+.flex-sm-column-reverse:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex-direction: column-reverse !important;
   }
-  .flex-sm-wrap {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .flex-sm-wrap,
+.flex-sm-wrap:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex-wrap: wrap !important;
   }
-  .flex-sm-nowrap {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .flex-sm-nowrap,
+.flex-sm-nowrap:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex-wrap: nowrap !important;
   }
-  .flex-sm-wrap-reverse {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .flex-sm-wrap-reverse,
+.flex-sm-wrap-reverse:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex-wrap: wrap-reverse !important;
   }
-  .justify-content-sm-start {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .justify-content-sm-start,
+.justify-content-sm-start:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     justify-content: flex-start !important;
   }
-  .justify-content-sm-end {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .justify-content-sm-end,
+.justify-content-sm-end:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     justify-content: flex-end !important;
   }
-  .justify-content-sm-center {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .justify-content-sm-center,
+.justify-content-sm-center:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     justify-content: center !important;
   }
-  .justify-content-sm-between {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .justify-content-sm-between,
+.justify-content-sm-between:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     justify-content: space-between !important;
   }
-  .justify-content-sm-around {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .justify-content-sm-around,
+.justify-content-sm-around:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     justify-content: space-around !important;
   }
-  .align-items-sm-start {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-items-sm-start,
+.align-items-sm-start:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-items: flex-start !important;
   }
-  .align-items-sm-end {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-items-sm-end,
+.align-items-sm-end:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-items: flex-end !important;
   }
-  .align-items-sm-center {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-items-sm-center,
+.align-items-sm-center:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-items: center !important;
   }
-  .align-items-sm-baseline {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-items-sm-baseline,
+.align-items-sm-baseline:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-items: baseline !important;
   }
-  .align-items-sm-stretch {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-items-sm-stretch,
+.align-items-sm-stretch:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-items: stretch !important;
   }
-  .align-content-sm-start {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-content-sm-start,
+.align-content-sm-start:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-content: flex-start !important;
   }
-  .align-content-sm-end {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-content-sm-end,
+.align-content-sm-end:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-content: flex-end !important;
   }
-  .align-content-sm-center {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-content-sm-center,
+.align-content-sm-center:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-content: center !important;
   }
-  .align-content-sm-between {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-content-sm-between,
+.align-content-sm-between:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-content: space-between !important;
   }
-  .align-content-sm-around {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-content-sm-around,
+.align-content-sm-around:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-content: space-around !important;
   }
-  .align-content-sm-stretch {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-content-sm-stretch,
+.align-content-sm-stretch:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-content: stretch !important;
   }
-  .align-self-sm-auto {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-self-sm-auto,
+.align-self-sm-auto:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-self: auto !important;
   }
-  .align-self-sm-start {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-self-sm-start,
+.align-self-sm-start:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-self: flex-start !important;
   }
-  .align-self-sm-end {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-self-sm-end,
+.align-self-sm-end:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-self: flex-end !important;
   }
-  .align-self-sm-center {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-self-sm-center,
+.align-self-sm-center:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-self: center !important;
   }
-  .align-self-sm-baseline {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-self-sm-baseline,
+.align-self-sm-baseline:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-self: baseline !important;
   }
-  .align-self-sm-stretch {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-self-sm-stretch,
+.align-self-sm-stretch:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-self: stretch !important;
   }
 }
 @media (min-width: 768px) {
-  .flex-md-row {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .flex-md-row,
+.flex-md-row:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex-direction: row !important;
   }
-  .flex-md-column {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .flex-md-column,
+.flex-md-column:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex-direction: column !important;
   }
-  .flex-md-row-reverse {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .flex-md-row-reverse,
+.flex-md-row-reverse:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex-direction: row-reverse !important;
   }
-  .flex-md-column-reverse {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .flex-md-column-reverse,
+.flex-md-column-reverse:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex-direction: column-reverse !important;
   }
-  .flex-md-wrap {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .flex-md-wrap,
+.flex-md-wrap:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex-wrap: wrap !important;
   }
-  .flex-md-nowrap {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .flex-md-nowrap,
+.flex-md-nowrap:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex-wrap: nowrap !important;
   }
-  .flex-md-wrap-reverse {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .flex-md-wrap-reverse,
+.flex-md-wrap-reverse:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex-wrap: wrap-reverse !important;
   }
-  .justify-content-md-start {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .justify-content-md-start,
+.justify-content-md-start:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     justify-content: flex-start !important;
   }
-  .justify-content-md-end {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .justify-content-md-end,
+.justify-content-md-end:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     justify-content: flex-end !important;
   }
-  .justify-content-md-center {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .justify-content-md-center,
+.justify-content-md-center:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     justify-content: center !important;
   }
-  .justify-content-md-between {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .justify-content-md-between,
+.justify-content-md-between:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     justify-content: space-between !important;
   }
-  .justify-content-md-around {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .justify-content-md-around,
+.justify-content-md-around:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     justify-content: space-around !important;
   }
-  .align-items-md-start {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-items-md-start,
+.align-items-md-start:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-items: flex-start !important;
   }
-  .align-items-md-end {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-items-md-end,
+.align-items-md-end:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-items: flex-end !important;
   }
-  .align-items-md-center {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-items-md-center,
+.align-items-md-center:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-items: center !important;
   }
-  .align-items-md-baseline {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-items-md-baseline,
+.align-items-md-baseline:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-items: baseline !important;
   }
-  .align-items-md-stretch {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-items-md-stretch,
+.align-items-md-stretch:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-items: stretch !important;
   }
-  .align-content-md-start {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-content-md-start,
+.align-content-md-start:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-content: flex-start !important;
   }
-  .align-content-md-end {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-content-md-end,
+.align-content-md-end:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-content: flex-end !important;
   }
-  .align-content-md-center {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-content-md-center,
+.align-content-md-center:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-content: center !important;
   }
-  .align-content-md-between {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-content-md-between,
+.align-content-md-between:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-content: space-between !important;
   }
-  .align-content-md-around {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-content-md-around,
+.align-content-md-around:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-content: space-around !important;
   }
-  .align-content-md-stretch {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-content-md-stretch,
+.align-content-md-stretch:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-content: stretch !important;
   }
-  .align-self-md-auto {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-self-md-auto,
+.align-self-md-auto:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-self: auto !important;
   }
-  .align-self-md-start {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-self-md-start,
+.align-self-md-start:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-self: flex-start !important;
   }
-  .align-self-md-end {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-self-md-end,
+.align-self-md-end:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-self: flex-end !important;
   }
-  .align-self-md-center {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-self-md-center,
+.align-self-md-center:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-self: center !important;
   }
-  .align-self-md-baseline {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-self-md-baseline,
+.align-self-md-baseline:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-self: baseline !important;
   }
-  .align-self-md-stretch {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-self-md-stretch,
+.align-self-md-stretch:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-self: stretch !important;
   }
 }
 @media (min-width: 992px) {
-  .flex-lg-row {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .flex-lg-row,
+.flex-lg-row:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex-direction: row !important;
   }
-  .flex-lg-column {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .flex-lg-column,
+.flex-lg-column:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex-direction: column !important;
   }
-  .flex-lg-row-reverse {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .flex-lg-row-reverse,
+.flex-lg-row-reverse:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex-direction: row-reverse !important;
   }
-  .flex-lg-column-reverse {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .flex-lg-column-reverse,
+.flex-lg-column-reverse:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex-direction: column-reverse !important;
   }
-  .flex-lg-wrap {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .flex-lg-wrap,
+.flex-lg-wrap:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex-wrap: wrap !important;
   }
-  .flex-lg-nowrap {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .flex-lg-nowrap,
+.flex-lg-nowrap:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex-wrap: nowrap !important;
   }
-  .flex-lg-wrap-reverse {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .flex-lg-wrap-reverse,
+.flex-lg-wrap-reverse:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex-wrap: wrap-reverse !important;
   }
-  .justify-content-lg-start {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .justify-content-lg-start,
+.justify-content-lg-start:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     justify-content: flex-start !important;
   }
-  .justify-content-lg-end {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .justify-content-lg-end,
+.justify-content-lg-end:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     justify-content: flex-end !important;
   }
-  .justify-content-lg-center {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .justify-content-lg-center,
+.justify-content-lg-center:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     justify-content: center !important;
   }
-  .justify-content-lg-between {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .justify-content-lg-between,
+.justify-content-lg-between:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     justify-content: space-between !important;
   }
-  .justify-content-lg-around {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .justify-content-lg-around,
+.justify-content-lg-around:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     justify-content: space-around !important;
   }
-  .align-items-lg-start {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-items-lg-start,
+.align-items-lg-start:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-items: flex-start !important;
   }
-  .align-items-lg-end {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-items-lg-end,
+.align-items-lg-end:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-items: flex-end !important;
   }
-  .align-items-lg-center {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-items-lg-center,
+.align-items-lg-center:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-items: center !important;
   }
-  .align-items-lg-baseline {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-items-lg-baseline,
+.align-items-lg-baseline:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-items: baseline !important;
   }
-  .align-items-lg-stretch {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-items-lg-stretch,
+.align-items-lg-stretch:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-items: stretch !important;
   }
-  .align-content-lg-start {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-content-lg-start,
+.align-content-lg-start:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-content: flex-start !important;
   }
-  .align-content-lg-end {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-content-lg-end,
+.align-content-lg-end:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-content: flex-end !important;
   }
-  .align-content-lg-center {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-content-lg-center,
+.align-content-lg-center:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-content: center !important;
   }
-  .align-content-lg-between {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-content-lg-between,
+.align-content-lg-between:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-content: space-between !important;
   }
-  .align-content-lg-around {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-content-lg-around,
+.align-content-lg-around:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-content: space-around !important;
   }
-  .align-content-lg-stretch {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-content-lg-stretch,
+.align-content-lg-stretch:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-content: stretch !important;
   }
-  .align-self-lg-auto {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-self-lg-auto,
+.align-self-lg-auto:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-self: auto !important;
   }
-  .align-self-lg-start {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-self-lg-start,
+.align-self-lg-start:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-self: flex-start !important;
   }
-  .align-self-lg-end {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-self-lg-end,
+.align-self-lg-end:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-self: flex-end !important;
   }
-  .align-self-lg-center {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-self-lg-center,
+.align-self-lg-center:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-self: center !important;
   }
-  .align-self-lg-baseline {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-self-lg-baseline,
+.align-self-lg-baseline:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-self: baseline !important;
   }
-  .align-self-lg-stretch {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-self-lg-stretch,
+.align-self-lg-stretch:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-self: stretch !important;
   }
 }
 @media (min-width: 1200px) {
-  .flex-xl-row {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .flex-xl-row,
+.flex-xl-row:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex-direction: row !important;
   }
-  .flex-xl-column {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .flex-xl-column,
+.flex-xl-column:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex-direction: column !important;
   }
-  .flex-xl-row-reverse {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .flex-xl-row-reverse,
+.flex-xl-row-reverse:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex-direction: row-reverse !important;
   }
-  .flex-xl-column-reverse {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .flex-xl-column-reverse,
+.flex-xl-column-reverse:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex-direction: column-reverse !important;
   }
-  .flex-xl-wrap {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .flex-xl-wrap,
+.flex-xl-wrap:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex-wrap: wrap !important;
   }
-  .flex-xl-nowrap {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .flex-xl-nowrap,
+.flex-xl-nowrap:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex-wrap: nowrap !important;
   }
-  .flex-xl-wrap-reverse {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .flex-xl-wrap-reverse,
+.flex-xl-wrap-reverse:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     flex-wrap: wrap-reverse !important;
   }
-  .justify-content-xl-start {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .justify-content-xl-start,
+.justify-content-xl-start:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     justify-content: flex-start !important;
   }
-  .justify-content-xl-end {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .justify-content-xl-end,
+.justify-content-xl-end:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     justify-content: flex-end !important;
   }
-  .justify-content-xl-center {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .justify-content-xl-center,
+.justify-content-xl-center:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     justify-content: center !important;
   }
-  .justify-content-xl-between {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .justify-content-xl-between,
+.justify-content-xl-between:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     justify-content: space-between !important;
   }
-  .justify-content-xl-around {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .justify-content-xl-around,
+.justify-content-xl-around:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     justify-content: space-around !important;
   }
-  .align-items-xl-start {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-items-xl-start,
+.align-items-xl-start:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-items: flex-start !important;
   }
-  .align-items-xl-end {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-items-xl-end,
+.align-items-xl-end:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-items: flex-end !important;
   }
-  .align-items-xl-center {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-items-xl-center,
+.align-items-xl-center:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-items: center !important;
   }
-  .align-items-xl-baseline {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-items-xl-baseline,
+.align-items-xl-baseline:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-items: baseline !important;
   }
-  .align-items-xl-stretch {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-items-xl-stretch,
+.align-items-xl-stretch:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-items: stretch !important;
   }
-  .align-content-xl-start {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-content-xl-start,
+.align-content-xl-start:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-content: flex-start !important;
   }
-  .align-content-xl-end {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-content-xl-end,
+.align-content-xl-end:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-content: flex-end !important;
   }
-  .align-content-xl-center {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-content-xl-center,
+.align-content-xl-center:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-content: center !important;
   }
-  .align-content-xl-between {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-content-xl-between,
+.align-content-xl-between:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-content: space-between !important;
   }
-  .align-content-xl-around {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-content-xl-around,
+.align-content-xl-around:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-content: space-around !important;
   }
-  .align-content-xl-stretch {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-content-xl-stretch,
+.align-content-xl-stretch:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-content: stretch !important;
   }
-  .align-self-xl-auto {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-self-xl-auto,
+.align-self-xl-auto:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-self: auto !important;
   }
-  .align-self-xl-start {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-self-xl-start,
+.align-self-xl-start:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-self: flex-start !important;
   }
-  .align-self-xl-end {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-self-xl-end,
+.align-self-xl-end:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-self: flex-end !important;
   }
-  .align-self-xl-center {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-self-xl-center,
+.align-self-xl-center:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-self: center !important;
   }
-  .align-self-xl-baseline {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-self-xl-baseline,
+.align-self-xl-baseline:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-self: baseline !important;
   }
-  .align-self-xl-stretch {
+  :where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) .align-self-xl-stretch,
+.align-self-xl-stretch:where(.review-section,.review-widget-wrapper,.badges-wrapper,.widgets-badges-wrapper) {
     align-self: stretch !important;
   }
 }

@@ -4,6 +4,7 @@ import { CalendarIcon, Eye, EyeOff, ImagePlus, Info, KeyRound, X } from "lucide-
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { ButtonGroup, ButtonGroupItem } from "@/components/ui/button-group";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -15,7 +16,8 @@ import { ProTag } from "@/components/ProGate";
 import { EDITION_FIELDS } from "@/edition/fields";
 import { FieldLabelContext } from "@/lib/fieldLabel";
 import { isTruthy, isVisible } from "@/lib/dependency";
-import { isFieldLocked } from "@/lib/proLock";
+import { isFieldLocked, isOptionLocked } from "@/lib/proLock";
+import { SCREENS, columnsOf } from "@/lib/screens";
 import { cn } from "@/lib/utils";
 import { __ } from "@/lib/i18n";
 
@@ -105,11 +107,21 @@ function SwitcherField({ field, value, onChange }) {
   );
 }
 
-function SelectField({ field, value, onChange, stacked }) {
+/** One of the arrows of src/Frontend/Carousel.php. */
+function OptionIcon({ icon: [path, width, filled] }) {
+  return (
+    <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">
+      <path d={path} fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function SelectField({ field, value, onChange }) {
   const entries = optionEntries(field.options);
   if (!entries.length) {
     return <p className="m-0 text-sm text-muted-foreground">{field.empty_message || __("Nothing to choose from yet.", "bizreview")}</p>;
   }
+  const locked = (field.options || []).filter(isOptionLocked).map((o) => String(o.value));
   if (entries.length > 12) {
     return (
       <SearchSelect
@@ -131,13 +143,14 @@ function SelectField({ field, value, onChange, stacked }) {
       value={current === "" && hasEmpty ? EMPTY : current}
       onValueChange={(v) => onChange(v === EMPTY ? "" : v)}
     >
-      <SelectTrigger className={stacked ? "w-full" : "w-full max-w-xs"}>
+      <SelectTrigger className="w-full max-w-xs">
         <SelectValue placeholder={field.placeholder || __("Select…", "bizreview")} />
       </SelectTrigger>
       <SelectContent className="max-h-72">
         {entries.map(([val, label]) => (
-          <SelectItem key={val || EMPTY} value={val || EMPTY}>
+          <SelectItem key={val || EMPTY} value={val || EMPTY} disabled={locked.includes(val)}>
             {label}
+            {locked.includes(val) && <ProTag />}
           </SelectItem>
         ))}
       </SelectContent>
@@ -148,11 +161,24 @@ function SelectField({ field, value, onChange, stacked }) {
 function ButtonSetField({ field, value, onChange }) {
   return (
     <ButtonGroup role="radiogroup" aria-label={field.title}>
-      {optionEntries(field.options).map(([val, label]) => {
+      {(field.options || []).map((option) => {
+        const { value: val, label, icon } = option;
         const on = String(value ?? "") === val;
+        const locked = isOptionLocked(option);
         return (
-          <ButtonGroupItem key={val} role="radio" aria-checked={on} selected={on} onClick={() => onChange(val)}>
-            {label}
+          <ButtonGroupItem
+            key={val}
+            role="radio"
+            aria-checked={on}
+            aria-label={icon ? label : undefined}
+            title={icon ? label : undefined}
+            selected={on}
+            disabled={locked}
+            className={cn(icon && "px-2.5", locked && "gap-0 opacity-60 hover:text-muted-foreground cursor-default")}
+            onClick={() => onChange(val)}
+          >
+            {icon ? <OptionIcon icon={icon} /> : label}
+            {locked && <ProTag className={icon ? "ml-1" : undefined} />}
           </ButtonGroupItem>
         );
       })}
@@ -161,7 +187,7 @@ function ButtonSetField({ field, value, onChange }) {
 }
 
 /** An image from the media library: { id, url }, or "" for none. */
-function MediaField({ value, onChange }) {
+export function MediaField({ value, onChange }) {
   const pick = () => {
     const frame = window.wp.media({
       title: __("Select image", "bizreview"),
@@ -234,7 +260,49 @@ function DateField({ value, onChange }) {
   );
 }
 
-function Control({ field, value, values, onChange, stacked }) {
+/**
+ * A number for each screen, such as the columns. A box without a number of its own shows the number that
+ * applies; emptying a box returns to that.
+ */
+function ColumnField({ field, values, onChange }) {
+  const [draft, setDraft] = useState(null);
+  const columns = columnsOf(field, values);
+  return (
+    <div className="flex items-center gap-2">
+      {SCREENS.map(({ icon: Icon, label }, i) => {
+        const id = field.ids[i];
+        return (
+          <div
+            key={id}
+            title={label}
+            className="flex h-9 max-w-25 min-w-0 flex-1 items-center overflow-hidden rounded-md border border-border bg-background focus-within:ring-1 focus-within:ring-ring"
+          >
+            <span className="flex h-full shrink-0 items-center border-r border-border bg-muted/40 px-1.5 text-muted-foreground @md:px-2">
+              <Icon className="size-4" aria-hidden="true" />
+            </span>
+            <Input
+              type="number"
+              min={field.min}
+              max={field.max}
+              aria-label={label}
+              value={draft?.id === id ? draft.text : columns[i]}
+              onChange={(e) => {
+                const number = parseInt(e.target.value, 10);
+                const next = number ? String(Math.min(field.max, Math.max(field.min, number))) : "";
+                setDraft({ id, text: next });
+                onChange(id, next);
+              }}
+              onBlur={() => setDraft(null)}
+              className="h-full w-full min-w-0 [appearance:textfield] rounded-none border-0 bg-transparent px-1 text-center shadow-none focus-visible:ring-0 [&::-webkit-inner-spin-button]:appearance-none"
+            />
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function Control({ field, value, values, onChange }) {
   const set = (v) => onChange(field.id, v);
   const Extra = EDITION_FIELDS[field.type];
   if (Extra) return <Extra field={field} value={value} values={values} onChange={onChange} />;
@@ -248,8 +316,10 @@ function Control({ field, value, values, onChange, stacked }) {
       return <TextField field={field} value={value} onChange={set} type="url" />;
     case "textarea":
       return <Textarea value={value ?? ""} placeholder={field.placeholder || ""} rows={field.rows || 5} onChange={(e) => set(e.target.value)} />;
+    case "column":
+      return <ColumnField field={field} values={values} onChange={onChange} />;
     case "select":
-      return <SelectField field={field} value={value} onChange={set} stacked={stacked} />;
+      return <SelectField field={field} value={value} onChange={set} />;
     case "button_set":
       return <ButtonSetField field={field} value={value} onChange={set} />;
     case "switcher":
@@ -293,27 +363,22 @@ function Notice({ field }) {
   );
 }
 
-function Field({ field, value, values, onChange, variant, error }) {
+/** Colors that follow each other share lines: the columns by the width of the card. */
+const COLOR_COLUMNS = "grid-cols-2 @lg:grid-cols-3 @4xl:grid-cols-5";
+
+function Field({ field, value, values, onChange, cell, error }) {
   const labelId = useId();
 
   if (field.type === "heading") {
     return (
-      <div className="pt-6 first:pt-0">
-        <h3 className="m-0 pb-2.5 text-xs font-semibold tracking-wider text-muted-foreground uppercase">{field.title}</h3>
-      </div>
-    );
-  }
-  if (field.type === "subheading") {
-    return (
-      <h4 className="m-0 bg-muted/40 px-4 py-3 text-xs font-semibold tracking-wider text-muted-foreground uppercase lg:px-5">
+      <h3 className="m-0 bg-muted/40 px-4 py-3 text-xs font-semibold tracking-wider text-muted-foreground uppercase lg:px-5">
         {field.title}
-      </h4>
+      </h3>
     );
   }
   if (field.type === "notice") return <Notice field={field} />;
 
   const locked = isFieldLocked(field);
-  const stacked = variant === "row-stacked";
 
   const label = field.title && (
     <span className="flex flex-col gap-0.5 text-sm font-medium text-foreground">
@@ -326,7 +391,7 @@ function Field({ field, value, values, onChange, variant, error }) {
         )}
         {locked && <ProTag />}
       </span>
-      {field.subtitle && <span className="text-xs font-normal text-muted-foreground">{field.subtitle}</span>}
+      {field.subtitle && <span className="text-xs font-normal whitespace-pre-line text-muted-foreground">{field.subtitle}</span>}
     </span>
   );
   const control = (
@@ -338,7 +403,7 @@ function Field({ field, value, values, onChange, variant, error }) {
       inert={locked || undefined}
     >
       <FieldLabelContext.Provider value={field.title ? labelId : null}>
-        <Control field={field} value={value} values={values} onChange={onChange} stacked={stacked} />
+        <Control field={field} value={value} values={values} onChange={onChange} />
       </FieldLabelContext.Provider>
     </div>
   );
@@ -347,23 +412,19 @@ function Field({ field, value, values, onChange, variant, error }) {
       {error}
     </p>
   );
-  const pad = stacked ? "px-4 py-3" : "px-4 py-4 lg:px-5 lg:py-5";
-
-  // A switch keeps one compact line: label left, switch right.
-  if (field.type === "switcher") {
-    return (
-      <div className={pad}>
-        <div className="flex items-center justify-between gap-4">
-          <div className="min-w-0 flex-1">{label}</div>
-          <div className="shrink-0">{control}</div>
-        </div>
-        {message}
-      </div>
-    );
-  }
 
   return (
-    <div className={cn("grid gap-2", pad)}>
+    <div
+      className={cn(
+        "grid min-w-0 gap-2",
+        cell
+          ? // Alone on its line a cell looks like a row.
+            "content-start only:col-span-full @2xl:only:grid-cols-[250px_minmax(0,1fr)] @2xl:only:gap-6"
+          : "px-4 py-4 lg:px-5 lg:py-5",
+        !cell && field.title && "@2xl:grid-cols-[250px_minmax(0,1fr)] @2xl:gap-6",
+        field.type === "switcher" && "grid-cols-[minmax(0,1fr)_auto] items-center",
+      )}
+    >
       {label}
       <div className="min-w-0">
         {control}
@@ -375,66 +436,45 @@ function Field({ field, value, values, onChange, variant, error }) {
 }
 
 /**
- * Renders a list of fields from a PHP schema (src/Admin/Views).
- *
- * `variant`: "row-full" for the settings page, "row-stacked" for narrow
- * columns. Each `heading` starts a new card, with its title above the card.
- * Two fields marked `row_layout: "half"` in a row share one line.
+ * Renders a list of fields from a PHP schema (src/Admin/Views) inside a card
+ * that is a container (`@container`, see FieldCard): label left and control
+ * right when there is room, else stacked. A `heading` is a band between the
+ * rows and is left out when nothing follows it.
  */
-export default function FieldRenderer({ fields = [], values = {}, onChange, variant = "row-full", errors = {} }) {
+export default function FieldRenderer({ fields = [], values = {}, onChange, errors = {} }) {
   const visible = fields.filter((f) => isVisible(f.dependency, values));
+  const kept = visible.filter((f, i) => f.type !== "heading" || (visible[i + 1] && visible[i + 1].type !== "heading"));
 
-  const render = (field, key) => (
+  const render = (field, key, cell) => (
     <Field
       key={field.id || key}
       field={field}
       value={field.id ? values[field.id] : undefined}
       values={values}
       onChange={onChange}
-      variant={variant}
+      cell={cell}
       error={field.id ? errors[field.id] : undefined}
     />
   );
 
-  const rows = (list) => {
-    const out = [];
-    for (let i = 0; i < list.length; i++) {
-      if (list[i].row_layout === "half" && list[i + 1]?.row_layout === "half") {
-        out.push(
-          <div key={list[i].id} className="grid grid-cols-2 divide-x divide-border/60">
-            <div className="min-w-0">{render(list[i])}</div>
-            <div className="min-w-0">{render(list[i + 1])}</div>
-          </div>,
-        );
-        i++;
-      } else {
-        out.push(render(list[i], `row-${i}`));
-      }
+  const out = [];
+  for (let i = 0; i < kept.length; i++) {
+    if (kept[i].type !== "color") {
+      out.push(render(kept[i], `row-${i}`));
+      continue;
     }
-    return out;
-  };
+    const run = [kept[i]];
+    while (kept[i + 1]?.type === "color") run.push(kept[++i]);
+    out.push(
+      <div key={run[0].id} className={cn("grid gap-x-5 gap-y-4 px-4 py-4 lg:px-5 lg:py-5", COLOR_COLUMNS)}>
+        {run.map((f) => render(f, undefined, true))}
+      </div>,
+    );
+  }
+  return <div className="flex flex-col divide-y divide-border">{out}</div>;
+}
 
-  const chunks = [];
-  visible.forEach((field) => {
-    if (field.type === "heading") chunks.push({ heading: field, body: [] });
-    else {
-      if (!chunks.length) chunks.push({ body: [] });
-      chunks[chunks.length - 1].body.push(field);
-    }
-  });
-
-  return (
-    <div className="flex flex-col gap-7">
-      {chunks.map((chunk, i) => (
-        <div key={chunk.heading?.title || i}>
-          {chunk.heading && render(chunk.heading)}
-          {chunk.body.length > 0 && (
-            <div className="flex flex-col divide-y divide-border/60 overflow-hidden rounded-xl border border-border bg-card">
-              {rows(chunk.body)}
-            </div>
-          )}
-        </div>
-      ))}
-    </div>
-  );
+/** The card around the fields of a screen. */
+export function FieldCard({ className, children, ...props }) {
+  return <Card className={cn("@container min-w-0 gap-0 overflow-hidden rounded-lg p-0 shadow-sm", className)}>{children || <FieldRenderer {...props} />}</Card>;
 }

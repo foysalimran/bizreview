@@ -140,12 +140,18 @@ function bizreview_register_frontend_assets() {
 	// Classic styles 1–14.
 	wp_register_style( 'fontawesome-all', $url . 'fontawesome/all.min.css', array(), '5.9.0' );
 	wp_register_style( 'bizreview-bt-grid', $url . 'css/bt-grid.css', array(), $ver );
-	wp_register_style( 'owl-carousel', $url . 'css/owl.carousel.min.css', array(), '2.2.1' );
-	wp_register_style( 'owl-default', $url . 'css/owl.theme.default.min.css', array( 'owl-carousel' ), '2.2.1' );
 	wp_register_style( 'bizreview-main', $url . 'css/main.css', array( 'bizreview-bt-grid', 'fontawesome-all' ), $ver );
+	\ThemeAtelier\BizReview\Frontend\Carousel::register();
 	wp_register_script( 'isotope-pkgd', $url . 'js/isotope.pkgd.min.js', array( 'jquery' ), '3.0.6', true );
-	wp_register_script( 'owl-carousel', $url . 'js/owl.carousel.min.js', array( 'jquery' ), '2.2.1', true );
-	wp_register_script( 'main-script', $url . 'js/main.js', array( 'jquery' ), $ver, true );
+	wp_register_script( 'bizreview-classic', $url . 'js/main.js', array( 'jquery' ), $ver, true );
+	wp_localize_script(
+		'bizreview-classic',
+		'bizreviewL10n',
+		array(
+			'more' => esc_html__( 'Show more >', 'bizreview' ),
+			'less' => esc_html__( 'Show less', 'bizreview' ),
+		)
+	);
 }
 
 /**
@@ -163,6 +169,9 @@ function bizreview_enqueue_style_assets( $style ) {
 		if ( 'badge' !== $style ) {
 			wp_enqueue_script( 'bizreview-modern' );
 		}
+		if ( 'slider' === $style ) {
+			\ThemeAtelier\BizReview\Frontend\Carousel::assets();
+		}
 		return;
 	}
 
@@ -170,13 +179,12 @@ function bizreview_enqueue_style_assets( $style ) {
 	if ( 'widget' === $style ) {
 		return;
 	}
-	wp_enqueue_script( 'main-script' );
+	wp_enqueue_script( 'bizreview-classic' );
 
 	$number = absint( $style );
 	if ( 8 === $number ) {
 		wp_enqueue_script( 'isotope-pkgd' );
 	} elseif ( $number >= 9 && $number <= 14 ) {
-		wp_enqueue_style( 'owl-default' );
-		wp_enqueue_script( 'owl-carousel' );
+		\ThemeAtelier\BizReview\Frontend\Carousel::assets();
 	}
 }

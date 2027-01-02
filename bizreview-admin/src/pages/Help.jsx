@@ -9,7 +9,7 @@ import { HELP_LINKS, SHORTCODES } from "@/edition";
 export default function Help() {
   return (
     <Page>
-      <PageHeader title={__("Get Help", "bizreview")} subtitle={__("Guides, support and a list of the shortcodes.", "bizreview")} />
+      <PageHeader title={__("Get help", "bizreview")} subtitle={__("Guides, support and a list of the shortcodes.", "bizreview")} />
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {HELP_LINKS.map(({ icon: Icon, title, text, href, button }) => (
           <Section key={href}>

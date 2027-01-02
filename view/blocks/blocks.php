@@ -27,15 +27,8 @@ function bizreview_register_blocks() {
 	$url = BIZREVIEW_DIR_URL . 'view/blocks/google-reviews/';
 
 	bizreview_register_frontend_assets();
-	wp_register_script(
-		'bizreview-block-editor',
-		$url . 'index.js',
-		array( 'wp-blocks', 'wp-element', 'wp-components', 'wp-block-editor', 'wp-i18n', 'wp-server-side-render' ),
-		BIZREVIEW_VERSION,
-		true
-	);
-	wp_register_style( 'bizreview-block-editor', $url . 'editor.css', array( 'bizreview-modern', 'bizreview-main', 'owl-default' ), BIZREVIEW_VERSION );
-	wp_set_script_translations( 'bizreview-block-editor', 'bizreview' );
+	\ThemeAtelier\BizReview\Frontend\Blocks::script( 'google-reviews', 'bizreview-block-editor' );
+	wp_register_style( 'bizreview-block-editor', $url . 'editor.css', array( 'bizreview-modern', 'bizreview-main', 'bizreview-carousel' ), BIZREVIEW_VERSION );
 
 	register_block_type(
 		$dir,
@@ -54,9 +47,8 @@ function bizreview_block_editor_data() {
 		'bizreview-block-editor',
 		'window.bizreviewBlock = ' . wp_json_encode(
 			array(
-				'styles'      => bizreview_styles(),
-				'hasKey'      => '' !== bizreview_get_option( 'gookey' ),
-				'settingsUrl' => admin_url( 'admin.php?page=bizreview-setting-admin' ),
+				'styles' => bizreview_styles(),
+				'hasKey' => '' !== bizreview_get_option( 'gookey' ),
 			)
 		) . ';',
 		'before'
@@ -78,6 +70,7 @@ function bizreview_render_block( $attributes ) {
 		}
 		$atts[ $key ] = $value;
 	}
+	unset( $atts['preview'] );
 	// "style" is reserved for block supports, so the block calls it "template".
 	if ( isset( $atts['template'] ) ) {
 		$atts['style'] = $atts['template'];

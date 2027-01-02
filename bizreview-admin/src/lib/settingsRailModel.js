@@ -1,4 +1,6 @@
-import { Circle, Cog, KeyRound, MapPin, Star, ThumbsUp } from "lucide-react";
+import { Circle, Cog, Database, KeyRound, MapPin, Star, ThumbsUp } from "lucide-react";
+
+import { __ } from "@/lib/i18n";
 
 /**
  * Turn the settings schema into panels and the rail's entries.
@@ -20,11 +22,18 @@ export function buildModel(schema) {
     icon: s.icon,
     locked: Boolean(s.pro_only),
   }));
-  return { panels, rail };
+  // Same groups in both editions; a section without one goes to the first.
+  const groups = GROUPS.map((group, i) => ({ ...group, items: rail.filter((n) => group.ids.includes(n.id) || (i === 0 && !GROUPS.some((g) => g.ids.includes(n.id)))) })).filter((g) => g.items.length);
+  return { panels, rail: groups };
 }
 
+const GROUPS = [
+  { title: __("Basics", "bizreview"), ids: ["general", "data", "license"] },
+  { title: __("Connections", "bizreview"), ids: ["google", "facebook", "yelp"] },
+];
+
 /** The icon names the section configs use (src/Admin/Views/Settings). */
-const ICONS = { gear: Cog, "map-pin": MapPin, "thumbs-up": ThumbsUp, star: Star, key: KeyRound };
+const ICONS = { gear: Cog, "map-pin": MapPin, "thumbs-up": ThumbsUp, star: Star, key: KeyRound, database: Database };
 
 export function iconFor(icon) {
   return ICONS[icon] || Circle;

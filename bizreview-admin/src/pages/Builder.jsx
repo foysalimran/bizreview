@@ -1,79 +1,53 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
-import { Check, Copy, LoaderCircle, RotateCcw } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Check, Copy, LayoutTemplate, RotateCcw } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import FieldRenderer from "@/components/fields/FieldRenderer";
-import { Page, PageHeader, Section, Tabs, useDebounced } from "@/components/parts";
+import { FieldCard } from "@/components/fields/FieldRenderer";
+import PreviewFrame, { usePreview } from "@/components/PreviewFrame";
+import { Page, PageHeader, Section, Tabs } from "@/components/parts";
 import { useToast } from "@/hooks/use-toast";
 import { api, bootstrap } from "@/lib/api";
 import { initialValues, shortcodeAtts, shortcodeText } from "@/lib/shortcode";
 import { copyText } from "@/lib/utils";
 import { __ } from "@/lib/i18n";
 
-/**
- * The shortcode's real output. The server returns a complete page with the
- * same styles and scripts visitors get; the frame keeps them apart from the
- * admin's own.
- */
+/** The shortcode's real output. */
 function Preview({ tag, atts }) {
-  const [html, setHtml] = useState("");
-  const [error, setError] = useState("");
-  const [busy, setBusy] = useState(true);
-  const [height, setHeight] = useState(240);
-  const frame = useRef(null);
-  const body = useDebounced(JSON.stringify({ tag, atts }), 400);
+  const preview = usePreview("/preview", { tag, atts });
+  return <PreviewFrame {...preview} />;
+}
 
-  useEffect(() => {
-    let cancelled = false;
+/** Shortcodes with a source that widgets can use too. */
+const WIDGET_TAGS = ["bizr_google_place", "bizr_custom_reviews"];
+
+/** Copy the options into a new widget. Pages with the shortcode do not change. */
+function MakeWidget({ tag, atts }) {
+  const { toast } = useToast();
+  const navigate = useNavigate();
+  const [busy, setBusy] = useState(false);
+
+  const make = async () => {
     setBusy(true);
-    setError("");
-    api("/preview", { method: "POST", body: JSON.parse(body) })
-      .then((d) => !cancelled && setHtml(d.html))
-      .catch((e) => {
-        if (cancelled) return;
-        setError(e.message);
-        setHtml("");
-      })
-      .finally(() => !cancelled && setBusy(false));
-    return () => {
-      cancelled = true;
-    };
-  }, [body]);
-
-  // Sliders and images change the height after the page has loaded.
-  const observer = useRef(null);
-  const onLoad = () => {
-    const doc = frame.current?.contentDocument;
-    observer.current?.disconnect();
-    if (!doc?.body) return;
-    const measure = () => setHeight(Math.max(120, doc.body.offsetHeight));
-    observer.current = new ResizeObserver(measure);
-    observer.current.observe(doc.body);
-    measure();
+    try {
+      const widget = await api("/widgets/from-shortcode", { method: "POST", body: { tag, atts } });
+      navigate(`/widgets/${widget.id}`);
+    } catch (e) {
+      toast({ title: __("Error", "bizreview"), description: e.message, variant: "destructive" });
+      setBusy(false);
+    }
   };
-  useEffect(() => () => observer.current?.disconnect(), []);
 
   return (
-    <div aria-live="polite" aria-busy={busy} className="relative min-h-30">
-      {busy && (
-        <span className="absolute top-2 right-2 z-10 inline-flex items-center gap-1.5 rounded-md bg-card px-2 py-1 text-xs text-muted-foreground shadow-sm">
-          <LoaderCircle className="size-3 animate-spin" /> {__("Loading preview…", "bizreview")}
-        </span>
-      )}
-      {error && <p className="m-0 text-sm text-destructive">{error}</p>}
-      {html && (
-        <iframe
-          ref={frame}
-          title={__("Preview", "bizreview")}
-          srcDoc={html}
-          onLoad={onLoad}
-          className="block w-full rounded-lg border border-border bg-white"
-          style={{ height }}
-        />
-      )}
+    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+      <p className="m-0 min-w-0 flex-1 text-sm text-muted-foreground">
+        {__("Save these options as a widget to change the design later without editing your pages. This shortcode keeps working.", "bizreview")}
+      </p>
+      <Button type="button" variant="outline" onClick={make} disabled={busy}>
+        <LayoutTemplate /> {__("Make this a widget", "bizreview")}
+      </Button>
     </div>
   );
 }
@@ -100,13 +74,12 @@ function ShortcodeBuilder({ builder }) {
   };
 
   return (
-    <div className="grid items-start gap-5 lg:grid-cols-[360px_minmax(0,1fr)]">
+    <div className="grid items-start gap-5 lg:grid-cols-[minmax(360px,2fr)_minmax(0,3fr)]">
       <div>
-        <FieldRenderer
+        <FieldCard
           fields={builder.fields}
           values={values}
           onChange={(id, value) => setValues((prev) => ({ ...prev, [id]: value }))}
-          variant="row-stacked"
         />
         <Button type="button" variant="ghost" className="mt-3" onClick={() => setValues(initialValues(builder.fields))}>
           <RotateCcw /> {__("Reset options", "bizreview")}
@@ -121,6 +94,7 @@ function ShortcodeBuilder({ builder }) {
             </Button>
           </div>
           {builder.note && <p className="m-0 text-xs text-muted-foreground">{builder.note}</p>}
+          {WIDGET_TAGS.includes(builder.tag) && <MakeWidget tag={builder.tag} atts={atts} />}
         </Section>
         <Section title={__("Preview", "bizreview")}>
           {builder.ready ? (
@@ -158,7 +132,7 @@ export default function Builder() {
   return (
     <Page>
       <PageHeader
-        title={__("Shortcode Builder", "bizreview")}
+        title={__("Classic shortcodes", "bizreview")}
         subtitle={current?.description || __("Choose options, preview the result and copy the shortcode.", "bizreview")}
       />
       {builders?.length > 1 && (

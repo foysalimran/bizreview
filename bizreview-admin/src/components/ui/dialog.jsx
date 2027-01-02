@@ -48,7 +48,8 @@ function DialogContent({ className, children, showCloseButton = true, ...props }
           it to scroll into. So a tall dialog on a short window lost its own
           heading and stayed lost. This keeps the dialog centered whenever
           there is room and lets it scroll from the top when there is not. */}
-      <div className="fixed inset-0 z-50 flex items-start justify-center p-4">
+      {/* The top padding keeps a tall dialog clear of the WordPress bar (46px on phones). */}
+      <div className="fixed inset-0 z-50 flex items-start justify-center p-4 pt-[62px] sm:pt-12">
         <DialogPrimitive.Content
           data-slot="dialog-content"
           className={cn(
@@ -56,7 +57,7 @@ function DialogContent({ className, children, showCloseButton = true, ...props }
             // sits outside the content's scroll lock, so a wheel over a
             // too-tall dialog was swallowed and its head and foot stayed
             // off-screen with no way to reach them.
-            "max-h-[calc(100dvh-2rem)] overflow-y-auto",
+            "max-h-[calc(100dvh-78px)] overflow-y-auto sm:max-h-[calc(100dvh-4rem)]",
             // The dialog renders in a portal outside the app root, so it can't
             // inherit the app's themed foreground — set it explicitly so text
             // stays readable in dark mode.

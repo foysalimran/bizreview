@@ -1,9 +1,9 @@
 <?php
 /*
-Plugin Name:  BizReview – Google Reviews Widget, Slider & Grid
+Plugin Name:  BizReview – Google Reviews Widget & Social Feeds
 Plugin URI:   https://wordpress.org/plugins/bizreview/
-Description:  Show your Google Business reviews and rating with a block, shortcode, widget or Elementor widget, in modern grid, slider, list, masonry and badge layouts.
-Version:      1.6.1
+Description:  Show Google reviews and social feeds in grids, sliders and badges, and collect new reviews with a form. Block, shortcode and Elementor.
+Version:      2.0.0
 Author:       ThemeAtelier
 Author URI:   https://themeatelier.net/
 License:      GPL2
@@ -28,7 +28,7 @@ if (is_plugin_active('bizreview-pro/bizreview-pro.php') || is_plugin_active_for_
 
 // Define bizreview version
 if (!defined('BIZREVIEW_VERSION'))
-    define('BIZREVIEW_VERSION', '1.6.1');
+    define('BIZREVIEW_VERSION', '2.0.0');
 
 // Sales page of BizReview Pro.
 if (!defined('BIZREVIEW_PRO_URL'))
@@ -105,6 +105,9 @@ require_once BIZREVIEW_DIR_PATH . 'inc/functions.php';
 require_once BIZREVIEW_GF_DIR_PATH . 'class-google-review-templates.php';
 require_once BIZREVIEW_GF_DIR_PATH . 'class-bizreview-modern-layout.php';
 
+// Saved widgets, sources and the review index.
+ThemeAtelier\BizReview\Core\Plugin::init();
+
 // View Shortcode
 require_once BIZREVIEW_DIR_PATH . 'view/google-shortcode.php';
 require_once BIZREVIEW_DIR_PATH . 'view/widgets/widget-google-review.php';
@@ -122,6 +125,14 @@ if ( ! defined( 'THEMEATELIER_OFFER_BANNER_LOADED' ) ) {
         ThemeAtelier_Offer_Banner::instance();
     }
 }
+}
+
+// The background jobs belong to an active plugin only. Data is kept.
+register_deactivation_hook(__FILE__, 'bizreview_deactivate');
+function bizreview_deactivate()
+{
+    wp_clear_scheduled_hook('bizreview_index_batch');
+    wp_clear_scheduled_hook('bizreview_index_weekly');
 }
 
 /**

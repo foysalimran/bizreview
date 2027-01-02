@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bizreview/form",
+	"title": "BizReview Form",
+	"category": "bizreview",
+	"icon": "edit",
+	"description": "Let visitors write a review. Its texts are set in BizReview.",
+	"keywords": [ "reviews", "form", "testimonials", "rating", "bizreview" ],
+	"textdomain": "bizreview",
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"spacing": { "margin": true }
+	},
+	"example": { "viewportWidth": 620 },
+	"editorScript": "bizreview-form-block",
+	"style": "bizreview-form"
+}

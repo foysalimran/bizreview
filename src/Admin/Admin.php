@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Admin {
 
 	const PAGE_SLUG   = 'bizreview-setting-admin';
-	const NEEDS_MEDIA = false;
+	const NEEDS_MEDIA = true;
 
 	/**
 	 * Hook in.
@@ -30,6 +30,14 @@ class Admin {
 	public function __construct() {
 		new Rest\SettingsRest();
 		new Rest\ToolsRest();
+		new Rest\RecordsRest();
+		new Rest\WidgetsRest();
+		new Rest\ReviewsRest();
+		new Rest\SourcesRest();
+		new Rest\ConnectRest();
+		new Rest\InstagramRest();
+		new Rest\FeedsRest();
+		new Rest\CollectRest();
 
 		if ( ! is_admin() ) {
 			return;
@@ -55,10 +63,14 @@ class Admin {
 			'dashicons-star-filled',
 			6
 		);
-		$this->screen( __( 'Get Started', 'bizreview' ) );
-		$this->screen( __( 'Shortcode Builder', 'bizreview' ), '/builder' );
+		$this->screen( __( 'Dashboard', 'bizreview' ) );
+		$this->screen( __( 'Platforms', 'bizreview' ), '/platforms' );
+		$this->screen( __( 'Widgets', 'bizreview' ), '/widgets' );
+		$this->screen( __( 'Social feeds', 'bizreview' ), '/feeds' );
+		$this->screen( __( 'Reviews', 'bizreview' ), '/reviews' );
+		$this->screen( __( 'Collect reviews', 'bizreview' ), '/collect' );
 		$this->screen( __( 'Settings', 'bizreview' ), '/settings' );
-		$this->screen( __( 'Get Help', 'bizreview' ), '/help' );
+		$this->screen( __( 'Get help', 'bizreview' ), '/help' );
 
 		do_action( 'bizreview_before_upgrade_pro_menu' );
 		add_submenu_page( self::PAGE_SLUG, __( '👑 Upgrade to Pro!', 'bizreview' ), sprintf( '<span class="bizreview-get-pro-text">%s</span>', __( '👑 Upgrade to Pro!', 'bizreview' ) ), 'manage_options', BIZREVIEW_PRO_URL );
@@ -120,7 +132,12 @@ class Admin {
 	 */
 	public static function app_config() {
 		return array(
-			'proUrl' => esc_url_raw( BIZREVIEW_PRO_URL ),
+			'proUrl'   => esc_url_raw( BIZREVIEW_PRO_URL ),
+			// With the trash switched off WordPress deletes at once.
+			'trashOff' => ! EMPTY_TRASH_DAYS,
+			'records'  => array(
+				'reviews' => Schema\SchemaRegistry::client_fields( Views\Records\CustomReview::fields() ),
+			),
 		);
 	}
 }

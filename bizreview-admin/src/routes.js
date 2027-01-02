@@ -1,5 +1,15 @@
 import Dashboard from "./pages/Dashboard";
 import Builder from "./pages/Builder";
+import OwnReviews from "./pages/OwnReviews";
+import RecordEditor from "./pages/RecordEditor";
+import Reviews from "./pages/Reviews";
+import Collect from "./pages/Collect";
+import Platforms from "./pages/Platforms";
+import FeedEditor from "./pages/FeedEditor";
+import Feeds from "./pages/Feeds";
+import WidgetEditor from "./pages/WidgetEditor";
+import Widgets from "./pages/Widgets";
+import Wizard from "./pages/Wizard";
 import Settings from "./pages/Settings";
 import Help from "./pages/Help";
 import { EDITION_ROUTES } from "./edition";
@@ -16,7 +26,18 @@ const slug = (path) => (path === "/" ? PAGE_SLUG : `${PAGE_SLUG}#${path}`);
  */
 export const ROUTES = [
   { path: "/", slug: slug("/"), Component: Dashboard },
-  { path: "/builder", slug: slug("/builder"), Component: Builder },
+  { path: "/start", slug: slug("/"), Component: Wizard },
+  { path: "/widgets", slug: slug("/widgets"), Component: Widgets },
+  { path: "/widgets/:id", slug: slug("/widgets"), Component: WidgetEditor },
+  { path: "/reviews", slug: slug("/reviews"), Component: Reviews },
+  { path: "/reviews/own", slug: slug("/reviews"), Component: OwnReviews },
+  { path: "/reviews/:id", slug: slug("/reviews"), Component: RecordEditor },
+  { path: "/platforms", slug: slug("/platforms"), Component: Platforms },
+  { path: "/feeds", slug: slug("/feeds"), Component: Feeds },
+  { path: "/feeds/:id", slug: slug("/feeds"), Component: FeedEditor },
+  { path: "/collect", slug: slug("/collect"), Component: Collect },
+  { path: "/collect/:tab", slug: slug("/collect"), Component: Collect },
+  { path: "/builder", slug: slug("/widgets"), Component: Builder },
   { path: "/settings", slug: slug("/settings"), Component: Settings },
   { path: "/help", slug: slug("/help"), Component: Help },
   ...EDITION_ROUTES.map((r) => ({ ...r, slug: slug(r.menu || r.path) })),
@@ -51,6 +72,7 @@ export function pageSlugFromHref(href) {
  * Bookmarks and the notices shown to administrators still use them.
  */
 const OLD_TABS = {
+  "/sources": "/platforms",
   "/admin_greview": "/settings?section=google",
   "/admin_builder": "/builder",
   "/admin_fbreview": "/settings?section=facebook",

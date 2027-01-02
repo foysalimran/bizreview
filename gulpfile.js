@@ -126,6 +126,7 @@ gulp.task("copy", function () {
       "!./**/.DS_Store",
       "!assets/scss/**",
       "!./gulpfile.js",
+      "!./RELEASING.md",
       "!./package.json",
       "!./package-lock.json",
       "!./yarn.lock",
@@ -170,11 +171,12 @@ gulp.task("watch", function () {
 });
 
 // Export tasks
+// Not "sass": assets/css/main.css and bt-grid.css are limited to BizReview's own
+// sections by hand. Compiling the .scss files would undo that.
 exports.default = gulp.series(
   "check-version",
   "clean-zip",
   "clean-build",
-  "sass",
   "admin",
   "makepot",
   "copy",

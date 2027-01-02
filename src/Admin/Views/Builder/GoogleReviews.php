@@ -24,7 +24,7 @@ class GoogleReviews {
 	public static function config() {
 		return array(
 			'tag'         => 'bizr_google_place',
-			'title'       => __( 'Google Reviews', 'bizreview' ),
+			'title'       => __( 'Google reviews', 'bizreview' ),
 			'description' => __( 'Choose options, preview your Google reviews and copy the shortcode.', 'bizreview' ),
 			'ready'       => '' !== (string) bizreview_get_option( 'gookey' ),
 			'setup'       => array(

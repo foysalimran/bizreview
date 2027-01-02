@@ -222,6 +222,15 @@ function bizreview_google_review_template_init( $args ) {
 }
 
 /**
+ * "Google Maps" credit. Google asks for this exact, untranslated text.
+ *
+ * @return string HTML.
+ */
+function bizreview_google_maps_credit() {
+	return '<span class="bizr-gmaps" translate="no">Google Maps</span>';
+}
+
+/**
  * Layouts available for Google reviews: the 14 original styles plus the
  * modern layouts added in 1.6.0.
  *
@@ -233,7 +242,7 @@ function bizreview_styles() {
 		'slider'  => __( 'Modern Slider', 'bizreview' ),
 		'list'    => __( 'Modern List', 'bizreview' ),
 		'masonry' => __( 'Modern Masonry', 'bizreview' ),
-		'badge'   => __( 'Rating Badge', 'bizreview' ),
+		'badge'   => __( 'Rating badge', 'bizreview' ),
 	);
 	$classic = array(
 		'1'  => __( 'Style 1 (Grid)', 'bizreview' ),

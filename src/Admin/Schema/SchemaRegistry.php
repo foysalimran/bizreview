@@ -78,10 +78,12 @@ class SchemaRegistry {
 			}
 			$options = array();
 			foreach ( $field['options'] as $value => $label ) {
+				// More about an option: icon, pro_only.
+				$more      = is_array( $label ) ? $label : array( 'label' => $label );
 				$options[] = array(
 					'value' => (string) $value,
-					'label' => html_entity_decode( (string) $label, ENT_QUOTES, 'UTF-8' ),
-				);
+					'label' => html_entity_decode( (string) $more['label'], ENT_QUOTES, 'UTF-8' ),
+				) + $more;
 			}
 			$field['options'] = $options;
 		}
@@ -125,6 +127,22 @@ class SchemaRegistry {
 	}
 
 	/**
+	 * Add the explanation that is shown below the title.
+	 *
+	 * @param array $fields Field configs.
+	 * @param array $texts  Explanations by field id.
+	 * @return array
+	 */
+	public static function explain( array $fields, array $texts ) {
+		foreach ( $fields as &$field ) {
+			if ( isset( $field['id'], $texts[ $field['id'] ] ) ) {
+				$field['subtitle'] = $texts[ $field['id'] ];
+			}
+		}
+		return $fields;
+	}
+
+	/**
 	 * Clean one submitted value according to its field.
 	 *
 	 * @param array $field Field config.
@@ -144,9 +162,12 @@ class SchemaRegistry {
 				$number = isset( $field['min'] ) ? max( (int) $field['min'], $number ) : $number;
 				$number = isset( $field['max'] ) ? min( (int) $field['max'], $number ) : $number;
 				return (string) $number;
+			case 'column':
+				$number = (int) $value;
+				return $number < 1 ? $default : (string) min( (int) $field['max'], $number );
 			case 'select':
 			case 'button_set':
-				return isset( $field['options'][ $value ] ) ? $value : $default;
+				return isset( $field['options'][ $value ] ) && empty( $field['options'][ $value ]['pro_only'] ) ? $value : $default;
 			case 'switcher':
 				$on = isset( $field['on_value'] ) ? $field['on_value'] : '1';
 				return ( $value === $on || ( '1' === $on && true === filter_var( $value, FILTER_VALIDATE_BOOLEAN ) ) )

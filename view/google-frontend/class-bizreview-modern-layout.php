@@ -3,7 +3,8 @@
  * Modern review layouts: grid, slider, list, masonry and rating badge.
  *
  * Semantic, accessible markup styled by assets/css/bizreview.css through CSS
- * custom properties, with no icon fonts, jQuery or carousel library.
+ * custom properties, with no icon fonts or jQuery. The slider is the carousel
+ * of the widgets.
  *
  * @package BizReview
  */
@@ -73,13 +74,14 @@ class BizReview_Modern_Layout {
 		} else {
 			echo '<div class="bizr__items" role="list">';
 			foreach ( $reviews as $review ) {
-				self::card( $review, $atts, 'listitem' );
+				self::card( $review, $atts );
 			}
 			echo '</div>';
 		}
 
 		if ( 'show' !== $atts['place_info'] ) {
-			echo '<p class="bizr__attribution">' . self::google_logo() . esc_html__( 'Reviews from Google', 'bizreview' ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG markup.
+			/* translators: %s: "Google Maps" (not translated). */
+			echo '<p class="bizr__attribution">' . self::google_logo() . '<span>' . sprintf( esc_html__( 'Reviews from %s', 'bizreview' ), bizreview_google_maps_credit() ) . '</span></p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static markup.
 		}
 
 		echo '</div></section>';
@@ -121,7 +123,7 @@ class BizReview_Modern_Layout {
 		?>
 		<header class="bizr-summary">
 			<div class="bizr-summary__main">
-				<p class="bizr-summary__source"><?php echo self::google_logo(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG markup. ?><?php esc_html_e( 'Google Reviews', 'bizreview' ); ?></p>
+				<p class="bizr-summary__source"><?php echo self::google_logo(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG markup. ?><?php echo bizreview_google_maps_credit(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static markup. ?></p>
 				<?php if ( ! empty( $data['name'] ) ) : ?>
 					<h3 class="bizr-summary__name">
 						<?php if ( ! empty( $data['url'] ) ) : ?>
@@ -191,42 +193,38 @@ class BizReview_Modern_Layout {
 	}
 
 	/**
-	 * Accessible horizontal carousel built on CSS scroll snapping.
+	 * The carousel of the widgets, with the options of the shortcode.
 	 *
 	 * @param array $reviews Reviews.
 	 * @param array $atts    Attributes.
 	 * @return void
 	 */
 	private static function slider( $reviews, $atts ) {
-		?>
-		<div class="bizr-carousel" role="region" aria-roledescription="<?php esc_attr_e( 'carousel', 'bizreview' ); ?>" aria-label="<?php esc_attr_e( 'Reviews', 'bizreview' ); ?>" data-autoplay="<?php echo esc_attr( 'yes' === $atts['autoplay'] ? '1' : '0' ); ?>">
-			<div class="bizr__items bizr-carousel__track" tabindex="0">
-				<?php
-				$total = count( $reviews );
-				foreach ( $reviews as $i => $review ) {
-					/* translators: 1: slide number, 2: number of slides. */
-					self::card( $review, $atts, 'group', sprintf( __( '%1$d of %2$d', 'bizreview' ), $i + 1, $total ) );
-				}
-				?>
-			</div>
-			<div class="bizr-carousel__nav" hidden>
-				<button type="button" class="bizr-carousel__btn" data-dir="-1" aria-label="<?php esc_attr_e( 'Previous reviews', 'bizreview' ); ?>"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-				<button type="button" class="bizr-carousel__btn" data-dir="1" aria-label="<?php esc_attr_e( 'Next reviews', 'bizreview' ); ?>"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-			</div>
-		</div>
-		<?php
+		\ThemeAtelier\BizReview\Frontend\Carousel::assets();
+		\ThemeAtelier\BizReview\Frontend\Carousel::render(
+			\ThemeAtelier\BizReview\Frontend\Carousel::settings(
+				array(
+					'autoplay'       => 'yes' === $atts['autoplay'] ? '1' : '',
+					'autoplay_delay' => '5000',
+				)
+			),
+			\ThemeAtelier\BizReview\Frontend\Columns::of( array( 'columns' => $atts['columns'] ), \ThemeAtelier\BizReview\Frontend\WidgetSettings::COLUMNS ),
+			$reviews,
+			static function ( $review ) use ( $atts ) {
+				self::card( $review, $atts );
+			},
+			__( 'Reviews', 'bizreview' )
+		);
 	}
 
 	/**
 	 * One review card.
 	 *
-	 * @param array  $review Review.
-	 * @param array  $atts   Attributes.
-	 * @param string $role   ARIA role (listitem or group).
-	 * @param string $label  Optional aria-label (slides).
+	 * @param array $review Review.
+	 * @param array $atts   Attributes.
 	 * @return void
 	 */
-	private static function card( $review, $atts, $role, $label = '' ) {
+	private static function card( $review, $atts ) {
 		$author = isset( $review['author_name'] ) ? $review['author_name'] : '';
 		$text   = isset( $review['text'] ) ? trim( (string) $review['text'] ) : '';
 		$rating = isset( $review['rating'] ) ? (float) $review['rating'] : 0;
@@ -234,7 +232,7 @@ class BizReview_Modern_Layout {
 		$time   = ! empty( $review['time'] ) ? (int) $review['time'] : 0;
 		$id     = 'bizr-' . wp_unique_id();
 		?>
-		<article class="bizr-card" role="<?php echo esc_attr( $role ); ?>"<?php echo $label ? ' aria-roledescription="' . esc_attr__( 'slide', 'bizreview' ) . '" aria-label="' . esc_attr( $label ) . '"' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped inline. ?>>
+		<article class="bizr-card" role="listitem">
 			<header class="bizr-card__head">
 				<?php if ( ! empty( $review['profile_photo_url'] ) ) : ?>
 					<img class="bizr-card__avatar" src="<?php echo esc_url( $review['profile_photo_url'] ); ?>" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-initial="<?php echo esc_attr( function_exists( 'mb_substr' ) ? mb_substr( $author, 0, 1 ) : substr( $author, 0, 1 ) ); ?>" />

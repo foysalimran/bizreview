@@ -56,10 +56,9 @@ class Fields {
 	 * @param string $initial Default.
 	 * @param int    $min     Minimum.
 	 * @param int    $max     Maximum, 0 for none.
-	 * @param bool   $half    Share the row with the next field.
 	 * @return array
 	 */
-	public static function number( $id, $title, $initial, $min, $max = 0, $half = true ) {
+	public static function number( $id, $title, $initial, $min, $max = 0 ) {
 		$field = array(
 			'id'      => $id,
 			'type'    => 'number',
@@ -70,9 +69,6 @@ class Fields {
 		);
 		if ( $max ) {
 			$field['max'] = $max;
-		}
-		if ( $half ) {
-			$field['row_layout'] = 'half';
 		}
 		return $field;
 	}
@@ -144,7 +140,7 @@ class Fields {
 			self::color( 'accent_color', __( 'Accent', 'bizreview' ), '#1a73e8' ),
 			self::color( 'card_color', __( 'Card', 'bizreview' ), '#ffffff' ),
 			self::color( 'text_color', __( 'Text', 'bizreview' ), '#1f2328' ),
-			self::number( 'radius', __( 'Corner radius (px)', 'bizreview' ), '14', 0, 40, false ),
+			self::number( 'radius', __( 'Corner radius (px)', 'bizreview' ), '14', 0, 40 ),
 		);
 		foreach ( $fields as &$field ) {
 			$field['dependency'] = self::MODERN;
@@ -164,6 +160,41 @@ class Fields {
 			self::number( 'padding_top', __( 'Padding top', 'bizreview' ), $padding, 0 ),
 			self::number( 'padding_bottom', __( 'Padding bottom', 'bizreview' ), $padding, 0 ),
 			self::color( 'bg_color', __( 'Background', 'bizreview' ), '#ffffff' ),
+		);
+	}
+
+	/**
+	 * Explanations below the titles, by attribute.
+	 *
+	 * @return array
+	 */
+	public static function hints() {
+		return array(
+			'style'          => __( 'How the reviews are arranged. The numbered layouts are the classic ones.', 'bizreview' ),
+			'max_rows'       => __( 'At most this many are shown.', 'bizreview' ),
+			'min_rating'     => __( 'Reviews with fewer stars are left out.', 'bizreview' ),
+			'columns'        => __( 'Reviews next to each other on a computer.', 'bizreview' ),
+			'lines'          => __( 'Longer reviews are cut off here. 0 shows the whole text.', 'bizreview' ),
+			'write_review'   => __( 'Takes visitors to Google, where they can review you.', 'bizreview' ),
+			'show_date'      => __( 'When the review was written.', 'bizreview' ),
+			'autoplay'       => __( 'The next review comes by itself.', 'bizreview' ),
+			'accent_color'   => __( 'Buttons and links.', 'bizreview' ),
+			'card_color'     => __( 'Behind each review.', 'bizreview' ),
+			'text_color'     => __( 'Names and texts.', 'bizreview' ),
+			'radius'         => __( '0 makes square corners.', 'bizreview' ),
+			'padding_top'    => __( 'Empty space above, in pixels.', 'bizreview' ),
+			'padding_bottom' => __( 'Empty space below, in pixels.', 'bizreview' ),
+			'margin_top'     => __( 'Distance to what is above, in pixels.', 'bizreview' ),
+			'margin_bottom'  => __( 'Distance to what is below, in pixels.', 'bizreview' ),
+			'bg_color'       => __( 'Behind the whole section.', 'bizreview' ),
+			'place_id'       => __( 'Shows another business. Empty uses the one from the settings.', 'bizreview' ),
+			'sort'           => __( 'Choose which reviews come first.', 'bizreview' ),
+			'order'          => __( 'The order when “Most relevant” is chosen.', 'bizreview' ),
+			'place_info'     => __( 'Name, average rating and number of reviews above the reviews.', 'bizreview' ),
+			'hide_empty'     => __( 'Leave out reviews that have only stars.', 'bizreview' ),
+			'cat'            => __( 'Show only the reviews of one category.', 'bizreview' ),
+			'pagination'     => __( 'Visitors turn the pages to see more reviews.', 'bizreview' ),
+			'id'             => __( 'The badge to show.', 'bizreview' ),
 		);
 	}
 }

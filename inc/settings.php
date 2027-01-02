@@ -30,7 +30,7 @@ function bizreview_option_defaults() {
 		'gplaceid'    => '',
 		// auto = Places API (New) first, then the legacy Places API.
 		'api_version' => 'auto',
-		// Review language (BCP-47, e.g. "en", "de", "pt-BR"). Empty = Google decides.
+		// Review language (BCP-47, e.g. "en", "de", "pt-BR"). Empty = the language of the site.
 		'language'    => '',
 		'cache_hours' => 6,
 	);
@@ -46,7 +46,12 @@ function bizreview_get_options() {
 	if ( ! is_array( $stored ) ) {
 		$stored = array();
 	}
-	return array_merge( bizreview_option_defaults(), $stored );
+	$options = array_merge( bizreview_option_defaults(), $stored );
+	// Until it is chosen: a site that asked for a language keeps getting it.
+	if ( ! isset( $options['review_text'] ) || ! in_array( $options['review_text'], array( 'original', 'translated' ), true ) ) {
+		$options['review_text'] = '' === (string) $options['language'] ? 'original' : 'translated';
+	}
+	return $options;
 }
 
 /**
@@ -89,13 +94,19 @@ function bizreview_sanitize_options( $input ) {
 	$language          = isset( $clean['language'] ) ? trim( $clean['language'] ) : '';
 	$clean['language'] = preg_match( '/^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})?$/', $language ) ? $language : '';
 
+	if ( isset( $clean['review_text'] ) && ! in_array( $clean['review_text'], array( 'original', 'translated' ), true ) ) {
+		unset( $clean['review_text'] );
+	}
+
 	$hours                = isset( $clean['cache_hours'] ) ? absint( $clean['cache_hours'] ) : 6;
 	$clean['cache_hours'] = max( 1, min( 24, $hours ? $hours : 6 ) );
 
 	// New settings mean new data: drop cached Places responses.
 	if ( ( $stored['gookey'] ?? '' ) !== $clean['gookey']
 		|| ( $stored['api_version'] ?? 'auto' ) !== $clean['api_version']
-		|| ( $stored['language'] ?? '' ) !== $clean['language'] ) {
+		|| ( $stored['language'] ?? '' ) !== $clean['language']
+		|| (int) ( $stored['cache_hours'] ?? 6 ) !== $clean['cache_hours']
+		|| ( $stored['review_text'] ?? '' ) !== ( $clean['review_text'] ?? '' ) ) {
 		bizreview_flush_cache();
 	}
 

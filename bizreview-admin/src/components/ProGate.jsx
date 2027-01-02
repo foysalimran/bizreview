@@ -24,6 +24,44 @@ export function ProTag({ className = "" }) {
   );
 }
 
+/** Text and upgrade button inside a dialog. */
+export function UpgradeText({ children }) {
+  return (
+    <>
+      <p className="m-0 text-sm leading-relaxed text-muted-foreground">{children}</p>
+      <Button asChild className="self-start">
+        <a href={config.proUrl} target="_blank" rel="noreferrer">
+          <Crown aria-hidden="true" />
+          {__("Upgrade to Pro", "bizreview")}
+        </a>
+      </Button>
+    </>
+  );
+}
+
+/** What Pro adds to a screen: one quiet card instead of locked fields. */
+export function ProNote({ items }) {
+  if (!items?.length) return null;
+  return (
+    <div className="rounded-lg border border-dashed border-border p-4 text-sm">
+      <p className="m-0 mb-2 font-medium text-foreground">
+        {__("More with Pro", "bizreview")}
+        <ProTag />
+      </p>
+      <ul className="m-0 flex list-disc flex-col gap-1 pl-4 text-muted-foreground">
+        {items.map((text) => (
+          <li key={text} className="m-0">
+            {text}
+          </li>
+        ))}
+      </ul>
+      <a className="mt-3 inline-block font-medium text-primary underline underline-offset-2" href={config.proUrl} target="_blank" rel="noreferrer">
+        {__("See BizReview Pro", "bizreview")}
+      </a>
+    </div>
+  );
+}
+
 /** The preview stays visible but blurred and `inert` (no clicks, no focus). */
 export function UpgradeOverlay({ title, description, children }) {
   return (

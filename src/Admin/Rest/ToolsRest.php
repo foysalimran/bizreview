@@ -7,8 +7,10 @@
 
 namespace ThemeAtelier\BizReview\Admin\Rest;
 
+use ThemeAtelier\BizReview\Admin\Frame;
 use ThemeAtelier\BizReview\Admin\Schema\SchemaRegistry;
 use ThemeAtelier\BizReview\Admin\Views\BizReviewBuilders;
+use ThemeAtelier\BizReview\Admin\Views\Builder\Fields;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -105,7 +107,7 @@ class ToolsRest extends AbstractRestController {
 	public static function builders_payload() {
 		$builders = array();
 		foreach ( BizReviewBuilders::all() as $builder ) {
-			$builder['fields'] = SchemaRegistry::client_fields( $builder['fields'] );
+			$builder['fields'] = SchemaRegistry::client_fields( SchemaRegistry::explain( $builder['fields'], Fields::hints() ) );
 			$builders[]        = $builder;
 		}
 		return array( 'builders' => $builders );
@@ -146,32 +148,11 @@ class ToolsRest extends AbstractRestController {
 		}
 		$code .= ']';
 
-		// What the shortcode enqueues while it runs is what the frame needs.
-		$styles  = wp_styles()->queue;
-		$scripts = wp_scripts()->queue;
-		$html    = do_shortcode( $code );
-		$styles  = array_diff( wp_styles()->queue, $styles );
-		$scripts = array_diff( wp_scripts()->queue, $scripts );
-
-		ob_start();
-		if ( $styles ) {
-			wp_print_styles( $styles );
-		}
-		$head = ob_get_clean();
-		ob_start();
-		if ( $scripts ) {
-			wp_print_scripts( $scripts );
-		}
-		$foot = ob_get_clean();
-
-		if ( '' === trim( $html ) ) {
-			$html = '<p style="padding:16px;margin:0">' . esc_html__( 'There is nothing to show with these options.', 'bizreview' ) . '</p>';
-		}
-
-		return array(
-			'html' => '<!doctype html><html lang="' . esc_attr( get_bloginfo( 'language' ) ) . '"' . ( is_rtl() ? ' dir="rtl"' : '' ) . '><head><meta charset="utf-8"><base target="_blank">'
-				. '<style>body{margin:0;display:flow-root;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5}</style>'
-				. $head . '</head><body>' . $html . $foot . '</body></html>',
+		$frame = Frame::capture(
+			static function () use ( $code ) {
+				return do_shortcode( $code );
+			}
 		);
+		return array( 'html' => Frame::page( $frame['html'], $frame['head'], $frame['foot'] ) );
 	}
 }

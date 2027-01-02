@@ -749,7 +749,7 @@ class Google_Review_Template
                   bizreview_place_info($data);
                }
                ?>
-               <div class="bt-slide-1 bt-mid-control owl-carousel owl-theme">
+               <?php \ThemeAtelier\BizReview\Frontend\Carousel::open_classic( 'one', __( 'Reviews', 'bizreview' ) ); ?>
 
                   <?php
                   if (!empty($data['reviews'])):
@@ -761,7 +761,7 @@ class Google_Review_Template
                         if ($value['rating'] >= $atts['min_rating']) :
                   ?>
 
-                           <div class="col-sm-12">
+                           <div class="swiper-slide">
                               <div class="white-bg bt-shadow-1 p-50px m-15px-t m-15px-b">
                                  <div class="row">
                                     <?php
@@ -816,7 +816,7 @@ class Google_Review_Template
 
                   ?>
 
-               </div>
+               <?php \ThemeAtelier\BizReview\Frontend\Carousel::close_classic( 'one' ); ?>
 
             </div>
          </div>
@@ -845,7 +845,7 @@ class Google_Review_Template
                   bizreview_place_info($data);
                }
                ?>
-               <div class="bt-slide-2 bt-mid-control owl-carousel owl-theme">
+               <?php \ThemeAtelier\BizReview\Frontend\Carousel::open_classic( 'three', __( 'Reviews', 'bizreview' ) ); ?>
 
                   <?php
                   if (!empty($data['reviews'])):
@@ -856,7 +856,7 @@ class Google_Review_Template
 
                         if ($value['rating'] >= $atts['min_rating']) :
                   ?>
-                           <div class="col-sm-12">
+                           <div class="swiper-slide">
                               <div class="gray-bg-2 bt-shadow-1 p-35px m-15px-t m-15px-b">
                                  <div class="row">
                                     <?php
@@ -907,7 +907,7 @@ class Google_Review_Template
                   endif;
                   ?>
 
-               </div>
+               <?php \ThemeAtelier\BizReview\Frontend\Carousel::close_classic( 'three' ); ?>
 
             </div>
          </div>
@@ -936,7 +936,7 @@ class Google_Review_Template
                   bizreview_place_info($data);
                }
                ?>
-               <div class="bt-slide-2 bt-mid-control owl-carousel owl-theme">
+               <?php \ThemeAtelier\BizReview\Frontend\Carousel::open_classic( 'three', __( 'Reviews', 'bizreview' ) ); ?>
 
                   <?php
                   if (!empty($data['reviews'])):
@@ -948,7 +948,7 @@ class Google_Review_Template
                         if ($value['rating'] >= $atts['min_rating']) :
                   ?>
 
-                           <div class="col-md-12">
+                           <div class="swiper-slide">
                               <div class="white-bg bt-shadow-1 p-35px m-15px-t m-15px-b">
                                  <?php
                                  if (!empty($value['profile_photo_url'])):
@@ -997,7 +997,7 @@ class Google_Review_Template
                   endif;
                   ?>
 
-               </div>
+               <?php \ThemeAtelier\BizReview\Frontend\Carousel::close_classic( 'three' ); ?>
 
 
             </div>
@@ -1025,7 +1025,7 @@ class Google_Review_Template
                   bizreview_place_info($data);
                }
                ?>
-               <div class="bt-slide-2 bt-mid-control owl-carousel owl-theme">
+               <?php \ThemeAtelier\BizReview\Frontend\Carousel::open_classic( 'three', __( 'Reviews', 'bizreview' ) ); ?>
 
                   <?php
                   if (!empty($data['reviews'])):
@@ -1036,7 +1036,7 @@ class Google_Review_Template
 
                         if ($value['rating'] >= $atts['min_rating']) :
                   ?>
-                           <div class="col-md-12">
+                           <div class="swiper-slide">
                               <div class="gray-bg-2 bt-shadow-1 p-35px m-15px-t m-15px-b">
                                  <?php
                                  if (!empty($value['text'])):
@@ -1090,7 +1090,7 @@ class Google_Review_Template
                   endif;
 
                   ?>
-               </div>
+               <?php \ThemeAtelier\BizReview\Frontend\Carousel::close_classic( 'three' ); ?>
             </div>
          </div>
       </section>
@@ -1118,7 +1118,7 @@ class Google_Review_Template
                   bizreview_place_info($data);
                }
                ?>
-               <div class="bt-slide-2 bt-mid-control bt-mid-control-white owl-carousel owl-theme">
+               <?php \ThemeAtelier\BizReview\Frontend\Carousel::open_classic( 'three', __( 'Reviews', 'bizreview' ) ); ?>
 
                   <?php
                   if (!empty($data['reviews'])):
@@ -1129,7 +1129,7 @@ class Google_Review_Template
 
                         if ($value['rating'] >= $atts['min_rating']) :
                   ?>
-                           <div class="col-md-12">
+                           <div class="swiper-slide">
                               <div class="black-bg white-text bt-shadow-1 p-35px bt-radius-3 m-15px-t m-15px-b">
                                  <?php
                                  if (!empty($value['text'])):
@@ -1176,7 +1176,7 @@ class Google_Review_Template
 
                   ?>
 
-               </div>
+               <?php \ThemeAtelier\BizReview\Frontend\Carousel::close_classic( 'three' ); ?>
             </div>
          </div>
       </section>
@@ -1203,7 +1203,7 @@ class Google_Review_Template
                   bizreview_place_info($data);
                }
                ?>
-               <div class="owl-carousel btImageDots">
+               <?php \ThemeAtelier\BizReview\Frontend\Carousel::open_classic( 'photos', __( 'Reviews', 'bizreview' ) ); ?>
 
                   <?php
                   if (!empty($data['reviews'])):
@@ -1218,12 +1218,12 @@ class Google_Review_Template
 
                               $active = ($k == 0)  ? ' active' : '';
 
-                              $profileImg .= '<li class="bt-avater bt-avater-thumb' . esc_attr($active) . '" data="' . esc_attr($k) . '">
+                              $profileImg .= '<li class="bt-avater bt-avater-thumb' . esc_attr($active) . '" data-slide="' . esc_attr($k) . '">
                                           <img src="' . esc_url($value['profile_photo_url']) . '" alt="' . esc_attr($value['author_name']) . '">
                                        </li>';
                            }
                   ?>
-                           <div class="col-sm-12">
+                           <div class="swiper-slide">
                               <div class="gray-bg-2 bt-shadow-1 p-35px m-15px-t m-15px-b">
                                  <div class="row">
                                     <div class="col-md-auto d-flex align-items-center">
@@ -1273,11 +1273,11 @@ class Google_Review_Template
                   endif;
                   ?>
 
-               </div>
+               <?php \ThemeAtelier\BizReview\Frontend\Carousel::close_classic( 'photos' ); ?>
 
                <div class="col-sm-12 image-dots-wrap arrow-up">
                   <ul class="image-dots">
-                     <?php echo wp_kses_post( $profileImg ); ?>
+                     <?php echo wp_kses_post( isset( $profileImg ) ? $profileImg : '' ); ?>
                   </ul>
                </div>
 

@@ -1,57 +1,10 @@
 /*!
  * BizReview – classic styles 1–14.
- * Owl Carousel for the slider styles, Isotope for the masonry style and the
- * "Show more" toggle. Each part runs only when its library and markup exist,
+ * Isotope for the masonry style and the "Show more" toggle. Each part runs only when its library and markup exist,
  * and init() can be called again for markup added later (Elementor editor).
  */
 (function ($) {
 	'use strict';
-
-	var arrow = function (d) {
-		return '<svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-	};
-	var navText = [arrow('M15 18l-6-6 6-6'), arrow('M9 18l6-6-6-6')];
-
-	function sliders($scope) {
-		if (!$.fn.owlCarousel) {
-			return;
-		}
-
-		$scope.find('.bt-slide-1').not('.owl-loaded').owlCarousel({
-			dots: true,
-			nav: true,
-			autoplay: true,
-			autoplayHoverPause: true,
-			navText: navText,
-			responsive: { 0: { items: 1 }, 768: { items: 1 }, 991: { items: 1 } }
-		});
-
-		$scope.find('.bt-slide-2').not('.owl-loaded').owlCarousel({
-			dots: false,
-			nav: true,
-			autoplay: true,
-			autoplayHoverPause: true,
-			navText: navText,
-			responsive: { 0: { items: 1 }, 768: { items: 2 }, 991: { items: 3 } }
-		});
-
-		$scope.find('.btImageDots').not('.owl-loaded').each(function () {
-			var $carousel = $(this);
-			var $wrap = $carousel.closest('section').find('.image-dots-wrap');
-			var $dots = $wrap.find('.image-dots');
-			$carousel.owlCarousel({
-				items: 1,
-				center: true,
-				dots: true,
-				loop: true,
-				dotsContainer: $dots.length ? $dots : '.image-dots',
-				navText: ['prev', 'next']
-			});
-			$wrap.on('click', 'li', function () {
-				$carousel.trigger('to.owl.carousel', [$(this).index(), 300]);
-			});
-		});
-	}
 
 	function masonry($scope) {
 		if (!$.fn.isotope) {
@@ -122,7 +75,6 @@
 				if ($grid.length && $grid.data('isotope')) {
 					$grid.isotope('layout');
 				}
-				$(el).closest('.owl-carousel').trigger('refresh.owl.carousel');
 			});
 		});
 	}
@@ -130,11 +82,12 @@
 	function init(scope) {
 		var $scope = scope ? $(scope) : $(document);
 		readMore($scope);
-		sliders($scope);
 		masonry($scope);
 	}
 
 	window.BizReviewClassic = { init: init };
+	// The preview in the block editor has changed.
+	document.addEventListener('bizreview:refresh', function () { init(document); });
 
 	$(function () {
 		init(document);

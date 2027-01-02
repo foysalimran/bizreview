@@ -1,0 +1,75 @@
+/*!
+ * BizReview: carousel of widgets, feeds and shortcodes, on top of Swiper.
+ */
+.bizr .bizr-swiper, .bizr-w .bizr-swiper { --t: var(--bizr-text); --b: var(--bizr-card); --l: var(--bizr-border); --a: var(--bizr-accent); --on: #fff; }
+.bizr-w--dark .bizr-swiper { --on: #0f172a; }
+@media (prefers-color-scheme: dark) { .bizr-w--auto .bizr-swiper { --on: #0f172a; } }
+.bizr-f .bizr-swiper { --t: var(--bf-text); --b: var(--bf-card); --l: var(--bf-line); --a: var(--bf-accent); --on: var(--bf-on-accent); }
+
+/* Classic shortcode styles */
+.bizr-classic { container-type: inline-size; flex: 0 0 100%; width: 100%; max-width: 100%; min-width: 0; padding: 0 15px; box-sizing: border-box; }
+.bizr-classic .bizr-swiper { --t: #000; --b: #fff; --l: #ddd; --a: #000; --on: #fff; }
+.bizr-classic .swiper-wrapper > p { flex: 1; }
+.bizr-classic + .image-dots-wrap li { cursor: pointer; }
+.bizr-classic + .image-dots-wrap li:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+
+/* --n is the number of slides: what is set for the screen (--want), and on large
+   screens no more than what fits (--fit), for sidebars and narrow pages. */
+.bizr-swiper { --want: var(--cs-n1); --fit: 6; --n: min(var(--want), var(--fit)); position: relative; min-width: 0; }
+@media (max-width: 1200px) { .bizr-swiper { --want: var(--cs-n2); } }
+@media (max-width: 992px) { .bizr-swiper { --want: var(--cs-n3); } }
+@media (max-width: 768px) { .bizr-swiper { --want: var(--cs-n4); } }
+@media (max-width: 576px) { .bizr-swiper { --want: var(--cs-n5); } }
+@media (min-width: 769px) {
+	@container (max-width: 1080px) { .bizr-swiper:not(.bizr-swiper--small) { --fit: 5; } }
+	@container (max-width: 960px) { .bizr-swiper:not(.bizr-swiper--small) { --fit: 4; } }
+	@container (max-width: 740px) { .bizr-swiper:not(.bizr-swiper--small) { --fit: 3; } }
+	@container (max-width: 660px) { .bizr-swiper:not(.bizr-swiper--small) { --fit: 2; } }
+	@container (max-width: 440px) { .bizr-swiper:not(.bizr-swiper--small) { --fit: 1; } }
+	@container (max-width: 560px) { .bizr-swiper--small { --fit: 3; } }
+	@container (max-width: 360px) { .bizr-swiper--small { --fit: 2; } }
+}
+
+/* Room for the shadows of the cards */
+.bizr-swiper .swiper { margin: -8px 0 0; padding: 8px 0 20px; }
+.bizr:not(.bizr-w) .bizr-swiper .swiper, .bizr-classic .bizr-swiper .swiper, .bizr-w--shadow .bizr-swiper .swiper, .bizr-f--shadow .bizr-swiper .swiper { padding-inline: 4px; }
+.bizr-swiper .bizr-swiper__probe { display: block; width: calc(100% / var(--n)); height: 0; margin: 0; padding: 0; }
+.bizr-swiper .swiper-slide { display: flex; height: auto; min-width: 0; }
+.bizr-swiper .swiper-slide > * { flex: 1 1 100%; width: 100%; min-width: 0; margin: 0; }
+.bizr-swiper .swiper-autoheight .swiper-slide { align-self: flex-start; }
+/* Before Swiper starts, and without JavaScript */
+.bizr-swiper .swiper:not(.swiper-initialized) { overflow-x: auto; scrollbar-width: none; }
+.bizr-swiper .swiper:not(.swiper-initialized) .swiper-wrapper { gap: var(--cs-gap); }
+.bizr-swiper .swiper:not(.swiper-initialized) .swiper-slide { width: calc((100% - (var(--n) - 1) * var(--cs-gap)) / var(--n)); }
+.bizr-swiper .swiper-lazy-preloader { --swiper-preloader-color: var(--cs-spinner, var(--a)); }
+
+/* Arrows */
+.bizr-swiper__stage { position: relative; }
+.bizr-swiper .bizr-swiper__arrow { --side: calc(var(--cs-size) + 15px); position: absolute; z-index: 10; display: grid; place-items: center; box-sizing: border-box; width: var(--side); height: var(--side); min-width: 24px; min-height: 24px; margin: 0; padding: 0; border: 1px solid var(--cs-border, var(--l)); border-radius: var(--cs-radius); background: var(--cs-bg, var(--b)); color: var(--cs-color, var(--t)); box-shadow: none; line-height: 1; cursor: pointer; transition: background .2s ease, border-color .2s ease, color .2s ease, opacity .2s ease; }
+.bizr-swiper .bizr-swiper__arrow:hover { border-color: var(--cs-hover-border, var(--a)); background: var(--cs-hover-bg, var(--a)); color: var(--cs-hover-color, var(--on)); }
+.bizr-swiper .bizr-swiper__arrow:focus-visible { outline: 2px solid var(--a); outline-offset: 2px; }
+.bizr-swiper .bizr-swiper__arrow svg { display: block; width: var(--cs-size); height: var(--cs-size); }
+.bizr-swiper .bizr-swiper__arrow--left svg { transform: scaleX(-1); }
+.bizr-swiper .bizr-swiper__arrow.swiper-button-disabled { opacity: .4; cursor: default; }
+.bizr-swiper .bizr-swiper__arrow.swiper-button-lock { display: none; }
+.bizr-swiper[class*="--top_"] .bizr-swiper__stage { padding-top: calc(var(--cs-size) + 29px); }
+.bizr-swiper[class*="--top_"] .bizr-swiper__arrow { top: 0; }
+.bizr-swiper--top_right .bizr-swiper__arrow--right { right: 0; }
+.bizr-swiper--top_right .bizr-swiper__arrow--left { right: calc(var(--cs-size) + 23px); }
+.bizr-swiper--top_left .bizr-swiper__arrow--left { left: 0; }
+.bizr-swiper--top_left .bizr-swiper__arrow--right { left: calc(var(--cs-size) + 23px); }
+.bizr-swiper--top_center .bizr-swiper__arrow--left { right: calc(50% + 4px); }
+.bizr-swiper--top_center .bizr-swiper__arrow--right { left: calc(50% + 4px); }
+.bizr-swiper.is-still .bizr-swiper__stage { padding: 0; }
+@media (max-width: 768px) {
+	.bizr-swiper.is-nav-large .bizr-swiper__arrow, .bizr-swiper.is-dots-large .bizr-swiper__dots { display: none; }
+	.bizr-swiper.is-nav-large .bizr-swiper__stage { padding: 0; }
+}
+
+/* Dots */
+.bizr-swiper .bizr-swiper__dots.swiper-pagination { position: relative; inset: auto; min-height: 20px; margin: 0; line-height: 20px; text-align: center; }
+.bizr-swiper .bizr-swiper__dots.swiper-pagination-lock { display: none; }
+.bizr-swiper .bizr-swiper__dots .swiper-pagination-bullet { width: 10px; height: 10px; margin: 0 4px; background: var(--cs-dot, #ccc); opacity: 1; vertical-align: middle; }
+.bizr-swiper .bizr-swiper__dots .swiper-pagination-bullet-active { background: var(--cs-dot-active, var(--a)); }
+.bizr-swiper .bizr-swiper__dots .swiper-pagination-bullet:focus-visible { outline: 2px solid var(--a); outline-offset: 2px; }
+.bizr-swiper .bizr-swiper__dots.swiper-pagination-bullets-dynamic { left: 50%; transform: translateX(-50%); white-space: nowrap; }

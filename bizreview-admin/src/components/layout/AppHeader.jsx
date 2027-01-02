@@ -19,10 +19,10 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { __ } from "@/lib/i18n";
+import { ProTag } from "@/components/ProGate";
 import { BRAND } from "@/edition";
 import {
   NAV_LINKS,
-  flatLinks,
   isItemActive,
   mobileItemClass,
   navItemClass,
@@ -82,10 +82,13 @@ function HeaderNav() {
                 <ChevronDown className="size-3" />
               </button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="w-44">
+            <DropdownMenuContent align="start" className="w-52">
               {item.children.map((child) => (
                 <DropdownMenuItem key={child.to} asChild>
-                  <Link to={child.to}>{child.label}</Link>
+                  <Link to={child.to} aria-current={isItemActive(pathname, child) ? "page" : undefined} className={isItemActive(pathname, child) ? "font-medium text-foreground" : ""}>
+                    {child.label}
+                    {child.locked && <ProTag />}
+                  </Link>
                 </DropdownMenuItem>
               ))}
             </DropdownMenuContent>
@@ -121,21 +124,23 @@ function MobileNav() {
             {__("Main navigation", "bizreview")}
           </SheetDescription>
         </SheetHeader>
-        <nav className="flex flex-col gap-1 p-3">
-          {flatLinks().map((link) => {
-            const active = isItemActive(pathname, link);
-            return (
-              <SheetClose asChild key={link.to}>
-                <Link
-                  to={link.to}
-                  aria-current={active ? "page" : undefined}
-                  className={mobileItemClass(active)}
-                >
-                  {link.label}
-                </Link>
-              </SheetClose>
-            );
-          })}
+        <nav className="flex flex-col gap-1 overflow-y-auto p-3">
+          {NAV_LINKS.map((item) => (
+            <div key={item.label}>
+              {item.children && <p className="m-0 px-3 pt-3 pb-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">{item.label}</p>}
+              {(item.children || [item]).map((link) => {
+                const active = isItemActive(pathname, link);
+                return (
+                  <SheetClose asChild key={link.to}>
+                    <Link to={link.to} aria-current={active ? "page" : undefined} className={mobileItemClass(active)}>
+                      {link.label}
+                      {link.locked && <ProTag />}
+                    </Link>
+                  </SheetClose>
+                );
+              })}
+            </div>
+          ))}
         </nav>
       </SheetContent>
     </Sheet>

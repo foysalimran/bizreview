@@ -14,6 +14,9 @@ use ThemeAtelier\BizReview\Admin\Rest\AbstractRestController;
 use ThemeAtelier\BizReview\Admin\Rest\SettingsRest;
 use ThemeAtelier\BizReview\Admin\Rest\ToolsRest;
 
+use ThemeAtelier\BizReview\Feeds\Networks;
+use ThemeAtelier\BizReview\Sources\Platforms;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -81,6 +84,12 @@ class Assets {
 				'adminUrl'    => admin_url(),
 				'version'     => BIZREVIEW_VERSION,
 				'settingsNav' => $settings['schema'],
+				'platforms'   => array_map(
+					static function ( $platform ) {
+						return array_intersect_key( $platform, array( 'color' => 1, 'letter' => 1 ) );
+					},
+					Platforms::all() + Networks::looks()
+				),
 				'bootstrap'   => array(
 					'/settings' => $settings,
 					'/builders' => ToolsRest::builders_payload(),
